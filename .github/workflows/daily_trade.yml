@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  # Remove o aviso de depreciação forçando o Node 24
+  # Isso remove o aviso de Node.js 20
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
@@ -30,6 +30,7 @@ jobs:
           pip install yfinance pandas scikit-learn joblib matplotlib
 
       - name: Executar Modelo e Ajuste
+        # O "|| exit 1" garante que veremos o erro se ele falhar
         run: python main.py
         env:
           GITHUB_ACTIONS: true
