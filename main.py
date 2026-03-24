@@ -8,7 +8,7 @@ import os
 from datetime import datetime
 from sklearn.ensemble import RandomForestRegressor
 
-# Tickers atualizados (removidos os que deram erro persistente ou ajustados)
+# Tickers atualizados
 acoes_brasil = {
     "ITUB4.SA": "Itaú Unibanco",
     "PETR4.SA": "Petrobras",
@@ -28,7 +28,6 @@ tickers = list(acoes_brasil.keys())
 
 def daily_cycle():
     print(f"Coletando dados...")
-    # Baixa os dados e remove colunas que falharam (dropna no eixo 1)
     raw_data = yf.download(tickers, period="12mo")["Close"]
     raw_data = raw_data.dropna(axis=1, how='all') 
     
@@ -58,12 +57,11 @@ def daily_cycle():
     X = df_train[['Close', 'MA10']]
     y = df_train['Target']
 
-    # CORREÇÃO EOFError: Verifica se o arquivo existe E NÃO está vazio
+    # Gerenciar Modelo
     if os.path.exists(MODEL_FILE) and os.path.getsize(MODEL_FILE) > 0:
         try:
             model = joblib.load(MODEL_FILE)
-        except EOFError:
-            print("Modelo corrompido, criando um novo...")
+        except:
             model = RandomForestRegressor(n_estimators=100)
     else:
         model = RandomForestRegressor(n_estimators=100)
@@ -72,20 +70,29 @@ def daily_cycle():
     joblib.dump(model, MODEL_FILE)
 
     prediction = model.predict(X.iloc[[-1]])[0]
+    hoje_str = datetime.now().strftime('%Y-%m-%d')
 
-    new_log = pd.DataFrame({
-        'data': [datetime.now().strftime('%Y-%m-%d')],
-        'ticker': [top_stock],
-        'previsao': [round(prediction, 2)],
-        'preco_atual': [round(stock_data['Close'].iloc[-1], 2)]
-    })
-    
-    if not os.path.exists(DATA_LOG):
-        new_log.to_csv(DATA_LOG, index=False)
+    # --- LÓGICA DE SALVAMENTO SEM DUPLICATAS ---
+    new_data = {
+        'data': hoje_str,
+        'ticker': top_stock,
+        'previsao': round(prediction, 2),
+        'preco_atual': round(stock_data['Close'].iloc[-1], 2)
+    }
+
+    if os.path.exists(DATA_LOG):
+        df_log = pd.read_csv(DATA_LOG)
+        # Remove a entrada do dia atual se ela já existir
+        df_log = df_log[df_log['data'] != hoje_str]
+        # Adiciona a nova versão
+        df_log = pd.concat([df_log, pd.DataFrame([new_data])], ignore_index=True)
     else:
-        new_log.to_csv(DATA_LOG, mode='a', header=False, index=False)
+        df_log = pd.DataFrame([new_data])
     
-    print(f"Sucesso! Previsão salva.")
+    df_log.to_csv(DATA_LOG, index=False)
+    # -------------------------------------------
+    
+    print(f"Sucesso! Previsão para {hoje_str} salva/atualizada.")
     return raw_data, [top_stock]
 
 def commit_changes():
@@ -93,7 +100,7 @@ def commit_changes():
         os.system('git config --global user.name "GitHub Action"')
         os.system('git config --global user.email "action@github.com"')
         os.system('git add modelo_acoes.pkl historico_previsoes.csv')
-        os.system('git commit -m "Update: Previsão diária [skip ci]" || echo "Sem mudanças"')
+        os.system('git commit -m "Update: Dados diários [skip ci]" || echo "Sem mudanças"')
         if os.getenv('GITHUB_ACTIONS'):
             os.system('git push')
 
