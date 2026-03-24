@@ -1,0 +1,28 @@
+name: Ações Predictor Daily
+
+on:
+  schedule:
+    # Roda de segunda a sexta às 21:30 UTC (18:30 horário de Brasília)
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch: # Permite rodar manualmente para testar
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Essencial para o bot conseguir salvar o arquivo .pkl
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Executar Modelo e Ajuste
+        run: python main.py
