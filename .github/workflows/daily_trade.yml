@@ -2,9 +2,12 @@ name: Ações Predictor Daily
 
 on:
   schedule:
-    # Roda de segunda a sexta às 18:30 BRT (21:30 UTC)
     - cron: '30 21 * * 1-5'
-  workflow_dispatch: # Permite rodar manualmente para testar
+  workflow_dispatch:
+
+env:
+  # Remove o aviso de depreciação forçando o Node 24
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   build:
@@ -13,11 +16,9 @@ jobs:
       contents: write
 
     steps:
-      # Atualizado para v4 (Node 24 compatible)
       - name: Checkout código
         uses: actions/checkout@v4
 
-      # Atualizado para v5 (Node 24 compatible)
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
