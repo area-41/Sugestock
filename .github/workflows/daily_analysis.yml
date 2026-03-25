@@ -29,6 +29,14 @@ jobs:
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
-          git add historico_previsoes.csv recomendacoes_semanais.csv models/*.pkl dashboard_investimento.png
-          git commit -m "Update diário: Previsões e Reinforcement [skip ci]" || echo "Sem mudanças"
-          git push origin main
+          
+          # Adiciona apenas arquivos que realmente existem para evitar o erro pathspec
+          git add historico_previsoes.csv || echo "historico_previsoes.csv não encontrado"
+          git add recomendacoes_semanais.csv || echo "recomendacoes_semanais.csv não encontrado"
+          git add performance_modelos.csv || echo "performance_modelos.csv não encontrado"
+          git add equity_curve.csv || echo "equity_curve.csv não encontrado"
+          git add models/*.pkl || echo "Sem modelos para adicionar"
+          git add dashboard_investimento.png || echo "Aviso: Dashboard não gerado hoje"
+
+          # Commit apenas se houver mudanças reais
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update diário: Previsões e Reinforcement [skip ci]" && git push origin main)
