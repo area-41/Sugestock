@@ -1,7 +1,7 @@
 yfinance
 pandas
-scikit-learn
-joblib
-matplotlib
 numpy
+joblib
+scikit-learn
+matplotlib
 tensorflow
