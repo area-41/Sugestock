@@ -32,6 +32,13 @@ jobs:
       - name: Gerar Relatorio de Performance
         run: python relatorio.py
 
+      - name: Arquivar Relatorio PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-ia-${{ github.run_number }}
+          path: relatorio_diario.pdf
+          retention-days: 7
+
       - name: Salvar alteracoes (Logs e Modelos)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

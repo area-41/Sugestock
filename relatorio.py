@@ -2,132 +2,122 @@ import pandas as pd
 import yfinance as yf
 import os
 import requests
-from datetime import datetime, timedelta
-
 import urllib.parse
+from datetime import datetime, timedelta
+from fpdf import FPDF
 
-# CONFIGURAÇÕES DO WHATSAPP (Substitua pelos seus dados)
-# Dica: No GitHub, use Secrets para não expor seu telefone no código!
+# CONFIGURAÇÕES
 PHONE = os.getenv("WA_PHONE")
 API_KEY = os.getenv("WA_API_KEY")
 
+class PDFRelatorio(FPDF):
+    def header(self):
+        self.set_font('Arial', 'B', 15)
+        self.cell(0, 10, 'Relatorio Diario de Analise Quant', 0, 1, 'C')
+        self.ln(5)
+
+    def footer(self):
+        self.set_y(-15)
+        self.set_font('Arial', 'I', 8)
+        self.cell(0, 10, f'Pagina {self.page_no()}', 0, 0, 'C')
+
 def enviar_whatsapp(mensagem):
-    # Codifica a mensagem para o formato de URL (resolve problemas de espaços e emojis)
     mensagem_codificada = urllib.parse.quote(mensagem)
     url = f"https://api.callmebot.com/whatsapp.php?phone={PHONE}&text={mensagem_codificada}&apikey={API_KEY}"
-    
     try:
         response = requests.get(url)
-        # O CallMeBot às vezes retorna 200, 201 ou até 202. 
-        # Vamos considerar qualquer 2xx como sucesso no log, mas focar na correção da URL.
         if response.ok:
-            print("Mensagem enviada com sucesso para o WhatsApp!")
+            print("WhatsApp enviado!")
         else:
-            print(f"Erro ao enviar: {response.status_code} - {response.text}")
+            print(f"Erro WhatsApp: {response.status_code}")
     except Exception as e:
-        print(f"Falha na conexão: {e}")
+        print(f"Falha conexao WhatsApp: {e}")
 
-
-
-def gerar_relatorio():
+def gerar_sistema_completo():
     arquivo_log = "historico_previsoes.csv"
-    if not os.path.exists(arquivo_log): return
+    arquivo_img = "dashboard_investimento.png"
+    
+    if not os.path.exists(arquivo_log):
+        print("Arquivo CSV nao encontrado.")
+        return
 
-    df_historico = pd.read_csv(arquivo_log)
-    df_historico['data'] = pd.to_datetime(df_historico['data'])
-    ultima_data = df_historico['data'].max()
-    df_hoje = df_historico[df_historico['data'] == ultima_data]
+    # 1. Carregar dados
+    df = pd.read_csv(arquivo_log)
+    df['data'] = pd.to_datetime(df['data'])
+    
+    # 2. Definir a data mais recente (hoje)
+    hoje = df['data'].max()
+    
+    # 3. Filtrar apenas os dados de HOJE e remover duplicatas de cada ticker
+    # Mantemos o 'last' para pegar a última previsão gerada no dia
+    df_hoje = df[df['data'] == hoje].drop_duplicates(subset=['ticker'], keep='last')
 
-    # Construindo o corpo da mensagem
-    msg_zap = f"*RESUMO QUANTECH - {ultima_data.strftime('%d/%m/%Y')}*%0A%0A"
+    # Inicializar PDF
+    pdf = PDFRelatorio()
+    pdf.add_page()
+    pdf.set_font("Arial", size=12)
+    pdf.cell(0, 10, f"Data da Analise: {hoje.strftime('%d/%m/%Y')}", 0, 1) # Agora 'hoje' existe!
+    pdf.ln(5)
+
+    msg_zap = f"*RESUMO QUANTECH - {hoje.strftime('%d/%m/%Y')}*%0A%0A"
 
     for _, linha in df_hoje.iterrows():
         ticker = linha['ticker']
         try:
-            hist = yf.Ticker(ticker).history(period="1mo")
-            preco_atual = hist['Close'].iloc[-1]
+            # Tratamento de recomendacao
+            rec_raw = str(linha.get('recomendacao', 'MANTER')).upper()
+            rec = 'MANTER' if rec_raw == 'NAN' else rec_raw
             
-            # Cálculo rápido de Bollinger
+            # Coleta de dados
+            hist = yf.Ticker(ticker).history(period="1mo")
+            if len(hist) < 2: continue
+            
+            preco_atual = hist['Close'].iloc[-1]
+            var_diaria = ((preco_atual / hist['Close'].iloc[-2]) - 1) * 100
+            
+            # Bollinger
             ma20 = hist['Close'].rolling(20).mean().iloc[-1]
             std20 = hist['Close'].rolling(20).std().iloc[-1]
-            percent_b = ((preco_atual - (ma20 - 2*std20)) / (4*std20)) * 100
-
-            # Formatação para URL (Trocar espaços por + ou %20)
-            rec = "🟢COMPRA" if linha['recomendacao'] == "COMPRA" else "🔴VENDA" if linha['recomendacao'] == "VENDA" else "⚪MANTER"
+            bb_upper, bb_lower = ma20 + (std20 * 2), ma20 - (std20 * 2)
+            proximidade_bb = ((preco_atual - bb_lower) / (bb_upper - bb_lower)) * 100
             
-            item = f"*{ticker}*: {rec}%0A"
-            item += f"Preço: R$ {preco_atual:.2f}%0A"
-            item += f"Alvo: R$ {linha['previsao_ia']:.2f}%0A"
-            item += f"Bollinger: {percent_b:.1f}%25%0A%0A"
-            msg_zap += item
-        except: continue
+            # Estilo PDF por Recomendacao
+            if rec == "COMPRA": pdf.set_text_color(0, 128, 0)
+            elif rec == "VENDA": pdf.set_text_color(255, 0, 0)
+            else: pdf.set_text_color(0, 0, 0)
 
-    # Disparar
+            pdf.set_font("Arial", 'B', 11)
+            pdf.cell(0, 8, f"Ativo: {ticker} | Sugestao: {rec}", 1, 1, 'L')
+            
+            pdf.set_text_color(0, 0, 0)
+            pdf.set_font("Arial", size=9)
+            pdf.cell(0, 6, f"Preco: R$ {preco_atual:.2f} | Var Dia: {var_diaria:.2f}%", 0, 1)
+            pdf.cell(0, 6, f"Alvo IA: R$ {linha['previsao_ia']:.2f} | Potencial: {linha['potencial_ganho']:.2f}%", 0, 1)
+            
+            status_bb = "Normal"
+            if proximidade_bb > 90: status_bb = "Sobrecomprado"
+            elif proximidade_bb < 10: status_bb = "Sobrevendido"
+            pdf.cell(0, 6, f"Bollinger: {proximidade_bb:.1f}% ({status_bb})", 0, 1)
+            pdf.ln(2)
+
+            # WhatsApp
+            emoji = "🟢" if rec == "COMPRA" else "🔴" if rec == "VENDA" else "⚪"
+            msg_zap += f"*{ticker}*: {emoji}{rec}%0A"
+            msg_zap += f"Preço: R$ {preco_atual:.2f} | Var: {var_diaria:.2f}%25%0A%0A"
+
+        except Exception as e:
+            print(f"Erro no ticker {ticker}: {e}")
+
+    # Inserir Grafico no final do PDF se existir
+    if os.path.exists(arquivo_img):
+        pdf.add_page()
+        pdf.set_font("Arial", 'B', 14)
+        pdf.cell(0, 10, "Grafico de Potencial de Ganho", 0, 1, 'C')
+        pdf.image(arquivo_img, x=10, y=30, w=190)
+
+    pdf.output("relatorio_diario.pdf")
+    print("PDF Gerado com sucesso!")
     enviar_whatsapp(msg_zap)
 
-
-def gerar_analise_detalhada(arquivo_log="historico_previsoes.csv"):
-    try:
-        df = pd.read_csv(arquivo_log)
-        df['data'] = pd.to_datetime(df['data'])
-        hoje = df['data'].max()
-        
-        print(f"\n===== RELATÓRIO DE DESEMPENHO ({hoje.strftime('%d/%m/%Y')}) =====")
-        
-        tickers = df['ticker'].unique()
-        
-        for ticker in tickers:
-            # Filtrar dados da ação específica
-            dados_ticker = df[df['ticker'] == ticker].sort_values('data')
-            if dados_ticker.empty: continue
-            
-            # 1. Variação Diária (Último fechamento vs Penúltimo)
-            info_atual = yf.Ticker(ticker).history(period="2d")
-            if len(info_atual) >= 2:
-                var_diaria = ((info_atual['Close'].iloc[-1] / info_atual['Close'].iloc[-2]) - 1) * 100
-            else:
-                var_diaria = 0.0
-
-            # 2. Desempenho Mensal (Aproximado últimos 30 dias)
-            data_mes_passado = hoje - timedelta(days=30)
-            df_mes = dados_ticker[dados_ticker['data'] >= data_mes_passado]
-            
-            if not df_mes.empty:
-                preco_inicio = df_mes['preco_atual'].iloc[0]
-                preco_fim = df_mes['preco_atual'].iloc[-1]
-                perf_mensal = ((preco_fim / preco_inicio) - 1) * 100
-            else:
-                perf_mensal = 0.0
-
-            # 3. Proximidade com Bollinger (Usando dados atuais do Yahoo Finance)
-            # Precisamos recalcular os indicadores para o preço de agora
-            hist = yf.Ticker(ticker).history(period="1mo")
-            ma20 = hist['Close'].rolling(20).mean().iloc[-1]
-            std20 = hist['Close'].rolling(20).std().iloc[-1]
-            bb_upper = ma20 + (std20 * 2)
-            bb_lower = ma20 - (std20 * 2)
-            preco_atual = hist['Close'].iloc[-1]
-            
-            # Cálculo de proximidade (0% = Banda Inferior, 100% = Banda Superior)
-            proximidade_bb = ((preco_atual - bb_lower) / (bb_upper - bb_lower)) * 100
-
-            # Output formatado
-            print(f"\nATIVO: {ticker}")
-            print(f"  > Var. Diária: {var_diaria:>6.2f}%")
-            print(f"  > Perf. Mensal: {perf_mensal:>5.2f}%")
-            print(f"  > Posicionamento Bollinger: {proximidade_bb:.1f}%")
-            
-            if proximidade_bb > 90:
-                print("    [!] Alerta: Sobrecomprado (Próximo à Banda Superior)")
-            elif proximidade_bb < 10:
-                print("    [!] Alerta: Sobrevendido (Próximo à Banda Inferior)")
-            else:
-                print("    [-] Tendência: Dentro da normalidade")
-
-    except Exception as e:
-        print(f"Erro ao gerar relatório: {e}")
-    
-
 if __name__ == "__main__":
-    gerar_relatorio()
-    gerar_analise_detalhada()
+    gerar_sistema_completo()
