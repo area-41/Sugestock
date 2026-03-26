@@ -29,6 +29,9 @@ jobs:
       - name: Executar Script LSTM
         run: python main.py
 
+      - name: Gerar Relatorio de Performance
+        run: python relatorio.py
+
       - name: Salvar alteracoes (Logs e Modelos)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
