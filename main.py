@@ -8,8 +8,12 @@ import os
 import joblib
 from datetime import datetime
 from sklearn.preprocessing import MinMaxScaler
-from tensorflow.keras.models import Sequential, load_model
-from tensorflow.keras.layers import LSTM, Dense, Dropout
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
+
+# Silenciar logs desnecessários
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
 # Configurações
 acoes_brasil = {
@@ -19,17 +23,19 @@ acoes_brasil = {
 }
 
 MODEL_DIR, DATA_LOG = "models", "historico_previsoes.csv"
-WEEKLY_LOG, EQUITY_LOG = "recomendacoes_semanais.csv", "equity_curve.csv"
 DASH_IMG = "dashboard_investimento.png"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
 def eh_feriado_b3():
-    if datetime.now().weekday() >= 5: return True
+    hoje = datetime.now()
+    if hoje.weekday() >= 5: return True
     try:
+        # Verifica se há dados recentes do Ibovespa
         return yf.Ticker("^BVSP").history(period="1d").empty
     except: return True
 
 def calcular_indicadores(df):
+    df = df.copy()
     delta = df['Close'].diff()
     gain = (delta.where(delta > 0, 0)).rolling(14).mean()
     loss = (-delta.where(delta < 0, 0)).rolling(14).mean()
@@ -41,21 +47,21 @@ def calcular_indicadores(df):
     return df.dropna()
 
 def preparar_dados_lstm(df, window=10):
-    """Prepara os dados no formato (amostras, time_steps, features)."""
     features = ['Close', 'RSI', 'BB_Upper', 'BB_Lower']
     scaler = MinMaxScaler()
     scaled_data = scaler.fit_transform(df[features])
-    
+
     X, y = [], []
     for i in range(window, len(scaled_data)):
         X.append(scaled_data[i-window:i])
-        y.append(scaled_data[i, 0]) # Prever o próximo 'Close'
-        
-    return np.array(X), np.array(y), scaler
+        y.append(scaled_data[i, 0])
+
+    return np.array(X).astype('float32'), np.array(y).astype('float32'), scaler
 
 def criar_modelo_lstm(input_shape):
     model = Sequential([
-        LSTM(50, return_sequences=True, input_shape=input_shape),
+        Input(shape=input_shape), # Forma moderna de definir a entrada
+        LSTM(50, return_sequences=True),
         Dropout(0.2),
         LSTM(50, return_sequences=False),
         Dropout(0.2),
@@ -67,37 +73,42 @@ def criar_modelo_lstm(input_shape):
 
 def daily_cycle():
     if eh_feriado_b3():
-        if not os.path.exists(DASH_IMG): plt.figure().savefig(DASH_IMG)
+        print("Hoje não há pregão na B3.")
         return
 
     hoje_str = datetime.now().strftime('%Y-%m-%d')
     results = []
+    FEATURES_LIST = ['Close', 'RSI', 'BB_Upper', 'BB_Lower']
 
-    for ticker in list(acoes_brasil.keys()):
+    for ticker in acoes_brasil.keys():
         try:
-            df = yf.Ticker(ticker).history(period="5y")
-            df = calcular_indicadores(df)
+            print(f"Processando {ticker}...")
+            df_raw = yf.Ticker(ticker).history(period="5y")
+            df = calcular_indicadores(df_raw)
+            
             if len(df) < 50: continue
 
-            # Preparação Deep Learning
             X, y, scaler = preparar_dados_lstm(df)
-            
-            # Treinamento (Simplificado para rodar no GitHub Actions)
+
+            # Treinamento
             model = criar_modelo_lstm((X.shape[1], X.shape[2]))
             model.fit(X, y, epochs=5, batch_size=32, verbose=0)
-            
-            # Salvar Modelo e Scaler
-            model.save(os.path.join(MODEL_DIR, f"{ticker}_lstm.h5"))
+
+            # Salvar (Usando .keras que é o formato padrão atual)
+            model.save(os.path.join(MODEL_DIR, f"{ticker}_lstm.keras"))
             joblib.dump(scaler, os.path.join(MODEL_DIR, f"{ticker}_scaler.pkl"))
 
             # Previsão
-            last_window = scaler.transform(df[['Close', 'RSI', 'BB_Upper', 'BB_Lower']].tail(10))
-            last_window = np.expand_dims(last_window, axis=0)
+            # Importante: usar os mesmos indicadores calculados para a última janela
+            last_window_df = df[FEATURES_LIST].tail(10)
+            last_window_scaled = scaler.transform(last_window_df)
+            last_window_final = np.expand_dims(last_window_scaled, axis=0).astype('float32')
+
+            # Previsão direta para evitar warnings de retracing
+            pred_scaled = model(last_window_final, training=False)
             
-            pred_scaled = model.predict(last_window, verbose=0)
-            # Inversão do scaler para preço real (dummy inverse para simplificar)
-            dummy = np.zeros((1, 4))
-            dummy[0, 0] = pred_scaled
+            dummy = np.zeros((1, len(FEATURES_LIST)))
+            dummy[0, 0] = pred_scaled.numpy()[0, 0]
             pred_real = scaler.inverse_transform(dummy)[0, 0]
 
             last_close = df['Close'].iloc[-1]
@@ -106,24 +117,31 @@ def daily_cycle():
             results.append({
                 'data': hoje_str, 'ticker': ticker, 'preco_atual': round(last_close, 2),
                 'previsao_ia': round(pred_real, 2), 'potencial_ganho': round(potencial, 2),
-                'take_profit': round(min(df['BB_Upper'].iloc[-1], last_close * 1.08), 2),
-                'stop_loss': round(max(df['BB_Lower'].iloc[-1], last_close * 0.95), 2),
                 'recomendacao': "COMPRA" if potencial > 1.2 else "VENDA" if potencial < -1.2 else "MANTER"
             })
-        except Exception as e: print(f"Erro {ticker}: {e}")
+            
+            # Limpar memória para não travar o GitHub Actions
+            tf.keras.backend.clear_session()
+
+        except Exception as e:
+            print(f"Erro em {ticker}: {e}")
 
     if results:
         df_res = pd.DataFrame(results)
-        # (Lógica de persistência e dashboard igual à anterior)
-        top_5 = df_res.sort_values(by='potencial_ganho', ascending=False).head(5)
-        print(f"\n--- DASHBOARD LSTM ---")
-        print(top_5[['ticker', 'preco_atual', 'previsao_ia', 'recomendacao']])
-        
-        # Gerar Dashboard visual básico
+        # Salvar CSV
+        if os.path.exists(DATA_LOG):
+            df_res.to_csv(DATA_LOG, mode='a', header=False, index=False)
+        else:
+            df_res.to_csv(DATA_LOG, index=False)
+
+        # Dashboard simples
         plt.figure(figsize=(10,5))
-        plt.bar(df_res['ticker'], df_res['potencial_ganho'], color='blue')
+        plt.bar(df_res['ticker'], df_res['potencial_ganho'], color='skyblue')
+        plt.axhline(0, color='black', linewidth=0.8)
+        plt.title(f"Potencial de Ganho LSTM - {hoje_str}")
         plt.savefig(DASH_IMG)
         plt.close()
+        print(f"Ciclo finalizado. Dashboard salvo em {DASH_IMG}")
 
 if __name__ == "__main__":
     daily_cycle()
