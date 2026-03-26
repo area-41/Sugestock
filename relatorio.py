@@ -4,21 +4,30 @@ import os
 import requests
 from datetime import datetime, timedelta
 
+import urllib.parse
+
 # CONFIGURAÇÕES DO WHATSAPP (Substitua pelos seus dados)
 # Dica: No GitHub, use Secrets para não expor seu telefone no código!
 PHONE = os.getenv("WA_PHONE")
 API_KEY = os.getenv("WA_API_KEY")
 
 def enviar_whatsapp(mensagem):
-    url = f"https://api.callmebot.com/whatsapp.php?phone={PHONE}&text={mensagem}&apikey={API_KEY}"
+    # Codifica a mensagem para o formato de URL (resolve problemas de espaços e emojis)
+    mensagem_codificada = urllib.parse.quote(mensagem)
+    url = f"https://api.callmebot.com/whatsapp.php?phone={PHONE}&text={mensagem_codificada}&apikey={API_KEY}"
+    
     try:
         response = requests.get(url)
-        if response.status_code == 200:
+        # O CallMeBot às vezes retorna 200, 201 ou até 202. 
+        # Vamos considerar qualquer 2xx como sucesso no log, mas focar na correção da URL.
+        if response.ok:
             print("Mensagem enviada com sucesso para o WhatsApp!")
         else:
-            print(f"Erro ao enviar: {response.status_code}")
+            print(f"Erro ao enviar: {response.status_code} - {response.text}")
     except Exception as e:
         print(f"Falha na conexão: {e}")
+
+
 
 def gerar_relatorio():
     arquivo_log = "historico_previsoes.csv"
