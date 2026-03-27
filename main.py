@@ -30,7 +30,6 @@ def eh_feriado_b3():
     hoje = datetime.now()
     if hoje.weekday() >= 5: return True
     try:
-        # Verifica se há dados recentes do Ibovespa
         return yf.Ticker("^BVSP").history(period="1d").empty
     except: return True
 
@@ -50,17 +49,15 @@ def preparar_dados_lstm(df, window=10):
     features = ['Close', 'RSI', 'BB_Upper', 'BB_Lower']
     scaler = MinMaxScaler()
     scaled_data = scaler.fit_transform(df[features])
-
     X, y = [], []
     for i in range(window, len(scaled_data)):
         X.append(scaled_data[i-window:i])
         y.append(scaled_data[i, 0])
-
     return np.array(X).astype('float32'), np.array(y).astype('float32'), scaler
 
 def criar_modelo_lstm(input_shape):
     model = Sequential([
-        Input(shape=input_shape), # Forma moderna de definir a entrada
+        Input(shape=input_shape),
         LSTM(50, return_sequences=True),
         Dropout(0.2),
         LSTM(50, return_sequences=False),
@@ -76,7 +73,7 @@ def daily_cycle():
         print("Hoje não há pregão na B3.")
         return
 
-    hoje_str = datetime.now().strftime('%Y-%m-%d')
+    hoje_str = datetime.now().strftime('%d/%m/%Y')
     results = []
     FEATURES_LIST = ['Close', 'RSI', 'BB_Upper', 'BB_Lower']
 
@@ -85,28 +82,20 @@ def daily_cycle():
             print(f"Processando {ticker}...")
             df_raw = yf.Ticker(ticker).history(period="5y")
             df = calcular_indicadores(df_raw)
-            
             if len(df) < 50: continue
 
             X, y, scaler = preparar_dados_lstm(df)
-
-            # Treinamento
             model = criar_modelo_lstm((X.shape[1], X.shape[2]))
             model.fit(X, y, epochs=5, batch_size=32, verbose=0)
 
-            # Salvar (Usando .keras que é o formato padrão atual)
             model.save(os.path.join(MODEL_DIR, f"{ticker}_lstm.keras"))
             joblib.dump(scaler, os.path.join(MODEL_DIR, f"{ticker}_scaler.pkl"))
 
-            # Previsão
-            # Importante: usar os mesmos indicadores calculados para a última janela
             last_window_df = df[FEATURES_LIST].tail(10)
             last_window_scaled = scaler.transform(last_window_df)
             last_window_final = np.expand_dims(last_window_scaled, axis=0).astype('float32')
 
-            # Previsão direta para evitar warnings de retracing
             pred_scaled = model(last_window_final, training=False)
-            
             dummy = np.zeros((1, len(FEATURES_LIST)))
             dummy[0, 0] = pred_scaled.numpy()[0, 0]
             pred_real = scaler.inverse_transform(dummy)[0, 0]
@@ -115,33 +104,57 @@ def daily_cycle():
             potencial = ((pred_real - last_close) / last_close) * 100
 
             results.append({
-                'data': hoje_str, 'ticker': ticker, 'preco_atual': round(last_close, 2),
-                'previsao_ia': round(pred_real, 2), 'potencial_ganho': round(potencial, 2),
+                'data': datetime.now().strftime('%Y-%m-%d'), 
+                'ticker': ticker, 
+                'preco_atual': round(last_close, 2),
+                'previsao_ia': round(pred_real, 2), 
+                'potencial_ganho': round(potencial, 2),
                 'recomendacao': "COMPRA" if potencial > 1.2 else "VENDA" if potencial < -1.2 else "MANTER"
             })
-            
-            # Limpar memória para não travar o GitHub Actions
             tf.keras.backend.clear_session()
-
         except Exception as e:
             print(f"Erro em {ticker}: {e}")
 
     if results:
         df_res = pd.DataFrame(results)
+        
         # Salvar CSV
         if os.path.exists(DATA_LOG):
             df_res.to_csv(DATA_LOG, mode='a', header=False, index=False)
         else:
             df_res.to_csv(DATA_LOG, index=False)
 
-        # Dashboard simples
-        plt.figure(figsize=(10,5))
-        plt.bar(df_res['ticker'], df_res['potencial_ganho'], color='skyblue')
-        plt.axhline(0, color='black', linewidth=0.8)
-        plt.title(f"Potencial de Ganho LSTM - {hoje_str}")
-        plt.savefig(DASH_IMG)
+        # --- GERAÇÃO DO DASHBOARD MELHORADO ---
+        # 1. Ordenar do maior potencial para o menor
+        df_res = df_res.sort_values(by='potencial_ganho', ascending=False)
+        
+        # 2. Definir cores dinâmicas
+        cores = ['#2ecc71' if x > 0 else '#e74c3c' for x in df_res['potencial_ganho']]
+
+        plt.figure(figsize=(12, 6))
+        bars = plt.bar(df_res['ticker'], df_res['potencial_ganho'], color=cores, edgecolor='black', alpha=0.8)
+        
+        # 3. Adicionar linha no zero e grade
+        plt.axhline(0, color='black', linewidth=1.2)
+        plt.grid(axis='y', linestyle='--', alpha=0.6)
+
+        # 4. Adicionar rótulos de valores sobre as barras
+        for bar in bars:
+            yval = bar.get_height()
+            plt.text(bar.get_x() + bar.get_width()/2, yval + (0.2 if yval > 0 else -0.8), 
+                     f'{yval:.1f}%', ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+        plt.title(f"Previsão de Potencial de Valorização - {hoje_str}", fontsize=14, pad=35)
+        plt.ylabel("Potencial Esperado (%)", fontsize=12)
+        plt.xticks(rotation=45)
+        plt.ylim(df_res['potencial_ganho'].min() - 2, df_res['potencial_ganho'].max() + 2)
+        
+        plt.subplots_adjust(top=0.85) # Dá 15% de margem no topo da imagem
+        plt.tight_layout()
+        plt.savefig(DASH_IMG, dpi=150)
         plt.close()
         print(f"Ciclo finalizado. Dashboard salvo em {DASH_IMG}")
+
 
 if __name__ == "__main__":
     daily_cycle()

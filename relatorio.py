@@ -112,7 +112,8 @@ def gerar_sistema_completo():
     if os.path.exists(arquivo_img):
         pdf.add_page()
         pdf.set_font("Arial", 'B', 14)
-        pdf.cell(0, 10, "Grafico de Potencial de Ganho", 0, 1, 'C')
+        # 0 = largura total, 10 = altura, 'C' = Centralizado, 1 = pula linha após
+        pdf.cell(0, 10, "ANÁLISE PREDITIVA: POTENCIAL DE VALORIZAÇÃO", 0, 1, 'C')
         pdf.image(arquivo_img, x=10, y=30, w=190)
 
     pdf.output("relatorio_diario.pdf")
