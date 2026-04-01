@@ -32,7 +32,7 @@ jobs:
       - name: Gerar Relatorio de Performance
         run: python relatorio.py
       
-      - name: Gerar Relatorio Vanaçado
+      - name: Gerar Relatorio Avancado
         run: python relatorio_avancado.py
 
       - name: Arquivar Relatorio PDF
