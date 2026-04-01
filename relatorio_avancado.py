@@ -174,7 +174,7 @@ def gerar_relatorio_avancado():
     if not os.path.exists("relatorios"): os.makedirs("relatorios")
     nome_final = f"relatorios/INVEST_INTEGRADO_{data_rel}.pdf"
     pdf.output(nome_final)
-    print(f"Relatório Integrado gerado com sucesso: {nome_final}")
+    print(f"Relatório Integrado gerado com sucesso em pdf: {nome_final}")
 
 if __name__ == "__main__":
     gerar_relatorio_avancado()
