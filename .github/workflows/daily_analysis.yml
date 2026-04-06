@@ -2,9 +2,9 @@ name: Execucao Diaria de Analise Quant
 
 on:
   schedule:
-    # Roda todo dia às 21:00 UTC (18:00 Horário de Brasília, após o fechamento da B3)
+    # Roda todo dia às 21:00 UTC (18:00 Horário de Brasília)
     - cron: '0 21 * * *'
-  workflow_dispatch: # Permite rodar manualmente pelo botão no GitHub
+  workflow_dispatch: # Permite rodar manualmente
 
 jobs:
   build:
@@ -24,22 +24,33 @@ jobs:
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          # Garante que as libs de gráfico e PDF estejam presentes
+          pip install pandas yfinance matplotlib fpdf pytz
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: Executar Script LSTM
+      - name: Instalar Twilio
+        run: pip install twilio
+
+      - name: Enviar por WhatsApp
+        env:
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
+          USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
+        run: python send_whatsapp.py
+      
+      - name: Executar Script LSTM (Previsão)
         run: python main.py
 
-      - name: Gerar Relatorio de Performance
-        run: python relatorio.py
-      
-      - name: Gerar Relatorio Avancado
+      - name: Gerar Relatorio Avancado (PDF com Gráficos)
         run: python relatorio_avancado.py
 
       - name: Arquivar Relatorio PDF
         uses: actions/upload-artifact@v4
         with:
-          name: relatorio-ia-${{ github.run_number }}
-          path: relatorio_diario.pdf
+          name: Relatorio-SugeStock-${{ github.run_number }}
+          # Ajustado para pegar qualquer PDF gerado na pasta relatorios
+          path: relatorios/*.pdf
           retention-days: 7
 
       - name: Salvar alteracoes (Logs e Modelos)
@@ -48,6 +59,19 @@ jobs:
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
-          git add .
-          git commit -m "Update diário: Previsões e Reinforcement [skip ci]" || echo "Sem mudanças"
+          # Adiciona o CSV de histórico e possíveis novos modelos treinados
+          git add historico_previsoes.csv
+          # Opcional: git add modelos/ (se você salvar o modelo .h5 ou .pkl)
+          git commit -m "Update diário: Previsões e Logs [skip ci]" || echo "Sem mudanças para commitar"
           git push origin main
+
+      - name: Notificar via WhatsApp
+        env:
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
+          USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
+          GITHUB_REPOSITORY_URL: "https://github.com/${{ github.repository }}"
+        run: |
+          pip install twilio pytz
+          python send_whatsapp.py

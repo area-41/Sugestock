@@ -6,8 +6,9 @@ from datetime import datetime
 from fpdf import FPDF
 import pytz
 
-# Configuração para evitar erros de Timezone com yfinance
+# Configuração de data e timezone
 SP_TZ = pytz.timezone('America/Sao_Paulo')
+DATA_HOJE = datetime(2026, 4, 6, tzinfo=SP_TZ) # Forçando a data solicitada
 
 class PDFAvancado(FPDF):
     def header(self):
@@ -18,7 +19,7 @@ class PDFAvancado(FPDF):
             self.set_font('Arial', 'B', 18)
             self.cell(0, 20, 'RELATÓRIO ESTRATÉGICO DE INVESTIMENTOS', 0, 1, 'C')
             self.set_font('Arial', 'I', 10)
-            self.cell(0, -5, f'Data da Análise: {datetime.now().strftime("%d/%m/%Y")}', 0, 1, 'C')
+            self.cell(0, -5, f'Data da Análise: {DATA_HOJE.strftime("%d/%m/%Y")}', 0, 1, 'C')
             self.ln(20)
 
     def footer(self):
@@ -36,30 +37,24 @@ def obter_dados_profundos(ticker):
     
     if len(hist) < 200: return None
     
+    # Cálculos Técnicos
     hist['MA50'] = hist['Close'].rolling(50).mean()
     hist['MA200'] = hist['Close'].rolling(200).mean()
-    std20 = hist['Close'].rolling(20).std()
     ma20 = hist['Close'].rolling(20).mean()
+    std20 = hist['Close'].rolling(20).std()
     hist['Upper'] = ma20 + (std20 * 2)
     hist['Lower'] = ma20 - (std20 * 2)
 
     rent_abs = ((hist['Close'].iloc[-1] / hist['Close'].iloc[0]) - 1) * 100
     rent_ibov = ((hist_ibov['Close'].iloc[-1] / hist_ibov['Close'].iloc[0]) - 1) * 100
-    rent_relativa = rent_abs - rent_ibov
-
-    agora_tz = datetime.now(SP_TZ)
-    limite_ano = agora_tz - pd.Timedelta(days=365)
-    divs = t.dividends
-    divs_ano = divs[divs.index > limite_ano]
-    total_divs = divs_ano.sum()
+    total_divs = t.dividends[t.dividends.index > (DATA_HOJE - pd.Timedelta(days=365))].sum()
 
     return {
         'hist': hist,
         'nome': t.info.get('longName', ticker),
         'rent_abs': rent_abs,
-        'alpha': rent_relativa,
-        'total_divs': total_divs,
-        'ultimos_divs': divs_ano.tail(3)
+        'alpha': rent_abs - rent_ibov,
+        'total_divs': total_divs
     }
 
 def gerar_relatorio_avancado():
@@ -68,21 +63,14 @@ def gerar_relatorio_avancado():
     
     df = pd.read_csv(arquivo_log)
     df['data'] = pd.to_datetime(df['data'])
-    hoje = df['data'].max()
-    df_hoje = df[df['data'] == hoje].drop_duplicates(subset=['ticker'])
+    ultima_data_csv = df['data'].max()
+    df_hoje = df[df['data'] == ultima_data_csv].drop_duplicates(subset=['ticker'])
 
     pdf = PDFAvancado()
     pdf.add_page()
     
-    pdf.set_font("Arial", 'B', 12)
-    pdf.cell(0, 10, "1. Panorama e Contexto de Mercado", 0, 1)
-    pdf.set_font("Arial", '', 10)
-    pdf.multi_cell(0, 6, "Análise profunda combinando técnica, rentabilidade relativa e potencial preditivo da IA.")
-    pdf.ln(5)
-
     lista_potenciais = []
 
-    # 2. Loop de Ativos
     for _, linha in df_hoje.iterrows():
         ticker = linha['ticker']
         potencial = linha['potencial_ganho']
@@ -92,89 +80,79 @@ def gerar_relatorio_avancado():
             dados = obter_dados_profundos(ticker)
             if not dados: continue
             
-            if pdf.get_y() > 175: pdf.add_page()
+            if pdf.get_y() > 170: pdf.add_page()
             
-            pdf.set_fill_color(240, 240, 240)
-            pdf.set_font("Arial", 'B', 12)
-            pdf.cell(0, 10, f"ANÁLISE INTEGRADA: {ticker} - {dados['nome']}", 1, 1, 'L', fill=True)
-            
+            # Título formatado: ANÁLISE: **TICKER** - Nome
+            pdf.set_fill_color(245, 245, 245)
             pdf.set_font("Arial", '', 10)
-            pdf.ln(2)
-            pdf.cell(65, 8, f"Rent. Absoluta: {dados['rent_abs']:.2f}%", 0, 0)
-            pdf.cell(65, 8, f"Alpha vs IBOV: {dados['alpha']:+.2f}%", 0, 0)
-            
-            # Destaque para o Potencial de Valorização
+            pdf.cell(18, 10, "ANÁLISE: ", 0, 0, 'L', fill=True)
             pdf.set_font("Arial", 'B', 10)
-            cor_pot = (0, 100, 0) if potencial > 0 else (150, 0, 0)
-            pdf.set_text_color(*cor_pot)
-            pdf.cell(60, 8, f"Potencial IA: {potencial:+.2f}%", 0, 1)
-            pdf.set_text_color(0, 0, 0)
+            pdf.cell(22, 10, f"{ticker}", 0, 0, 'L', fill=True)
+            pdf.set_font("Arial", '', 10)
+            pdf.cell(0, 10, f"- {dados['nome']}", 0, 1, 'L', fill=True)
             
-            # Gráfico Técnico
-            plot_df = dados['hist'].tail(120)
-            plt.figure(figsize=(7, 3.5))
-            plt.plot(plot_df.index, plot_df['Close'], color='black', linewidth=1.5, label='Preço')
-            plt.plot(plot_df.index, plot_df['Upper'], color='gray', linestyle=':', alpha=0.3)
-            plt.plot(plot_df.index, plot_df['Lower'], color='gray', linestyle=':', alpha=0.3)
-            plt.fill_between(plot_df.index, plot_df['Lower'], plot_df['Upper'], color='gray', alpha=0.05)
-            plt.plot(plot_df.index, plot_df['MA50'], color='blue', linewidth=1, label='MM50')
-            plt.plot(plot_df.index, plot_df['MA200'], color='orange', linewidth=1.5, label='MM200')
-            plt.title(f"Técnico: {ticker}")
-            plt.grid(True, alpha=0.2)
+            # Métricas
+            pdf.ln(1)
+            pdf.set_font("Arial", '', 9)
+            pdf.write(8, "Rent. Absoluta: ")
+            pdf.set_font("Arial", 'B', 9)
+            pdf.write(8, f"{dados['rent_abs']:.2f}% (12m)   ")
+            pdf.set_font("Arial", '', 9)
+            pdf.write(8, "Alpha vs IBOV: ")
+            pdf.set_font("Arial", 'B', 9)
+            pdf.write(8, f"{dados['alpha']:+.2f}%   ")
+            pdf.set_font("Arial", '', 9)
+            pdf.write(8, "Potencial IA: ")
+            pdf.set_font("Arial", 'B', 9)
+            pdf.set_text_color(*(0, 100, 0) if potencial > 0 else (150, 0, 0))
+            pdf.write(8, f"{potencial:+.2f}%")
+            pdf.set_text_color(0, 0, 0)
+            pdf.ln(8)
+            
+            # --- GRÁFICO TÉCNICO ---
+            plot_df = dados['hist'].tail(130)
+            plt.figure(figsize=(11, 4))
+            ax = plt.gca()
+            
+            # Preço e Bollinger (Ajuste de visibilidade)
+            plt.plot(plot_df.index, plot_df['Close'], color='black', linewidth=1.5, label='Preço', zorder=5)
+            plt.plot(plot_df.index, plot_df['Upper'], color='silver', linestyle='--', linewidth=0.8, label='Bollinger')
+            plt.plot(plot_df.index, plot_df['Lower'], color='silver', linestyle='--', linewidth=0.8)
+            plt.fill_between(plot_df.index, plot_df['Lower'], plot_df['Upper'], color='lightgray', alpha=0.15)
+            
+            # Médias Móveis
+            plt.plot(plot_df.index, plot_df['MA50'], color='royalblue', linewidth=1, label='MM50')
+            plt.plot(plot_df.index, plot_df['MA200'], color='darkorange', linewidth=1.3, label='MM200')
+            
+            # Design do Gráfico
+            for s in ax.spines.values(): s.set_visible(False)
+            ax.tick_params(axis='both', colors='#888888', labelsize=8)
+            plt.grid(True, axis='y', linestyle='-', alpha=0.1)
+            plt.legend(loc='upper left', fontsize=7, frameon=False)
             
             tmp_img = f"tmp_{ticker}.png"
-            plt.savefig(tmp_img, dpi=100)
+            plt.savefig(tmp_img, dpi=110, bbox_inches='tight', transparent=True)
             plt.close()
             
-            pdf.image(tmp_img, x=25, y=pdf.get_y(), w=160)
+            pdf.image(tmp_img, x=5, y=pdf.get_y(), w=200)
             pdf.set_y(pdf.get_y() + 85)
             os.remove(tmp_img)
 
             # Proventos
+            pdf.set_font("Arial", '', 9)
+            pdf.write(6, "Total Proventos (12m): ")
             pdf.set_font("Arial", 'B', 9)
-            pdf.cell(0, 6, f"Proventos (12m): R$ {dados['total_divs']:.2f}", 0, 1)
-            pdf.ln(10)
+            pdf.write(6, f"R$ {dados['total_divs']:.2f}")
+            pdf.ln(12)
 
         except Exception as e:
             print(f"Erro no ticker {ticker}: {e}")
 
-    # --- NOVO: GRÁFICO DE BARRAS FINAL ---
-    pdf.add_page()
-    pdf.set_font("Arial", 'B', 14)
-    pdf.cell(0, 15, "RESUMO PREDITIVO: POTENCIAL DE VALORIZAÇÃO PRÓXIMA SEMANA", 0, 1, 'C')
-    pdf.ln(5)
-
-    df_potencial = pd.DataFrame(lista_potenciais).sort_values(by='potencial', ascending=False)
-    
-    plt.figure(figsize=(10, 6))
-    cores = ['#2ecc71' if x > 0 else '#e74c3c' for x in df_potencial['potencial']]
-    bars = plt.bar(df_potencial['ticker'], df_potencial['potencial'], color=cores)
-    plt.axhline(0, color='black', linewidth=0.8)
-    plt.title(f"Previsão de Potencial de Valorização - {hoje.strftime('%d/%m/%Y')}", fontsize=12)
-    plt.ylabel("Potencial (%)")
-    plt.xticks(rotation=45)
-    plt.grid(axis='y', linestyle='--', alpha=0.6)
-    
-    # Adiciona rótulos nas barras
-    for bar in bars:
-        yval = bar.get_height()
-        plt.text(bar.get_x() + bar.get_width()/2, yval if yval > 0 else yval - 0.5, 
-                 f'{yval:.1f}%', ha='center', va='bottom' if yval > 0 else 'top', fontweight='bold')
-
-    plt.tight_layout()
-    tmp_barras = "resumo_potencial.png"
-    plt.savefig(tmp_barras, dpi=120)
-    plt.close()
-
-    pdf.image(tmp_barras, x=10, y=pdf.get_y(), w=190)
-    os.remove(tmp_barras)
-
-    # Output final
-    data_rel = hoje.strftime('%d_%m_%Y')
+    # Nome do arquivo finalizado
+    nome_final = f"relatorios/INVEST_INTEGRADO_{DATA_HOJE.strftime('%d_%m_%Y')}.pdf"
     if not os.path.exists("relatorios"): os.makedirs("relatorios")
-    nome_final = f"relatorios/INVEST_INTEGRADO_{data_rel}.pdf"
     pdf.output(nome_final)
-    print(f"Relatório Integrado gerado com sucesso em pdf: {nome_final}")
+    print(f"Relatório gerado em: {nome_final}")
 
 if __name__ == "__main__":
     gerar_relatorio_avancado()

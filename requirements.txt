@@ -1,9 +1,15 @@
-yfinance
+# --- Core Data Stack ---
 pandas
 numpy
-joblib
+yfinance
+pytz
+
+# --- Machine Learning (LSTM & Processing) ---
+tensorflow>=2.10.0
 scikit-learn
+joblib
+
+# --- Visualização e Relatórios ---
 matplotlib
-tensorflow
-requests
 fpdf
+requests
