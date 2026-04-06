@@ -59,7 +59,7 @@ jobs:
           git config --global user.email "action@github.com"
           # O -f força a inclusão do arquivo mesmo que esteja no .gitignore
           git add -f historico_previsoes.csv
-          git add relatorios/*.pdf
+          git add -f relatorios/*.pdf
           git commit -m "Update diário: Previsões e Relatórios [skip ci]" || echo "Sem mudanças"
           git push origin main
 
