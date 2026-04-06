@@ -57,10 +57,10 @@ jobs:
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
-          # Adiciona o CSV de histórico e possíveis novos modelos treinados
-          git add historico_previsoes.csv
-          # Opcional: git add modelos/ (se você salvar o modelo .h5 ou .pkl)
-          git commit -m "Update diário: Previsões e Logs [skip ci]" || echo "Sem mudanças para commitar"
+          # O -f força a inclusão do arquivo mesmo que esteja no .gitignore
+          git add -f historico_previsoes.csv
+          git add relatorios/*.pdf
+          git commit -m "Update diário: Previsões e Relatórios [skip ci]" || echo "Sem mudanças"
           git push origin main
 
       - name: Instalar Twilio
