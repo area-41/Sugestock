@@ -14,10 +14,10 @@ jobs:
       
     steps:
       - name: Checkout do codigo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Configurar Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.10'
 
@@ -28,22 +28,20 @@ jobs:
           pip install pandas yfinance matplotlib fpdf pytz
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: Instalar Twilio
-        run: pip install twilio
 
-      - name: Enviar por WhatsApp
-        env:
-          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
-          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
-          TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
-          USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
-        run: python send_whatsapp.py
-      
       - name: Executar Script LSTM (Previsão)
         run: python main.py
 
-      - name: Gerar Relatorio Avancado (PDF com Gráficos)
-        run: python relatorio_avancado.py
+
+      - name: Gerar Relatório
+        # Adicionei um check para não quebrar se o CSV não existir
+        run: |
+          if [ -f historico_previsoes.csv ]; then
+            python relatorio_avancado.py
+          else
+            echo "Erro: historico_previsoes.csv não encontrado!"
+            exit 1
+          fi
 
       - name: Arquivar Relatorio PDF
         uses: actions/upload-artifact@v4
@@ -64,6 +62,17 @@ jobs:
           # Opcional: git add modelos/ (se você salvar o modelo .h5 ou .pkl)
           git commit -m "Update diário: Previsões e Logs [skip ci]" || echo "Sem mudanças para commitar"
           git push origin main
+
+      - name: Instalar Twilio
+        run: pip install twilio
+
+      - name: Enviar por WhatsApp
+        env:
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
+          USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
+        run: python send_whatsapp.py
 
       - name: Notificar via WhatsApp
         env:
