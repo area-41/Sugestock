@@ -2,7 +2,8 @@ name: Ações Predictor Daily
 
 on:
   schedule:
-    - cron: '30 21 * * 1-5'
+    # Roda às 22:00 (Brasília) / 01:00 (UTC) de Segunda a Sexta
+    - cron: '0 1 * * 1-5'
   workflow_dispatch:
 
 env:

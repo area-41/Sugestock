@@ -11,6 +11,7 @@ from sklearn.preprocessing import MinMaxScaler
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
+import pytz # Adicionado para controle preciso de fuso horário
 
 # Silenciar logs desnecessários
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
@@ -32,6 +33,45 @@ def eh_feriado_b3():
     try:
         return yf.Ticker("^BVSP").history(period="1d").empty
     except: return True
+
+def eh_dia_util_b3():
+    # Define o fuso horário de São Paulo
+    tz_sp = pytz.timezone('America/Sao_Paulo')
+    agora = datetime.now(tz_sp)
+    
+    # 1. Verificação básica de final de semana (Sábado=5, Domingo=6)
+    if agora.weekday() >= 5:
+        return False
+    
+    # 2. Verificação de feriados conhecidos (Fixos)
+    feriados_fixos = [
+        "01-01", "04-21", "05-01", "09-07", 
+        "10-12", "11-02", "11-15", "11-20", "12-25"
+    ]
+    if agora.strftime('%m-%d') in feriados_fixos:
+        return False
+
+    # 3. Verificação dinâmica via Yahoo Finance
+    # Usamos o fechamento do dia anterior para validar se o mercado está ativo na semana
+    try:
+        ibov = yf.Ticker("^BVSP")
+        # Se não conseguir baixar dados de 1 dia, pode ser um feriado móvel (ex: Carnaval/Páscoa)
+        # Verificamos se houve negociação nos últimos 3 dias úteis
+        check_data = ibov.history(period="3d")
+        if check_data.empty:
+            return False
+        
+        # Validação final: A última data de negociação deve ser recente (não mais que 3 dias atrás)
+        ultima_negociacao = check_data.index[-1].to_pydatetime().replace(tzinfo=None)
+        hoje_sem_tz = agora.replace(tzinfo=None)
+        if (hoje_sem_tz - ultima_negociacao).days > 4:
+            return False
+            
+    except Exception as e:
+        print(f"Erro ao validar pregão: {e}")
+        return True # Na dúvida em dia de semana, tenta rodar
+        
+    return True
 
 def calcular_indicadores(df):
     df = df.copy()
@@ -69,8 +109,9 @@ def criar_modelo_lstm(input_shape):
     return model
 
 def daily_cycle():
-    if eh_feriado_b3():
-        print("Hoje não há pregão na B3.")
+    # Alterado para a nova função de validação
+    if not eh_dia_util_b3():
+        print("Hoje não há pregão na B3 (Final de semana ou Feriado).")
         return
 
     hoje_str = datetime.now().strftime('%d/%m/%Y')
