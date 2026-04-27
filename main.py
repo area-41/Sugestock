@@ -12,6 +12,7 @@ import tensorflow as tf
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
 import pytz # Adicionado para controle preciso de fuso horário
+import requests
 
 # Silenciar logs desnecessários
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
@@ -108,6 +109,48 @@ def criar_modelo_lstm(input_shape):
     model.compile(optimizer='adam', loss='mean_squared_error')
     return model
 
+def enviar_notificacao_telegram(mensagem, caminho_imagem=None):
+    token = os.getenv("TELEGRAM_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    
+    # 1. Enviar Mensagem de Texto
+    url_texto = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = {"chat_id": chat_id, "text": mensagem, "parse_mode": "Markdown"}
+    requests.post(url_texto, data=payload)
+    
+    # 2. Enviar o Dashboard (Opcional)
+    if caminho_imagem:
+        url_foto = f"https://api.telegram.org/bot{token}/sendPhoto"
+        with open(caminho_imagem, 'rb') as photo:
+            requests.post(url_foto, data={'chat_id': chat_id}, files={'photo': photo})
+
+def enviar_relatorio_telegram(data, caminho_dashboard=None):
+    token = os.getenv("TELEGRAM_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    
+    if not token or not chat_id:
+        print("Erro: Credenciais do Telegram não encontradas.")
+        return
+
+    resumo = "📋 *RESUMO DO DIA B3*\n\n"
+    
+    for _, row in data.iterrows():
+        # Ajustado para os nomes exatos do seu dicionário 'results'
+        status = str(row['recomendacao']).upper()
+        emoji = "🟢" if "COMPRA" in status else "🔴" if "VENDA" in status else "🟡"
+        
+        resumo += f"{emoji} *{row['ticker']}*: {status} (R$ {row['preco_atual']:.2f})\n"
+
+    resumo += "\n_Análise gerada automaticamente pelo SugeStock._"
+
+    url_texto = f"https://api.telegram.org/bot{token}/sendMessage"
+    requests.post(url_texto, data={"chat_id": chat_id, "text": resumo, "parse_mode": "Markdown"})
+    
+    if caminho_dashboard and os.path.exists(caminho_dashboard):
+        url_foto = f"https://api.telegram.org/bot{token}/sendPhoto"
+        with open(caminho_dashboard, 'rb') as photo:
+            requests.post(url_foto, data={'chat_id': chat_id}, files={'photo': photo})
+
 def daily_cycle():
     # Alterado para a nova função de validação
     if not eh_dia_util_b3():
@@ -195,6 +238,13 @@ def daily_cycle():
         plt.savefig(DASH_IMG, dpi=150)
         plt.close()
         print(f"Ciclo finalizado. Dashboard salvo em {DASH_IMG}")
+
+        # Exemplo de uso no final do seu loop de ativos:
+        msg = "*🚀 Relatório Diário SugeStock*\n\n✅ Ativos processados com sucesso.\n📈 Destaque: ITUB4 com sinal de COMPRA."
+        enviar_notificacao_telegram(msg, "dashboard_investimento.png")
+
+        # CHAMADA ÚNICA: Envia o relatório detalhado com os nomes corrigidos
+        enviar_relatorio_telegram(df_res, DASH_IMG)
 
 
 if __name__ == "__main__":
