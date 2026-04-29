@@ -1,4 +1,5 @@
 # 📈 SugeStock: Inteligência Quantitativa e Preditiva
+[![Ações Predictor Daily](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml)
 
 ### Algoritmo de previsão de preços de Ações da Bolsa
 
