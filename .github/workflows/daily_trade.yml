@@ -36,7 +36,7 @@ jobs:
         # O "|| exit 1" garante que veremos o erro se ele falhar
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}        
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_ACTIONS: true        
         run: python main.py
-        env:
-          GITHUB_ACTIONS: true
+          
