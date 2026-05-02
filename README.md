@@ -1,71 +1,91 @@
-# 📈 SugeStock: Inteligência Quantitativa e Preditiva
-[![Ações Predictor Daily](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml)
+# SugeStock: Asset Intelligence & Predictive Analytics (B3)
 
-### Algoritmo de previsão de preços de Ações da Bolsa
+[![SugeStock Unified Pipeline](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml)
 
-O SugeStock é um ecossistema de análise de investimentos que combina Modelagem Preditiva (LSTM/Deep Learning) com Análise Técnica Avançada e Relatórios Executivos em PDF. O projeto visa transformar dados brutos do mercado financeiro em insights acionáveis, focando em rentabilidade absoluta, relativa e fluxo de proventos.
+O **SugeStock** é um ecossistema de alta performance desenvolvido para o monitoramento, análise preditiva e reporte automatizado de ativos listados na B3. O sistema integra modelos de **Deep Learning** com fluxos de **MLOps** para fornecer insights técnicos precisos a grupos de investidores, analistas e gestores via Telegram e relatórios estruturados.
 
-### Funcionalidades Principais
-- Análise Preditiva de Curto Prazo: Utiliza modelos de redes neurais para estimar o potencial de valorização dos ativos para a próxima semana.
-- Relatórios Integrados em PDF: Geração automática de relatórios profissionais com design limpo, incluindo:
-  - Performance 12m: Retorno nominal detalhado.
-  - Alpha vs IBOV: Cálculo de performance relativa contra o benchmark brasileiro.
-  - Monitor de Proventos: Histórico de Dividendos e JCP consolidados.
+Este projeto é mantido sob rigorosos padrões de engenharia de software como parte da especialização em Python Avançado da **UTFPR**.
 
-- Visualização Técnica Customizada: Gráficos dinâmicos com Bandas de Bollinger, Médias Móveis (50 e 200 períodos) e volume.
-- Dashboard de Potencial: Gráfico de barras comparativo para tomada de decisão rápida baseada em score de IA.
+---
 
-### Stack Tecnológica
-- Linguagem: Python 3.10+
-- Dados Financeiros: yfinance (Integração direta com Yahoo Finance API).
-- Processamento de Dados: pandas, numpy.
-- Cálculos Estatísticos: pytz para normalização de timezones e scipy para volatilidade.
-- Visualização: matplotlib (gráficos de alta fidelidade sem bordas e com transparência).
-- Geração de Documentos: fpdf (estruturação de relatórios PDF customizados).
+## Funcionalidades Principais
 
-### Detalhes Técnicos e Estatísticos
-1. Indicadores de Performance
-   O SugeStock não olha apenas para o preço, mas para a eficiência do capital:
-   - Rentabilidade Absoluta: $R_a = \frac{P_{atual} - P_{inicial}}{P_{inicial}} \times 100$
-   - Alpha (Excesso de Retorno): Calculado pela diferença aritmética entre o retorno do ativo e o fechamento do Ibovespa no mesmo período.
-2. Análise Técnica (Overlay)
-   - Bandas de Bollinger: Calculadas com desvio padrão de 2 ($\sigma = 2$) sobre uma média móvel simples de 20 dias, identificando zonas de exaustão de preço.
-   - Médias Móveis (Golden/Death Cross): Monitoramento do cruzamento da MM50 sobre a MM200 para identificação de tendências estruturais.
-3. Pipeline de Dados
-   - Ingestão: Coleta de dados OHLC (Open, High, Low, Close) e histórico de dividendos.
-   - Sincronização: Ajuste automático para o fuso horário America/Sao_Paulo (Timezone-aware) para evitar erros de comparação em datas de corte de proventos.
-   - Persistência: Armazenamento de logs de previsão em historico_previsoes.csv para treinamento contínuo do modelo.
-  
-### Instalação e Uso
-1. Clonar o repositório:
-   
-        git clone https://github.com/seu-usuario/sugestock.git
+*   **Inteligência Preditiva de Curto Prazo**: Modelos de redes neurais estimam o potencial de valorização dos ativos para os próximos ciclos.
+*   **Relatórios Avançados (PDF)**: Geração automática de relatórios profissionais com:
+    *   **Performance 12m**: Retorno nominal detalhado.
+    *   **Alpha vs IBOV**: Cálculo de performance relativa contra o benchmark brasileiro.
+    *   **Monitor de Proventos**: Histórico consolidado de Dividendos e JCP.
+*   **Visualização Técnica de Alta Fidelidade**: Gráficos dinâmicos incluindo Bandas de Bollinger, Médias Móveis (50 e 200 períodos) e volume.
+*   **Comunicação Automatizada**: Envio de alertas e dashboards diretamente para grupos de investidores via Telegram.
 
-2. Instalar dependências:
-   
-       pip install -r requirements.txt
-   
-3. Gerar Relatório Estratégico:
-   
-       python relatorio_avancado.py
+---
 
-### Estrutura do Projeto
+## Arquitetura e Stack Tecnológica
 
+### Engine de Inteligência Artificial
+*   **Deep Learning (LSTM)**: Redes Neurais Recorrentes com 100 unidades, otimizadas para captar dependências temporais em séries financeiras complexas.
+*   **Robustez Estatística (Huber Loss)**: Função de perda projetada para tratar a volatilidade extrema e ruídos do mercado de capitais.
+*   **Feature Engineering**: Processamento de sinais OHLC, RSI, volatilidade e indicadores de exaustão de preço.
+
+### Engenharia de MLOps
+*   **Gerenciamento com [UV]**: Utilização do gerenciador **UV** para garantir ambientes determinísticos e instalações ultrarrápidas via `uv.lock`.
+*   **Pipeline CI/CD**: Automação via GitHub Actions para treinamento, inferência e reporte sincronizados com o pregão da B3.
+*   **Sincronização de Dados**: Ajuste automático para o fuso horário `America/Sao_Paulo` (Timezone-aware).
+
+| Tecnologia | Finalidade |
+| :--- | :--- |
+| **Python 3.10+** | Linguagem base do ecossistema. |
+| **TensorFlow** | Framework para construção e execução das redes neurais. |
+| **yfinance** | Ingestão de dados em tempo real da API Yahoo Finance. |
+| **pandas/numpy** | Manipulação e processamento de grandes volumes de dados. |
+| **matplotlib/fpdf** | Geração de dashboards visuais e documentos PDF customizados. |
+
+---
+
+## Estrutura do Projeto
+
+```text
 📂 sugestock
+├── 📂 .github/workflows      # Automação do pipeline (Actions)
+├── 📂 src/                   # Core: Engine de IA e processamento principal
+├── 📂 modelos/               # Repositório de modelos (.keras) e scalers (.pkl)
+├── 📂 legado_files/          # Scripts antigos e ferramentas de apoio
+├── 📂 relatorios/            # PDFs e dashboards gerados
+├── 📄 pyproject.toml         # Metadados e dependências (UV)
+├── 📄 uv.lock                # Trava de versões para reprodutibilidade
+└── 📄 historico_previsoes.csv # Base histórica para feedback de performance
+```
 
-    ├── 📄 main.py                # Engine de processamento e IA
-    ├── 📄 relatorio_avancado.py   # Gerador de PDF e visualização gráfica
-    ├── 📄 historico_previsoes.csv # Base de dados de previsões
-    ├── 📂 modelos                # Modelos treinados
-    ├── 📂 relatorios             # PDFs gerados
-    └── 📄 README.md              # Documentação do projeto
+---
 
+## Instalação e Uso
+
+Este projeto utiliza o **UV** para máxima eficiência. Caso não o tenha instalado, utilize: `curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh`
+
+1. **Clonar o repositório**:
+   ```bash
+   git clone https://github.com/area-41/sugestock.git
+   cd sugestock
+   
+```
+
+2. **Instalar dependências e criar ambiente**:
+   ```bash
+   uv sync
+   ```
+
+3. **Executar o Pipeline de Inteligência**:
+   ```bash
+   uv run src/main.py
+   ```
+
+---
 
 ## ⚠️ Disclaimer
 
-#### *Este projeto tem fins estritamente educacionais e de auxílio analítico. Investimentos em renda variável envolvem riscos. O SugeStock não garante retornos futuros e não deve ser utilizado como única fonte para tomada de decisão financeira.*
+**Este projeto tem fins estritamente educacionais e de auxílio analítico.** Investimentos em renda variável envolvem riscos significativos. As previsões geradas pelo SugeStock são baseadas em dados históricos e modelos matemáticos que não garantem retornos futuros. O sistema não deve ser utilizado como única fonte para tomada de decisão financeira.
 
-
-Desenvolvido por Victor Marques
-
-Inteligência aplicada ao mercado de capitais.
+---
+**Desenvolvido por Victor Marques**  
+*Inteligência aplicada ao mercado de capitais.*
+```
