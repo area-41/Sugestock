@@ -1,10 +1,16 @@
-name: SugeStock Unified Pipeline
+name: SugeStock Unified Pipeline DEV
 
 on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - main
   schedule:
     # Roda às 22:00 (Brasília) / 01:00 (UTC) de Segunda a Sexta
     - cron: '0 1 * * 1-5'
-  workflow_dispatch:
+  workflow_dispatch: # Permite rodar manualmente selecionando a branch
 
 jobs:
   run-analysis:
@@ -15,6 +21,9 @@ jobs:
     steps:
       - name: Checkout código
         uses: actions/checkout@v4
+        with:
+          # Garante que o checkout seja feito na branch que disparou o evento
+          ref: ${{ github.ref }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -30,7 +39,6 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        # Ajustado para o novo caminho na pasta src
         run: python src/main.py
 
       - name: Salvar Alterações (Logs e Modelos)
@@ -38,9 +46,11 @@ jobs:
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
           
-          # Adiciona o log de dados e possíveis novos modelos treinados
-          git add historico_previsoes.csv
-          git add models/*.keras models/*.pkl
+          # Adiciona arquivos se existirem
+          git add historico_previsoes.csv || echo "Arquivo csv não encontrado"
+          git add models/*.keras models/*.pkl || echo "Modelos não encontrados"
           
           git commit -m "chore: update diário de previsões e modelos [skip ci]" || echo "Sem mudanças para commit"
-          git push origin main
+          
+          # O comando abaixo empurra para a branch atual (dev), não forçando a main
+          git push origin HEAD:${{ github.ref_name }}
