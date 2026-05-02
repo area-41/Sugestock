@@ -92,3 +92,5 @@ Este projeto utiliza o **UV** para máxima eficiência. Caso não o tenha instal
 **Desenvolvido por Victor Marques**  
 *Inteligência aplicada ao mercado de capitais.*
 ```
+---
+**Nota Técnica:** Ambiente gerenciado via UV e validado por pipeline de CI/CD.
