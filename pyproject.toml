@@ -1,0 +1,20 @@
+[project]
+name = "sugestock"
+version = "0.1.0"
+description = "Previsão de ativos B3 com LSTM - Especialização Python Avançado UTFPR"
+authors = [
+    { name = "Victor Marques", email = "" }
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "joblib>=1.5.3",
+    "matplotlib>=3.10.9",
+    "numpy>=2.4.4",
+    "pandas>=3.0.2",
+    "pytz>=2026.1.post1",
+    "requests>=2.33.1",
+    "scikit-learn>=1.8.0",
+    "tensorflow>=2.21.0",
+    "yfinance>=1.3.0",
+]

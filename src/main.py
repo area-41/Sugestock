@@ -17,6 +17,9 @@ import requests
 # Silenciar logs desnecessários
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
+# Silenciar avisos de retracing do TensorFlow
+tf.get_logger().setLevel('ERROR')
+
 # --- CONFIGURAÇÕES ---
 acoes_brasil = {
     "ITUB4.SA": "Itaú", "PETR4.SA": "Petrobras", "VALE3.SA": "Vale",
@@ -62,7 +65,7 @@ def preparar_dados_lstm(data, window=10):
     return np.array(X).astype('float32'), np.array(y).astype('float32'), scaler
 
 def criar_modelo_lstm_refinado(input_shape):
-    """Modelo com maior capacidade e perda Huber para estabilidade."""
+    """Modelo com maior capacidade e perda Huber corrigida."""
     model = Sequential([
         Input(shape=input_shape),
         LSTM(100, return_sequences=True),
@@ -72,7 +75,11 @@ def criar_modelo_lstm_refinado(input_shape):
         Dense(50, activation='relu'),
         Dense(1)
     ])
-    model.compile(optimizer='adam', loss='huber_loss')
+    
+    # Usando a classe de perda diretamente para evitar erro de interpretação
+    huber = tf.keras.losses.Huber(delta=1.0)
+    
+    model.compile(optimizer='adam', loss=huber)
     return model
 
 def calcular_performance_passada(ticker):
@@ -121,9 +128,9 @@ def enviar_relatorio_telegram(df_results, caminho_dashboard=None):
 # --- CICLO PRINCIPAL ---
 
 def daily_cycle():
-    if not eh_dia_util_b3():
-        print("Hoje não há pregão na B3.")
-        return
+    # if not eh_dia_util_b3():
+    #     print("Hoje não há pregão na B3.")
+    #     return
 
     hoje_str = datetime.now().strftime('%d/%m/%Y')
     results = []
