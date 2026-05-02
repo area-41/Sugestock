@@ -1,4 +1,10 @@
-name: SugeStock Unified Pipeline
+name: SugeStock Unified Pipeline DEV
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch: # Mantém o botão de rodar manualmente
 
 on:
   schedule:
