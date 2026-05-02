@@ -45,12 +45,9 @@ jobs:
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
+          git add .
+          # O '|| true' evita que o erro de "nada para commitar" quebre o pipeline
+          git commit -m "chore: update diário de previsões e modelos [skip ci]" || true
           
-          # Adiciona arquivos se existirem
-          git add historico_previsoes.csv || echo "Arquivo csv não encontrado"
-          git add models/*.keras models/*.pkl || echo "Modelos não encontrados"
-          
-          git commit -m "chore: update diário de previsões e modelos [skip ci]" || echo "Sem mudanças para commit"
-          
-          # O comando abaixo empurra para a branch atual (dev), não forçando a main
-          git push origin HEAD:${{ github.ref_name }}
+          # Push garantindo o destino correto
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}
