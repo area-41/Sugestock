@@ -63,18 +63,21 @@ Este projeto é mantido sob rigorosos padrões de engenharia de software como pa
 Este projeto utiliza o **UV** para máxima eficiência. Caso não o tenha instalado, utilize: `curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh`
 
 1. **Clonar o repositório**:
+
    ```bash
    git clone https://github.com/area-41/sugestock.git
    cd sugestock
-   
-```
+ 
+   ```
 
 2. **Instalar dependências e criar ambiente**:
+   
    ```bash
    uv sync
    ```
 
 3. **Executar o Pipeline de Inteligência**:
+   
    ```bash
    uv run src/main.py
    ```
