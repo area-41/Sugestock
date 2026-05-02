@@ -1,4 +1,4 @@
-name: Ações Predictor Daily
+name: SugeStock Unified Pipeline
 
 on:
   schedule:
@@ -6,12 +6,8 @@ on:
     - cron: '0 1 * * 1-5'
   workflow_dispatch:
 
-env:
-  # Isso remove o aviso de Node.js 20
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
-  build:
+  run-analysis:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -25,18 +21,26 @@ jobs:
         with:
           python-version: '3.10'
 
-      
       - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
-          # Garanta que o tensorflow esteja na lista abaixo
-          pip install tensorflow yfinance pandas numpy scikit-learn joblib matplotlib
+          pip install tensorflow yfinance pandas numpy scikit-learn joblib matplotlib pytz requests
 
-      - name: Executar Modelo e Ajuste
-        # O "|| exit 1" garante que veremos o erro se ele falhar
+      - name: Executar Modelo e Notificações (Telegram)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GITHUB_ACTIONS: true        
-        run: python main.py
+        # Ajustado para o novo caminho na pasta src
+        run: python src/main.py
+
+      - name: Salvar Alterações (Logs e Modelos)
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
           
+          # Adiciona o log de dados e possíveis novos modelos treinados
+          git add historico_previsoes.csv
+          git add models/*.keras models/*.pkl
+          
+          git commit -m "chore: update diário de previsões e modelos [skip ci]" || echo "Sem mudanças para commit"
+          git push origin main
