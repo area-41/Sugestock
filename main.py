@@ -34,7 +34,7 @@ DATA_LOG = "historico_previsoes.csv"
 DASH_IMG = "dashboard_investimento.png"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
-# --- FUNÇÕES DE APOIO (Mantidas as originais) ---
+# --- FUNÇÕES DE APOIO ---
 
 def eh_dia_util_b3():
     tz_sp = pytz.timezone('America/Sao_Paulo')
@@ -122,7 +122,7 @@ def enviar_relatorio_telegram(df_results, caminho_dashboard=None):
             requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", 
                           data={'chat_id': chat_id}, files={'photo': photo})
 
-# --- CICLO PRINCIPAL MODIFICADO ---
+# --- CICLO PRINCIPAL ---
 
 def daily_cycle():
     hoje_str = datetime.now().strftime('%d/%m/%Y')
@@ -142,27 +142,36 @@ def daily_cycle():
             model = criar_modelo_lstm_refinado((X.shape[1], X.shape[2]))
             model.fit(X, y, epochs=15, batch_size=32, verbose=0)
 
-            # 2. Conversão em tempo de execução (Keras -> ONNX)
+            # ================= CORREÇÃO EXPORT KERAS 3 =================
             onnx_model_path = os.path.join(MODEL_DIR, f"{ticker}_lstm.onnx")
-            input_signature = [tf.TensorSpec([None, X.shape[1], X.shape[2]], tf.float32, name="input_lstm")]
+            temp_saved_model_dir = os.path.join(MODEL_DIR, f"temp_saved_model_{ticker}")
             
-            # Converte o modelo Keras para o grafo ONNX
-            onnx_model, _ = tf2onnx.convert.from_keras(model, input_signature=input_signature, opset=13)
+            # Keras 3 usa model.export() para gerar a pasta SavedModel do TensorFlow
+            model.export(temp_saved_model_dir)
             
-            # Salva o arquivo .onnx em disco
-            with open(onnx_model_path, "wb") as f:
-                f.write(onnx_model.SerializeToString())
+            # Converte via CLI de forma isolada usando a pasta exportada
+            os.system(f"python -m tf2onnx.convert --saved-model {temp_saved_model_dir} --output {onnx_model_path} --opset 13")
+            
+            # Limpa o diretório temporário
+            if os.path.exists(temp_saved_model_dir):
+                import shutil
+                shutil.rmtree(temp_saved_model_dir)
+            # ===========================================================
 
             # 3. Preparação dos dados para a Inferência
             last_window_data = data[FEATURES_LIST].tail(10)
             last_window_scaled = scaler.transform(last_window_data)
             last_window_final = np.expand_dims(last_window_scaled, axis=0).astype('float32')
 
-            # 4. Inferência usando o ONNX Runtime (Evita carregar o Keras de volta na memória)
+            # 4. Inferência usando o ONNX Runtime
             ort_session = ort.InferenceSession(onnx_model_path)
-            # O ONNX exige mapear os inputs pelo nome exato definido na assinatura
             input_name = ort_session.get_inputs()[0].name
-            pred_scaled = ort_session.run(None, {input_name: last_window_final})[0]
+            
+            # Garanta que os dados estejam exatamente no formato float32 esperado pelo ONNX
+            input_data = np.array(last_window_final, dtype=np.float32)
+            
+            # Executa a inferência mapeando o nome correto obtido do modelo
+            pred_scaled = ort_session.run(None, {input_name: input_data})[0]
 
             # 5. Pós-processamento do resultado
             dummy = np.zeros((1, len(FEATURES_LIST)))

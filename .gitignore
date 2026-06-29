@@ -2,3 +2,18 @@ dashboard_investimento.png
 equity_curve.csv
 modelo_acoes.pkl
 relatorios/
+
+models/
+historico_previsoes.csv
+dashboard_investimento.png
+.venv/
+__pycache__/
+
+# Ignora arquivos temporários e modelos pesados do Keras
+models/temp_saved_model_*/
+*.h5
+*.keras
+
+# MAS PERMITE salvar os artefatos do ONNX e os Scalers para produção
+!models/*.onnx
+!models/*.pkl
