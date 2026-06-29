@@ -5,6 +5,10 @@ on:
     - cron: '0 22 * * 0' # Todo domingo às 19h (Horário de Brasília)
   workflow_dispatch: # Permite rodar manualmente no painel do GitHub
 
+permissions:
+  contents: write
+
+
 jobs:
   train:
     runs-on: ubuntu-latest
