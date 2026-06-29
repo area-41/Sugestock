@@ -5,6 +5,11 @@ on:
     - cron: '0 21 * * 1-5' # Segunda a Sexta às 18h (Horário de Brasília)
   workflow_dispatch:
 
+# ================= ADICIONE ESTE BLOCO AQUI =================
+permissions:
+  contents: write
+# ============================================================
+
 jobs:
   predict:
     runs-on: ubuntu-latest
@@ -32,5 +37,8 @@ jobs:
       run: |
         git config --global user.name "github-actions[bot]"
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
-        git add historico_previsoes.csv dashboard_investimento.png
+        
+        # O "|| true" evita que o pipeline quebre caso um dos ficheiros ainda não tenha sido gerado
+        git add historico_previsoes.csv dashboard_investimento.png || true
+        
         git diff --quiet && git diff --staged --quiet || (git commit -m "📊 [Bot] Relatório diário e histórico atualizados" && git push)
