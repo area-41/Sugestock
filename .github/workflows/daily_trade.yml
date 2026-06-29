@@ -5,10 +5,10 @@ on:
     - cron: '0 21 * * 1-5' # Segunda a Sexta às 18h (Horário de Brasília)
   workflow_dispatch:
 
-# ================= ADICIONE ESTE BLOCO AQUI =================
+
 permissions:
   contents: write
-# ============================================================
+
 
 jobs:
   predict:
@@ -41,4 +41,4 @@ jobs:
         # O "|| true" evita que o pipeline quebre caso um dos ficheiros ainda não tenha sido gerado
         git add historico_previsoes.csv dashboard_investimento.png || true
         
-        git diff --quiet && git diff --staged --quiet || (git commit -m "📊 [Bot] Relatório diário e histórico atualizados" && git push)
+        git diff --quiet && git diff --staged --quiet || (git commit -m "[Bot] Relatório diário e histórico atualizados" && git push)
