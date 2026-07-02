@@ -1,6 +1,7 @@
 # SugeStock: Asset Intelligence & Predictive Analytics (B3)
 
-[![SugeStock Unified Pipeline](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml)
+![AI](https://img.shields.io/badge/ai-assistida-blue) ![In Progress](https://img.shields.io/badge/coverage-100%25-gren_light)
+[![SugeStock Unified Pipeline](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml) [![Treinamento Semanal Sugestock (Heavy)](https://github.com/area-41/Sugestock/actions/workflows/main.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/main.yml)
 
 O **SugeStock** é um ecossistema de alta performance desenvolvido para o monitoramento, análise preditiva e reporte automatizado de ativos listados na B3. O sistema integra modelos de **Deep Learning** com fluxos de **MLOps** para fornecer insights técnicos precisos a grupos de investidores, analistas e gestores via Telegram e relatórios estruturados.
 
@@ -128,20 +129,21 @@ Se o Sugestock rodar de madrugada via GitHub Actions:
 
 ---
 
-### O MLOps 💡
+### O MLOps
+> [!IMPORTANT]
+>
+> Os modelos são gerados em formato `.onnx`, o script atual rodando apenas uma vez por semana para treinar e salvar os arquivos `.onnx`.
+Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar o TensorFlow, usando apenas `onnxruntime` e `yfinance`), consumindo menos RAM carrega os modelos salvos e envia os sinais para o Telegram em menos tempo!
 
-Os modelos são gerados em formato `.onnx`, o script atual rodando apenas uma vez por semana para treinar e salvar os arquivos `.onnx`.
-Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar o TensorFlow, usando apenas `onnxruntime` e `yfinance`), consumindo menos de 100 MB de RAM carrega os modelos salvos e envia os sinais para o Telegram em menos de 2 segundos!
+**Nota:** Ambiente gerenciado via UV e validado por pipeline de CI/CD.
 
 ---
 
 ## ⚠️ Disclaimer
 
-**Este projeto tem fins estritamente educacionais e de auxílio analítico.** Investimentos em renda variável envolvem riscos significativos. As previsões geradas pelo SugeStock são baseadas em dados históricos e modelos matemáticos que não garantem retornos futuros. O sistema não deve ser utilizado como única fonte para tomada de decisão financeira.
+> [!NOTE]
+> **Este projeto tem fins estritamente educacionais e de auxílio analítico.** Investimentos em renda variável envolvem riscos significativos. As previsões geradas pelo SugeStock são baseadas em dados históricos e modelos matemáticos que não garantem retornos futuros. O sistema não deve ser utilizado como única fonte para tomada de decisão financeira.
+
 
 ---
-**Desenvolvido por Victor Marques**  
-*Inteligência aplicada ao mercado de capitais.*
-```
----
-**Nota Técnica:** Ambiente gerenciado via UV e validado por pipeline de CI/CD.
+**Desenvolvido por Victor Marques** - *Inteligência aplicada ao mercado de capitais.*
