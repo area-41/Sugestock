@@ -22,6 +22,8 @@ import onnxruntime as ort
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 tf.get_logger().setLevel('ERROR')
 
+# src/sugestock_modulo/main.py
+
 # --- CONFIGURAÇÕES ---
 acoes_brasil = {
     "ITUB4.SA": "Itaú", "PETR4.SA": "Petrobras", "VALE3.SA": "Vale",

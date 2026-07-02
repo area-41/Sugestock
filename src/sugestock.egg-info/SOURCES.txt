@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/sugestock.egg-info/PKG-INFO
+src/sugestock.egg-info/SOURCES.txt
+src/sugestock.egg-info/dependency_links.txt
+src/sugestock.egg-info/entry_points.txt
+src/sugestock.egg-info/requires.txt
+src/sugestock.egg-info/top_level.txt
+src/sugestock_modulo/main.py
