@@ -29,7 +29,10 @@ jobs:
 
     # --- ADICIONADO: Instalar o projeto em modo editável para registrar os módulos ---
     - name: Install Project
-      run: uv pip install -e .
+          run: |
+            uv venv
+            . .venv/bin/activate
+            uv pip install -e .
 
     - name: Rodar Inferência ONNX Runtime
       env:
