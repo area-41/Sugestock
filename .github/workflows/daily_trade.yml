@@ -38,8 +38,7 @@ jobs:
       env:
         TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      # --- CORRIGIDO: arquivo no layout src/ chamar como módulo ---
-      run: uv run python -m src.sugestock_modulo.predict_delivery
+      run: uv run python src/sugestock_modulo/predict_delivery.py
 
     - name: Atualizar Histórico de Previsões e Gráfico
       run: |
