@@ -5,6 +5,11 @@ on:
     - cron: '0 21 * * 1-5' # Segunda a Sexta às 18h (Horário de Brasília)
   workflow_dispatch:
 
+
+permissions:
+  contents: write
+
+
 jobs:
   predict:
     runs-on: ubuntu-latest

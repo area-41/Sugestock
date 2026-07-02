@@ -2,6 +2,7 @@ dashboard_investimento.png
 equity_curve.csv
 modelo_acoes.pkl
 relatorios/
+legado_files/
 
 models/
 historico_previsoes.csv
