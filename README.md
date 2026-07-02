@@ -1,13 +1,11 @@
 # SugeStock: Asset Intelligence & Predictive Analytics (B3)
 
-![AI](https://img.shields.io/badge/ai--assistida-blue) ![Maturidade MLOps](https://img.shields.io/badge/mlops-produção-green)
+![AI](https://img.shields.io/badge/ai-assistida-blue) ![Maturidade MLOps](https://img.shields.io/badge/mlops-produção-green)
 [![SugeStock Unified Pipeline](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml) [![SugeStock Unified Pipeline DEV](https://github.com/area-41/Sugestock/actions/workflows/main.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/main.yml)
 
 O **SugeStock** é um ecossistema de alta performance desenvolvido para o monitoramento, análise preditiva e reporte automatizado de ativos listados na B3. O sistema integra modelos de **Deep Learning** com fluxos modernos de **MLOps** para fornecer insights técnicos precisos via Telegram e relatórios estruturados.
 
 Este projeto é mantido sob rigorosos padrões de engenharia de software como parte da especialização em Python Avançado da **UTFPR**.
-
----
 
 ## Funcionalidades Principais
 
@@ -15,8 +13,6 @@ Este projeto é mantido sob rigorosos padrões de engenharia de software como pa
 * **Visualização Técnica de Alta Fidelidade**: Geração e atualização diária do gráfico dinâmico (`dashboard_investimento.png`) incluindo Bandas de Bollinger, Médias Móveis (50 e 200 períodos) e volume.
 * **Relatórios Avançados (PDF)**: Geração automática de relatórios com retorno nominal, Alpha vs IBOV e monitor de proventos (Dividendos e JCP).
 * **Comunicação Automatizada**: Envio de alertas e dashboards diretamente para grupos de investidores via Telegram.
-
----
 
 ## Arquitetura e Stack Tecnológica
 
@@ -37,54 +33,48 @@ O grande diferencial de engenharia do SugeStock é a sua **arquitetura híbrida 
 * **Ambientes Determinísticos**: O uso do par `pyproject.toml` e `uv.lock` garante reprodutibilidade absoluta (Codespaces, Local e GitHub Actions).
 * **Pipelines Otimizados**: Automação via GitHub Actions com cache agressivo (`setup-uv`) e execução via scripts CLI nativos (`uv run`).
 
----
 
 ## Estrutura do Projeto
 
-```text
-📂 sugestock
-├── 📂 .github/workflows      # CI/CD: Esteiras automatizadas de treino e inferência diária
-├── 📂 src/
-│   └── 📂 sugestock_modulo/  # Core: Pacote modular do ecossistema de inteligência e predição
-│       ├── 📄 predict_delivery.py  # Script principal de inferência diária (ONNX)
-│       └── 📄 main.py              # Pipeline principal de processamento e treinamento
-├── 📂 models/                # Repositório persistido de arquivos (.onnx) e scalers (.pkl)
-├── 📂 legado_files/          # Scripts antigos preservados e isolados do escopo ativo
-├── 📂 relatorios/            # PDFs consolidados e artefatos de saída
-├── 📄 pyproject.toml         # Definição do pacote, dependências e entrypoints CLI
-├── 📄 uv.lock                # Trava de versões para reprodutibilidade matemática
-└── 📄 historico_previsoes.csv # Base de dados histórica atualizada pelos bots das Actions
----
+      📂 sugestock
+      ├── 📂 .github/workflows      # CI/CD: Esteiras automatizadas de treino e inferência diária
+      ├── 📂 src/
+      │   └── 📂 sugestock_modulo/  # Core: Pacote modular do ecossistema de inteligência e predição
+      │       ├── 📄 predict_delivery.py  # Script principal de inferência diária (ONNX)
+      │       └── 📄 main.py              # Pipeline principal de processamento e treinamento
+      ├── 📂 models/                # Repositório persistido de arquivos (.onnx) e scalers (.pkl)
+      ├── 📂 legado_files/          # Scripts antigos preservados e isolados do escopo ativo
+      ├── 📂 relatorios/            # PDFs consolidados e artefatos de saída
+      ├── 📄 pyproject.toml         # Definição do pacote, dependências e entrypoints CLI
+      ├── 📄 uv.lock                # Trava de versões para reprodutibilidade matemática
+      └── 📄 historico_previsoes.csv # Base de dados histórica atualizada pelos bots das Actions
+
 
 ## Instalação e Uso
+
 O projeto é gerenciado de forma moderna utilizando o instalador e gerenciador de pacotes uv.
-
 Se não possuir o uv, instale via shell:
-
-Bash
    
-   curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
-   1. Preparar o Ambiente
-   Clone o repositório e sincronize o ambiente virtual determinístico instantaneamente:
+      curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
 
-Bash
+1. Preparar o Ambiente
+Clone o repositório e sincronize o ambiente virtual determinístico instantaneamente:
+   
+         git clone [https://github.com/area-41/sugestock.git](https://github.com/area-41/sugestock.git)
+         cd sugestock
+         uv sync
 
-   git clone [https://github.com/area-41/sugestock.git](https://github.com/area-41/sugestock.git)
-   cd sugestock
-   uv sync
-
-2. Executar Localmente
+3. Executar Localmente
 O projeto está empacotado em modo editável. Você pode chamar o pipeline diretamente via uv run ou utilizar o entrypoint CLI registrado:
 
-Bash
+         # Executando a inferência diária diretamente através do pacote modular
+         uv run python src/sugestock_modulo/predict_delivery.py
+      
+         # Ou executando o pipeline unificado de desenvolvimento via CLI registrada
+         uv run executar-pipeline
 
-   # Executando a inferência diária diretamente através do pacote modular
-   uv run python src/sugestock_modulo/predict_delivery.py
 
-   # Ou executando o pipeline unificado de desenvolvimento via CLI registrada
-   uv run executar-pipeline
-
----
+# Análise
 
 ## 1. O Ganho Prático em Números (RAM, Espaço e Tempo)
 
@@ -97,7 +87,6 @@ Ao separar o processo de treino/conversão e consolidar a inferência com o ONNX
 | **Tempo de Inferência** | ~50ms a 100ms por predição | **~2ms a 5ms** por predição | **Até 20x mais rápido** na etapa de gerar o preço de amanhã. |
 | **Instalação do Ambiente** | ~3 a 5 minutos com `pip` tradicional | **< 15 segundos** usando o `uv` | Resolução e download de dependências quase instantâneos no Codespace. |
 
----
 
 ## 2. A Engenharia por Trás da Melhoria do ONNX
 
@@ -105,8 +94,6 @@ O grande segredo do ONNX no Sugestock é a **eliminação do overhead de grafos 
 
 * **Antes (Keras):** Toda vez que você chamava o `model.predict()`, o TensorFlow precisava alocar memória para gerenciar a sessão de tensores simbólicos do Keras, rastrear gradientes (mesmo em inferência) e interagir com o backend pesado do C++. No loop com 10 ações, esses tensores acumulavam na memória RAM (o bug do `keras_tensor` que enfrentamos).
 * **Depois (ONNX Runtime):** O `ort.InferenceSession` recebe um arquivo estático binário. Ele faz uma otimização chamada *Node Fusion* (fusão de nós), onde ele junta operações matemáticas sequenciais da sua LSTM em um único bloco compilado de C++. Ele não aloca lixo na RAM e executa a inferência de forma linear e isolada.
-
----
 
 ## 3. A Sinergia Perfeita com o Gerenciador `uv`
 
@@ -123,8 +110,6 @@ Se o Sugestock rodar de madrugada via GitHub Actions:
 * Utilizando o `pip` tradicional para instalar o TensorFlow e outras dependências, o container do GitHub gastaria cerca de 3 a 4 minutos apenas baixando pacotes antes de iniciar o código.
 * Com o `uv`, ele gerencia o cache de forma agressiva e faz instalações paralelas em Rust. O ambiente virtual é montado e atualizado em **segundos**, economizando minutos de execução a cada dia.
 
----
-
 ### O MLOps
 > [!IMPORTANT]
 >
@@ -135,7 +120,7 @@ Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar
 
 ---
 
-## ⚠️ Disclaimer
+### ⚠️ Disclaimer
 
 > [!NOTE]
 > **Este projeto tem fins estritamente educacionais e de auxílio analítico.** Investimentos em renda variável envolvem riscos significativos. As previsões geradas pelo SugeStock são baseadas em dados históricos e modelos matemáticos que não garantem retornos futuros. O sistema não deve ser utilizado como única fonte para tomada de decisão financeira.
