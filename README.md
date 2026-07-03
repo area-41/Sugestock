@@ -20,20 +20,6 @@ O grande diferencial de engenharia do SugeStock é a sua **arquitetura híbrida 
 * **Treinamento Semanal (Heavy)**: O pipeline principal utiliza **TensorFlow (LSTM)** com função de perda *Huber Loss* para treinar os modelos contra ruídos do mercado, convertendo-os imediatamente para o formato `.onnx`.
 * **Inferência Diária (Ultra-Light)**: De segunda a sexta, o pipeline roda de forma ultra-leve **sem sequer importar o TensorFlow**, utilizando apenas `onnxruntime` e `yfinance`. Isso elimina *memory leaks* e reduz drasticamente o tempo de resposta.
 
-### O Ganho Prático em Números
-
-| Métrica | Cenário Antigo (Apenas Keras/TF) | Cenário Novo (Otimizado com ONNX + uv) | Impacto Real |
-| :--- | :--- | :--- | :--- |
-| **Consumo de RAM** | ~1.5 GB a 2.5 GB | **~350 MB a 500 MB** | **~75% de redução** na memória. |
-| **Tamanho do Modelo** | ~4.5 MB por `.keras` | **~1.1 MB** por arquivo `.onnx` | **~4x menor** na pasta `models/`. |
-| **Tempo de Inferência** | ~50ms a 100ms por predição | **~2ms a 5ms** por predição | **Até 20x mais rápido** por ativo. |
-| **Instalação do Ambiente**| ~3 a 5 minutos com `pip` | **< 15 segundos** usando o `uv` | Downloads paralelos e cache em Rust. |
-
-### Sinergia de Infraestrutura com `uv`
-* **Ambientes Determinísticos**: O uso do par `pyproject.toml` e `uv.lock` garante reprodutibilidade absoluta (Codespaces, Local e GitHub Actions).
-* **Pipelines Otimizados**: Automação via GitHub Actions com cache agressivo (`setup-uv`) e execução via scripts CLI nativos (`uv run`).
-
-
 ## Estrutura do Projeto
 
       📂 sugestock
@@ -108,7 +94,7 @@ O `uv` utiliza o arquivo `pyproject.toml` (que descreve o projeto) e gera o `uv.
 Se o Sugestock rodar de madrugada via GitHub Actions:
 
 * Utilizando o `pip` tradicional para instalar o TensorFlow e outras dependências, o container do GitHub gastaria cerca de 3 a 4 minutos apenas baixando pacotes antes de iniciar o código.
-* Com o `uv`, ele gerencia o cache de forma agressiva e faz instalações paralelas em Rust. O ambiente virtual é montado e atualizado em **segundos**, economizando minutos de execução a cada dia.
+* Com o `uv`, ele gerencia o cache de forma agressiva (`setup-uv`), execução via scripts CLI nativos (`uv run`) e faz instalações paralelas em Rust. O ambiente virtual é montado e atualizado em **segundos**, economizando minutos de execução a cada dia, **Pipelines Otimizados**.
 
 ### O MLOps
 > [!IMPORTANT]
