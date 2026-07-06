@@ -27,7 +27,7 @@ jobs:
         python-version-file: ".python-version"
 
     - name: Rodar Treinamento Semanal (Keras -> ONNX)
-      run: uv run main.py
+      run: uv run src/sugestock_modulo/main.py
 
     - name: Salvar Novos Modelos ONNX no Repositório
       run: |
