@@ -1,0 +1,25 @@
+assets:
+  ITUB4.SA: "Itaú"
+  PETR4.SA: "Petrobras"
+  VALE3.SA: "Vale"
+  ABEV3.SA: "Ambev"
+  WEGE3.SA: "WEG"
+  BBAS3.SA: "B. Brasil"
+  ITSA4.SA: "Itaúsa"
+  B3SA3.SA: "B3"
+  CPLE3.SA: "Copel"
+  EMBR3.SA: "Embraer"
+
+paths:
+  model_dir: "models"
+  data_log: "historico_previsoes.csv"
+  dash_img: "dashboard_investimento.png"
+
+lstm:
+  window_size: 10
+  epochs: 15
+  batch_size: 32
+
+telegram:
+  token: ""
+  chat_id: ""

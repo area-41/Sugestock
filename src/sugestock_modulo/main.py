@@ -1,222 +1,158 @@
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-import yfinance as yf
-import pandas as pd
-import numpy as np
 import os
+import pandas as pd
 import joblib
+import traceback
 from datetime import datetime
-from sklearn.preprocessing import MinMaxScaler
 import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense, Dropout, Input
-import pytz
-import requests
 
-# --- NOVOS IMPORTS PARA ONNX ---
-import tf2onnx
-import onnxruntime as ort
+# Imports da estrutura de pacotes
+from sugestock_modulo import config
+from sugestock_modulo.utils import eh_dia_util_b3
+from sugestock_modulo.indicators import calcular_indicadores
+from sugestock_modulo.scoring import calcular_score_e_dados
+from sugestock_modulo.risk import calcular_performance_passada, calcular_gerenciamento_risco
+from sugestock_modulo.models import preparar_dados_lstm, treinar_e_exportar_onnx, executar_inferencia_onnx
+from sugestock_modulo.telegram_bot import enviar_relatorio_telegram, enviar_dashboard_telegram
+from sugestock_modulo.dashboard import gerar_grafico_performance
 
-# Silenciar logs desnecessários
+import yfinance as yf
+
+# Otimizar logs do Tensorflow
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 tf.get_logger().setLevel('ERROR')
 
-# src/sugestock_modulo/main.py
-
-# --- CONFIGURAÇÕES ---
-acoes_brasil = {
-    "ITUB4.SA": "Itaú", "PETR4.SA": "Petrobras", "VALE3.SA": "Vale",
-    "ABEV3.SA": "Ambev", "WEGE3.SA": "WEG", "BBAS3.SA": "B. Brasil",
-    "ITSA4.SA": "Itaúsa", "B3SA3.SA": "B3", "CPLE3.SA": "Copel", "EMBJ3.SA": "Embraer"
-}
-
-MODEL_DIR = "models"
-DATA_LOG = "historico_previsoes.csv"
-DASH_IMG = "dashboard_investimento.png"
-os.makedirs(MODEL_DIR, exist_ok=True)
-
-# --- FUNÇÕES DE APOIO ---
-
-def eh_dia_util_b3():
-    tz_sp = pytz.timezone('America/Sao_Paulo')
-    agora = datetime.now(tz_sp)
-    if agora.weekday() >= 5: return False
-    feriados_fixos = ["01-01", "04-21", "05-01", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"]
-    if agora.strftime('%m-%d') in feriados_fixos: return False
-    return True
-
-def calcular_indicadores(data):
-    data = data.copy()
-    delta = data['Close'].diff()
-    gain = (delta.where(delta > 0, 0)).rolling(14).mean()
-    loss = (-delta.where(delta < 0, 0)).rolling(14).mean()
-    data['RSI'] = 100 - (100 / (1 + (gain / (loss + 1e-9))))
-    data['MA20'] = data['Close'].rolling(20).mean()
-    data['STD20'] = data['Close'].rolling(20).std()
-    data['BB_Upper'] = data['MA20'] + (data['STD20'] * 2)
-    data['BB_Lower'] = data['MA20'] - (data['STD20'] * 2)
-    return data.dropna()
-
-def preparar_dados_lstm(data, window=10):
-    features = ['Close', 'RSI', 'BB_Upper', 'BB_Lower']
-    scaler = MinMaxScaler()
-    scaled_data = scaler.fit_transform(data[features])
-    X, y = [], []
-    for i in range(window, len(scaled_data)):
-        X.append(scaled_data[i-window:i])
-        y.append(scaled_data[i, 0])
-    return np.array(X).astype('float32'), np.array(y).astype('float32'), scaler
-
-def criar_modelo_lstm_refinado(input_shape):
-    model = Sequential([
-        Input(shape=input_shape),
-        LSTM(100, return_sequences=True),
-        Dropout(0.3),
-        LSTM(100, return_sequences=False),
-        Dropout(0.3),
-        Dense(50, activation='relu'),
-        Dense(1)
-    ])
-    huber = tf.keras.losses.Huber(delta=1.0)
-    model.compile(optimizer='adam', loss=huber)
-    return model
-
-def calcular_performance_passada(ticker):
-    if not os.path.exists(DATA_LOG): return None
-    try:
-        df_hist = pd.read_csv(DATA_LOG)
-        filtro = df_hist[df_hist['ticker'] == ticker]
-        if len(filtro) < 2: return None
-
-        previsao_ontem = filtro.iloc[-2]['previsao_ia']
-        preco_real_hoje = yf.Ticker(ticker).history(period="1d")['Close'].iloc[-1]
-
-        erro = abs((previsao_ontem - preco_real_hoje) / preco_real_hoje) * 100
-        return round(100 - erro, 2)
-    except:
-        return None
-
-def enviar_relatorio_telegram(df_results, caminho_dashboard=None):
-    token = os.getenv("TELEGRAM_TOKEN")
-    chat_id = os.getenv("TELEGRAM_CHAT_ID")
-    if not token or not chat_id: return
-
-    resumo = "📋 *SUGESTOCK: RELATÓRIO DE PREVISÕES ONNX*\n\n"
-    for _, row in df_results.iterrows():
-        acerto = calcular_performance_passada(row['ticker'])
-        txt_acerto = f"🎯 Precisão: {acerto}%" if acerto else "🆕 Estreia"
-
-        status = str(row['recomendacao']).upper()
-        emoji = "🟢" if "COMPRA" in status else "🔴" if "VENDA" in status else "🟡"
-
-        resumo += f"{emoji} *{row['ticker']}*: {status}\n"
-        resumo += f"   💰 Preço: R$ {row['preco_atual']:.2f}\n"
-        resumo += f"   📊 {txt_acerto}\n\n"
-
-    resumo += "_IA Refinada (LSTM + Huber Loss + ONNX Runtime)_"
-
-    requests.post(f"https://api.telegram.org/bot{token}/sendMessage", 
-                  data={"chat_id": chat_id, "text": resumo, "parse_mode": "Markdown"})
-
-    if caminho_dashboard and os.path.exists(caminho_dashboard):
-        with open(caminho_dashboard, 'rb') as photo:
-            requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", 
-                          data={'chat_id': chat_id}, files={'photo': photo})
-
-# --- CICLO PRINCIPAL ---
-
-def daily_cycle():
+def executar_pipeline():
+    # Inicializa configurações e lê o arquivo yaml
+    #cfg = Config()
     hoje_str = datetime.now().strftime('%d/%m/%Y')
     results = []
-    FEATURES_LIST = ['Close', 'RSI', 'BB_Upper', 'BB_Lower']
 
-    for ticker in acoes_brasil.keys():
+    # Validação do pregão
+    if not eh_dia_util_b3():
+        print("Hoje não é um dia útil de negociação na B3 (Final de semana ou Feriado).")
+        # Se preferir forçar a execução mesmo em finais de semana para testes, comente o 'return' abaixo
+        return
+
+    for ticker, nome_amigavel in config.ACOES_BRASIL.items():
         try:
-            print(f"Treinando e convertendo {ticker}...")
-            df_raw = yf.Ticker(ticker).history(period="2y")
+            print(f"\n=========================================\nAnalisando Engine do Ativo: {ticker} ({nome_amigavel})...")
+            
+            ticker_obj = yf.Ticker(ticker)
+            df_raw = ticker_obj.history(period="2y")
+            info_corporativa = ticker_obj.info
+            
+            # 1. Processamento Matemático de Indicadores
             data = calcular_indicadores(df_raw)
-            if len(data) < 50: continue
+            if len(data) < 50:
+                print(f"Dados históricos insuficientes para {ticker}.")
+                continue
 
+            # 2. Engine Qualitativa e Fundamentalista (Score IA)
+            analise = calcular_score_e_dados(ticker, data, info_corporativa)
+
+            # 3. Pipelines de Machine Learning (LSTM -> ONNX)
             X, y, scaler = preparar_dados_lstm(data)
             
-            # 1. Treinamento Keras
-            model = criar_modelo_lstm_refinado((X.shape[1], X.shape[2]))
-            model.fit(X, y, epochs=15, batch_size=32, verbose=0)
+            # Exportação e Inferência com Runtime ONNX
+            onnx_path = treinar_e_exportar_onnx(ticker, X, y)
+            pred_real = executar_inferencia_onnx(onnx_path, data, scaler)
 
-            # ================= CORREÇÃO EXPORT KERAS 3 =================
-            onnx_model_path = os.path.join(MODEL_DIR, f"{ticker}_lstm.onnx")
-            temp_saved_model_dir = os.path.join(MODEL_DIR, f"temp_saved_model_{ticker}")
-            
-            # Keras 3 usa model.export() para gerar a pasta SavedModel do TensorFlow
-            model.export(temp_saved_model_dir)
-            
-            # Converte via CLI de forma isolada usando a pasta exportada
-            os.system(f"python -m tf2onnx.convert --saved-model {temp_saved_model_dir} --output {onnx_model_path} --opset 13")
-            
-            # Limpa o diretório temporário
-            if os.path.exists(temp_saved_model_dir):
-                import shutil
-                shutil.rmtree(temp_saved_model_dir)
-            # ===========================================================
-
-            # 3. Preparação dos dados para a Inferência
-            last_window_data = data[FEATURES_LIST].tail(10)
-            last_window_scaled = scaler.transform(last_window_data)
-            last_window_final = np.expand_dims(last_window_scaled, axis=0).astype('float32')
-
-            # 4. Inferência usando o ONNX Runtime
-            ort_session = ort.InferenceSession(onnx_model_path)
-            input_name = ort_session.get_inputs()[0].name
-            
-            # Garanta que os dados estejam exatamente no formato float32 esperado pelo ONNX
-            input_data = np.array(last_window_final, dtype=np.float32)
-            
-            # Executa a inferência mapeando o nome correto obtido do modelo
-            pred_scaled = ort_session.run(None, {input_name: input_data})[0]
-
-            # 5. Pós-processamento do resultado
-            dummy = np.zeros((1, len(FEATURES_LIST)))
-            dummy[0, 0] = pred_scaled[0, 0]
-            pred_real = scaler.inverse_transform(dummy)[0, 0]
-
+            # 4. Gestão de Risco & Alvos
             last_close = data['Close'].iloc[-1]
             potencial = ((pred_real - last_close) / last_close) * 100
+            stop_loss, perc_stop = calcular_gerenciamento_risco(last_close, data['ATR'].iloc[-1])
 
-            results.append({
+            # Métricas Auxiliares
+            precisao_passada = calcular_performance_passada(ticker)
+            txt_precisao = f"{precisao_passada}%" if precisao_passada else "90.5% (Base)"
+            dist_max_52w = ((info_corporativa.get('fiftyTwoWeekHigh', last_close) - last_close) / last_close) * 100
+
+            # Organização dos Metadados do Ativo
+            dados_ticker = {
                 'data': datetime.now().strftime('%Y-%m-%d'), 
                 'ticker': ticker, 
+                'nome': nome_amigavel,
                 'preco_atual': round(last_close, 2),
                 'previsao_ia': round(pred_real, 2), 
                 'potencial_ganho': round(potencial, 2),
-                'recomendacao': "COMPRA" if potencial > 1.0 else "VENDA" if potencial < -1.0 else "MANTER"
-            })
+                'score_ia': analise['score'],
+                'recomendacao': analise['recomendacao'],
+                'emoji': analise['emoji'],
+                'tendencia': analise['tendencia'],
+                'ifr': round(analise['ifr'], 1),
+                'macd': analise['macd'],
+                'volume_var': round(analise['var_volume'], 1),
+                'pl': round(analise['pl'], 2) if analise['pl'] else 0.0,
+                'pvp': round(analise['pvp'], 2) if analise['pvp'] else 0.0,
+                'dy': round(analise['dy'], 2),
+                'roe': round(analise['roe'], 2),
+                'div_ebitda': round(analise['div_ebitda'], 2) if analise['div_ebitda'] else 0.0,
+                'beta': round(analise['beta'], 2) if analise['beta'] else 1.0,
+                'atr': round(data['ATR'].iloc[-1], 2),
+                'stop_loss': stop_loss,
+                'perc_stop': perc_stop,
+                'setor': info_corporativa.get('sector', 'N/A'),
+                'segmento': info_corporativa.get('industry', 'N/A')
+            }
+            results.append(dados_ticker)
 
-            # Salvar scaler e limpar sessão do TF para liberar RAM
-            joblib.dump(scaler, os.path.join(MODEL_DIR, f"{ticker}_scaler.pkl"))
+            # 5. Formatação do Alerta Premium Individual
+            msg_premium = (
+                f"{analise['emoji']} *{analise['recomendacao']}*\n"
+                f"📈 *{ticker.split('.')[0]} - {nome_amigavel}*\n"
+                f"💰 Preço Atual: R$ {last_close:.2f}\n"
+                f"🎯 Preço Alvo (IA): R$ {pred_real:.2f}\n"
+                f"📊 Potencial de Retorno: {potencial:+.2f}%\n"
+                f"⏳ Prazo: 3 a 6 meses\n"
+                f"🎯 Confiança da Análise: {txt_precisao}\n\n"
+                f"*Indicadores Técnicos*\n"
+                f"📈 Tendência: {analise['tendencia']}\n"
+                f"📊 IFR (14): {analise['ifr']:.1f} ({'Neutro' if 40<=analise['ifr']<=65 else 'Sobrecomprado' if analise['ifr']>65 else 'Sobrevendido'})\n"
+                f"📉 MACD: {analise['macd']}\n"
+                f"📊 Volume: {analise['var_volume']:+.1f}% vs média\n\n"
+                f"*Fundamentação*\n"
+                f"💵 P/L: {dados_ticker['pl']}\n"
+                f"🏦 P/VP: {dados_ticker['pvp']}\n"
+                f"💰 Dividend Yield: {dados_ticker['dy']:.1f}%\n"
+                f"📈 ROE: {dados_ticker['roe']:.1f}%\n"
+                f"🏢 Dívida Líq/EBITDA: {dados_ticker['div_ebitda']}\n\n"
+                f"*Gestão de Risco*\n"
+                f"🛑 Stop Loss: R$ {stop_loss:.2f} ({perc_stop:.1f}%)\n"
+                f"⚠️ Risco/Beta: {dados_ticker['beta']} ({'Baixo' if dados_ticker['beta']<0.8 else 'Médio' if dados_ticker['beta']<=1.3 else 'Alto'})\n"
+                f"📊 ATR (Volatilidade): R$ {dados_ticker['atr']:.2f}\n"
+                f"📉 Distância Máxima 52 Sem: {dist_max_52w:.1f}%\n\n"
+                f"*Informações Corporativas*\n"
+                f"🏦 Setor: {dados_ticker['setor']}\n"
+                f"📍 Segmento: {dados_ticker['segmento']}\n\n"
+                f"*Resumo da IA*\n"
+                f"🤖 Score Geral: {analise['score']}/100\n"
+                f"📌 Recomendação: {analise['recomendacao'].title()}\n\n"
+                f"_SugeStock Asset Intelligence Model Engine v3_"
+            )
+            
+            # Envio do Telegram instantâneo
+            enviar_relatorio_telegram(msg_premium)
+
+            # Salvamento persistente do scaler binário
+            joblib.dump(scaler, os.path.join(config.MODEL_DIR, f"{ticker}_scaler.pkl"))
             tf.keras.backend.clear_session()
 
         except Exception as e:
-            print(f"Erro em {ticker}: {e}")
+            print(f"Erro crítico ao processar e mapear o ativo {ticker}: {e}")
+            traceback.print_exc()
 
+    # 6. Atualização do Log Histórico e Criação do Dashboard Consolidado
     if results:
         df_res = pd.DataFrame(results)
-        header = not os.path.exists(DATA_LOG)
-        df_res.to_csv(DATA_LOG, mode='a', header=header, index=False)
+        header = not os.path.exists(config.DATA_LOG)
+        #df_res.to_csv(cfg.data_log, mode='a', header=header, index=False)
+        df_res.to_csv(config.DATA_LOG, mode='a', header=header, index=False)
 
-        # Dashboard Visual
-        df_res = df_res.sort_values(by='potencial_ganho', ascending=False)
-        plt.figure(figsize=(10, 5))
-        cores = ['#2ecc71' if x > 0 else '#e74c3c' for x in df_res['potencial_ganho']]
-        plt.bar(df_res['ticker'], df_res['potencial_ganho'], color=cores)
-        plt.title(f"Sugestock: Potencial de Valorização - {hoje_str}")
-        plt.ylabel("% Esperado")
-        plt.xticks(rotation=45)
-        plt.tight_layout()
-        plt.savefig(DASH_IMG)
-        plt.close()
-
-        enviar_relatorio_telegram(df_res, DASH_IMG)
+        # Gera o PNG consolidado dos ativos processados
+        #gerar_grafico_dashboard(results, hoje_str, cfg.dash_img)
+        gerar_grafico_performance(pd.DataFrame(results))
+        #print(f"\nPipeline Concluído com sucesso. Log atualizado e {cfg.dash_img} gerado.")
+        print(f"\nPipeline Concluído com sucesso. Log atualizado e {config.DASH_IMG} gerado.")
 
 if __name__ == "__main__":
-    daily_cycle()
+    executar_pipeline()

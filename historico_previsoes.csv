@@ -829,3 +829,40 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-03,B3SA3.SA,14.76,14.45,-2.09,VENDA
 2026-07-03,CPLE3.SA,15.06,14.94,-0.8,MANTER
 2026-07-03,EMBJ3.SA,84.83,80.7,-4.86,VENDA
+2026-07-06,ITUB4.SA,42.74,41.02,-4.02,VENDA
+2026-07-06,PETR4.SA,38.25,37.03,-3.2,VENDA
+2026-07-06,VALE3.SA,78.84,77.7,-1.44,VENDA
+2026-07-06,ABEV3.SA,16.29,16.42,0.77,MANTER
+2026-07-06,WEGE3.SA,46.48,47.69,2.6,COMPRA
+2026-07-06,BBAS3.SA,19.98,20.64,3.31,COMPRA
+2026-07-06,ITSA4.SA,13.6,13.32,-2.07,VENDA
+2026-07-06,B3SA3.SA,14.76,14.4,-2.41,VENDA
+2026-07-06,CPLE3.SA,15.06,14.8,-1.7,VENDA
+2026-07-06,EMBJ3.SA,84.83,79.97,-5.73,VENDA
+2026-07-06,ITUB4.SA,Itaú,42.29,42.11,-0.43,78,MANTER,🟡,Alta (Acima da MM200),72.8,Compra,-84.7,10.26,2.22,209.0,21.82,0.0,0.15,0.88,40.52,4.18,Financial Services,Banks - Regional
+2026-07-06,PETR4.SA,Petrobras,37.83,37.77,-0.15,70,MANTER,🟡,Alta (Acima da MM200),40.6,Compra,-82.6,4.65,1.1,1019.0,25.6,4.02,-0.14,0.7,36.42,3.72,Energy,Oil & Gas Integrated
+2026-07-06,VALE3.SA,Vale,78.13,79.64,1.94,60,ATENÇÃO / REALIZAR LUCRO,🟠,Alta (Acima da MM200),32.3,Compra,-83.6,22.85,1.74,875.0,6.84,5.46,0.73,1.55,75.03,3.97,Basic Materials,Other Industrial Metals & Mining
+2026-07-06,ABEV3.SA,Ambev,15.87,16.02,0.95,63,ATENÇÃO / REALIZAR LUCRO,🟠,Alta (Acima da MM200),38.3,Venda,-42.5,16.03,2.75,110.0,17.25,8.82,0.27,0.34,15.19,4.28,Consumer Defensive,Beverages - Brewers
+2026-07-06,WEGE3.SA,WEG,45.87,46.74,1.9,69,MANTER,🟡,Alta (Acima da MM200),71.2,Compra,-90.6,30.58,11.05,90.0,32.53,22.61,-0.08,1.2,43.48,5.21,Industrials,Electrical Equipment & Parts
+2026-07-06,BBAS3.SA,B. Brasil,19.66,20.51,4.34,43,VENDA / EVITAR,🔴,Baixa (Abaixo das Médias),54.9,Compra,-79.7,8.86,0.6,119.0,9.22,0.0,0.25,0.4,18.87,4.02,Financial Services,Banks - Regional
+2026-07-06,ITSA4.SA,Itaúsa,13.38,13.41,0.23,78,MANTER,🟡,Alta (Acima da MM200),70.8,Compra,-90.3,8.8,1.66,71.0,18.4,95.5,0.26,0.27,12.84,4.04,Industrials,Conglomerates
+2026-07-06,B3SA3.SA,B3,14.53,15.56,7.06,36,VENDA / EVITAR,🔴,Baixa (Abaixo das Médias),45.2,Compra,-88.1,15.79,3.99,599.0,26.74,10.4,0.16,0.45,13.64,6.13,Financial Services,Financial Data & Stock Exchanges
+2026-07-06,CPLE3.SA,Copel,14.83,15.49,4.47,71,MANTER,🟡,Alta (Acima da MM200),57.6,Compra,-88.7,16.3,1.85,706.0,10.79,9.88,0.25,0.31,14.21,4.21,Utilities,Utilities - Regulated Electric
+2026-07-06,ITUB4.SA,Itaú,42.27,41.99,-0.65,78,MANTER,🟡,Alta (Acima da MM200),72.5,Compra,-83.6,10.26,2.22,209.0,21.82,0.0,0.15,0.88,40.5,4.18,Financial Services,Banks - Regional
+2026-07-06,PETR4.SA,Petrobras,37.78,38.77,2.63,70,MANTER,🟡,Alta (Acima da MM200),40.1,Compra,-81.6,4.65,1.09,1019.0,25.6,4.02,-0.14,0.7,36.37,3.73,Energy,Oil & Gas Integrated
+2026-07-06,VALE3.SA,Vale,78.05,77.85,-0.26,60,ATENÇÃO / REALIZAR LUCRO,🟠,Alta (Acima da MM200),32.0,Compra,-82.8,22.82,1.74,875.0,6.84,5.46,0.73,1.55,74.95,3.97,Basic Materials,Other Industrial Metals & Mining
+2026-07-06,ABEV3.SA,Ambev,15.83,16.41,3.65,63,ATENÇÃO / REALIZAR LUCRO,🟠,Alta (Acima da MM200),37.6,Venda,-40.4,15.99,2.74,110.0,17.25,8.82,0.27,0.34,15.15,4.29,Consumer Defensive,Beverages - Brewers
+2026-07-06,WEGE3.SA,WEG,46.01,46.2,0.41,69,MANTER,🟡,Alta (Acima da MM200),72.6,Compra,-89.1,30.67,11.08,90.0,32.53,22.61,-0.08,1.2,43.62,5.2,Industrials,Electrical Equipment & Parts
+2026-07-06,BBAS3.SA,B. Brasil,19.66,20.44,3.98,43,VENDA / EVITAR,🔴,Baixa (Abaixo das Médias),54.9,Compra,-78.0,8.86,0.6,119.0,9.22,0.0,0.25,0.4,18.87,4.02,Financial Services,Banks - Regional
+2026-07-06,ITSA4.SA,Itaúsa,13.37,13.48,0.84,78,MANTER,🟡,Alta (Acima da MM200),70.3,Compra,-89.6,8.8,1.66,71.0,18.4,95.5,0.26,0.27,12.83,4.06,Industrials,Conglomerates
+2026-07-06,B3SA3.SA,B3,14.52,14.35,-1.16,36,VENDA / EVITAR,🔴,Baixa (Abaixo das Médias),45.1,Compra,-87.9,15.78,3.99,599.0,26.74,10.4,0.16,0.45,13.63,6.13,Financial Services,Financial Data & Stock Exchanges
+2026-07-06,CPLE3.SA,Copel,14.86,15.06,1.32,71,MANTER,🟡,Alta (Acima da MM200),58.4,Compra,-87.7,16.33,1.85,706.0,10.79,9.88,0.25,0.31,14.24,4.2,Utilities,Utilities - Regulated Electric
+2026-07-06,ITUB4.SA,Itaú,42.29,43.27,2.31,78,MANTER,🟡,Alta (Acima da MM200),72.8,Compra,-83.2,10.26,2.22,209.0,21.82,0.0,0.15,0.88,40.52,4.18,Financial Services,Banks - Regional
+2026-07-06,PETR4.SA,Petrobras,37.85,36.63,-3.21,70,MANTER,🟡,Alta (Acima da MM200),40.8,Compra,-81.2,4.66,1.1,1019.0,25.6,4.02,-0.14,0.7,36.44,3.72,Energy,Oil & Gas Integrated
+2026-07-06,VALE3.SA,Vale,78.06,78.38,0.41,60,ATENÇÃO / REALIZAR LUCRO,🟠,Alta (Acima da MM200),32.1,Compra,-82.4,22.82,1.74,875.0,6.84,5.46,0.73,1.55,74.96,3.97,Basic Materials,Other Industrial Metals & Mining
+2026-07-06,ABEV3.SA,Ambev,15.83,16.4,3.62,63,ATENÇÃO / REALIZAR LUCRO,🟠,Alta (Acima da MM200),37.6,Venda,-39.6,15.99,2.74,110.0,17.25,8.82,0.27,0.34,15.15,4.29,Consumer Defensive,Beverages - Brewers
+2026-07-06,WEGE3.SA,WEG,46.0,47.79,3.89,69,MANTER,🟡,Alta (Acima da MM200),72.5,Compra,-88.9,30.67,11.08,90.0,32.53,22.61,-0.08,1.2,43.61,5.2,Industrials,Electrical Equipment & Parts
+2026-07-06,BBAS3.SA,B. Brasil,19.68,20.42,3.78,51,ATENÇÃO / REALIZAR LUCRO,🟠,Baixa (Abaixo das Médias),55.3,Compra,-77.6,8.86,0.6,119.0,9.22,0.0,0.25,0.4,18.89,4.01,Financial Services,Banks - Regional
+2026-07-06,ITSA4.SA,Itaúsa,13.38,13.42,0.3,78,MANTER,🟡,Alta (Acima da MM200),70.8,Compra,-89.5,8.8,1.66,71.0,18.4,95.5,0.26,0.27,12.84,4.06,Industrials,Conglomerates
+2026-07-06,B3SA3.SA,B3,14.51,14.38,-0.88,36,VENDA / EVITAR,🔴,Baixa (Abaixo das Médias),44.9,Compra,-87.8,15.77,3.98,599.0,26.74,10.4,0.16,0.45,13.62,6.14,Financial Services,Financial Data & Stock Exchanges
+2026-07-06,CPLE3.SA,Copel,14.86,14.94,0.56,71,MANTER,🟡,Alta (Acima da MM200),58.4,Compra,-87.1,16.33,1.85,706.0,10.79,9.88,0.25,0.31,14.24,4.2,Utilities,Utilities - Regulated Electric

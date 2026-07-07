@@ -99,7 +99,7 @@ packaging==26.2
     #   onnxruntime
     #   tensorflow
     #   wheel
-pandas==3.0.4
+pandas==2.3.3
     # via
     #   sugestock (pyproject.toml)
     #   yfinance
@@ -129,7 +129,10 @@ python-dateutil==2.9.0.post0
 pytz==2026.2
     # via
     #   sugestock (pyproject.toml)
+    #   pandas
     #   yfinance
+pyyaml==6.0.3
+    # via sugestock (pyproject.toml)
 requests==2.34.2
     # via
     #   sugestock (pyproject.toml)
@@ -169,6 +172,8 @@ typing-extensions==4.15.0
     #   onnx
     #   optree
     #   tensorflow
+tzdata==2026.2
+    # via pandas
 urllib3==2.7.0
     # via requests
 websockets==16.0
