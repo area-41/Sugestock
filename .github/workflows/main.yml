@@ -27,6 +27,9 @@ jobs:
         python-version-file: ".python-version"
 
     - name: Rodar Treinamento Semanal (Keras -> ONNX)
+      env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       run: uv run src/sugestock_modulo/main.py
 
     - name: Salvar Novos Modelos ONNX no Repositório

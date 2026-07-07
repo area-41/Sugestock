@@ -1,0 +1,35 @@
+name: Validação de Código e Testes
+
+on:
+  push:
+    branches: [ main, melhoria-exibicao-dados ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout do código
+      uses: actions/checkout@v4
+
+    - name: Configurar o uv (Gerenciador de Pacotes)
+      uses: astral-sh/setup-uv@v5
+      with:
+        enable-cache: true # Sincroniza o cache para instalações ultra rápidas
+
+    - name: Configurar o Python
+      run: uv python install
+
+    - name: Instalar Dependências do Projeto
+      run: uv sync
+
+    - name: Rodar Validação do Pipeline principal
+      run: uv run src/sugestock_modulo/main.py
+      env:
+        PYTHONPATH: src
+
+    # Descomente a linha abaixo se tiver testes automatizados estruturados
+    # - name: Rodar Testes com Pytest
+    #   run: uv run pytest

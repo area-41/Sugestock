@@ -106,6 +106,27 @@ Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar
 
 ---
 
+### Sugestock V3
+
+sugestock/
+├── config.yaml
+├── main.py
+├── requirements.txt
+├── models/                  
+└── src/
+    ├── __init.py
+    ├── config.py
+    ├── dashboard.py
+    ├── indicators.py
+    ├── models.py
+    ├── risk.py
+    ├── scoring.py
+    ├── telegram_bot.py
+    └── utils.py
+
+
+---
+
 ### ⚠️ Disclaimer
 
 > [!NOTE]
