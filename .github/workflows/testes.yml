@@ -27,6 +27,7 @@ jobs:
 
     - name: Rodar Validação do Pipeline principal
       run: uv run main.py
+      working-directory: ./src/sugestock_modulo
 
     # Descomente a linha abaixo se tiver testes automatizados estruturados
     # - name: Rodar Testes com Pytest
