@@ -88,20 +88,20 @@ Ao separar o processo de treino/conversão e consolidar a inferência com o ONNX
 
 O grande segredo do ONNX no Sugestock é a **eliminação do overhead de grafos dinâmicos**.
 
-* **Antes (Keras):** Toda vez que você chamava o `model.predict()`, o TensorFlow precisava alocar memória para gerenciar a sessão de tensores simbólicos do Keras, rastrear gradientes (mesmo em inferência) e interagir com o backend pesado do C++. No loop com 10 ações, esses tensores acumulavam na memória RAM (o bug do `keras_tensor` que enfrentamos).
-* **Depois (ONNX Runtime):** O `ort.InferenceSession` recebe um arquivo estático binário. Ele faz uma otimização chamada *Node Fusion* (fusão de nós), onde ele junta operações matemáticas sequenciais da sua LSTM em um único bloco compilado de C++. Ele não aloca lixo na RAM e executa a inferência de forma linear e isolada.
+* **Antes (Keras):** Toda vez que você chamava o `model.predict()`, o TensorFlow precisava alocar memória para gerenciar a sessão de tensores simbólicos do Keras, rastrear gradientes (mesmo em inferência) e interagir com o backend pesado do C++. No loop com 10 ações, esses tensores acumulavam na memória RAM (o bug do `keras_tensor`).
+* **Depois (ONNX Runtime):** O `ort.InferenceSession` recebe um arquivo estático binário. Ele faz uma otimização chamada *Node Fusion* (fusão de nós), onde ele junta operações matemáticas sequenciais da LSTM em um único bloco compilado de C++. Ele não aloca lixo na RAM e executa a inferência de forma linear e isolada.
 
-## 3. A Sinergia Perfeita com o Gerenciador `uv`
+## 3. O Gerenciador `uv`
 
 O **uv** entra como a espinha dorsal de infraestrutura do repositório, resolvendo gargalos críticos de ambiente e automação:
 
 ### Portabilidade e Reprodutibilidade Total
 
-O `uv` utiliza o arquivo `pyproject.toml` (que descreve o projeto) e gera o `uv.lock`. Isso garante que, se você rodar esse script no seu Codespace, em uma máquina local ou em um servidor AWS, as versões do `tensorflow`, `tf2onnx` e `onnxruntime` serão **exatamente as mesmas**, eliminando o clássico *"na minha máquina funciona"*.
+O `uv` utiliza o arquivo `pyproject.toml` (que descreve o projeto) e gera o `uv.lock`. Isso garante que, se rodar esse script em um Codespace, em uma máquina local ou em um servidor AWS, as versões do `tensorflow`, `tf2onnx` e `onnxruntime` serão **exatamente as mesmas**, eliminando o clássico *"na minha máquina funciona"*.
 
 ### Preparação para CI/CD e GitHub Actions
 
-Se o Sugestock rodar de madrugada via GitHub Actions:
+Ao rodar o Sugestock via GitHub Actions:
 
 * Utilizando o `pip` tradicional para instalar o TensorFlow e outras dependências, o container do GitHub gastaria cerca de 3 a 4 minutos apenas baixando pacotes antes de iniciar o código.
 * Com o `uv`, ele gerencia o cache de forma agressiva (`setup-uv`), execução via scripts CLI nativos (`uv run`) e faz instalações paralelas em Rust. O ambiente virtual é montado e atualizado em **segundos**, economizando minutos de execução a cada dia, **Pipelines Otimizados**.
@@ -111,8 +111,6 @@ Se o Sugestock rodar de madrugada via GitHub Actions:
 >
 > Os modelos são gerados em formato `.onnx`, o script atual rodando apenas uma vez por semana para treinar e salvar os arquivos `.onnx`.
 Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar o TensorFlow, usando apenas `onnxruntime` e `yfinance`), consumindo menos RAM carrega os modelos salvos e envia os sinais para o Telegram em menos tempo!
-
-**Nota:** Ambiente gerenciado via UV e validado por pipeline de CI/CD.
 
 ---
 
@@ -136,6 +134,8 @@ Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar
                       ├── telegram_bot.py
                       └── utils.py
 
+
+**Nota:** Ambiente gerenciado via UV e validado por pipeline de CI/CD.
 
 ---
 
