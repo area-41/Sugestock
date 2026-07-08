@@ -1,11 +1,10 @@
-# SugeStock: Asset Intelligence & Predictive Analytics (B3)
+# SugeStock 
+### Análise preditiva e reporte automatizado de ativos B3
 
 ![AI](https://img.shields.io/badge/ai-assistida-blue) ![Maturidade MLOps](https://img.shields.io/badge/mlops-produção-green)
 [![SugeStock Unified Pipeline](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml) [![SugeStock Unified Pipeline DEV](https://github.com/area-41/Sugestock/actions/workflows/main.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/main.yml)
 
 O **SugeStock** é um ecossistema de alta performance desenvolvido para o monitoramento, análise preditiva e reporte automatizado de ativos listados na B3. O sistema integra modelos de **Deep Learning** com fluxos modernos de **MLOps** para fornecer insights técnicos precisos via Telegram e relatórios estruturados.
-
-Este projeto é mantido sob rigorosos padrões de engenharia de software como parte da especialização em Python Avançado da **UTFPR**.
 
 ## Funcionalidades Principais
 
@@ -20,20 +19,31 @@ O grande diferencial de engenharia do SugeStock é a sua **arquitetura híbrida 
 * **Treinamento Semanal (Heavy)**: O pipeline principal utiliza **TensorFlow (LSTM)** com função de perda *Huber Loss* para treinar os modelos contra ruídos do mercado, convertendo-os imediatamente para o formato `.onnx`.
 * **Inferência Diária (Ultra-Light)**: De segunda a sexta, o pipeline roda de forma ultra-leve **sem sequer importar o TensorFlow**, utilizando apenas `onnxruntime` e `yfinance`. Isso elimina *memory leaks* e reduz drasticamente o tempo de resposta.
 
-## Estrutura do Projeto
+## Alguns detalhes da Estrutura do Projeto
 
       📂 sugestock
       ├── 📂 .github/workflows      # CI/CD: Esteiras automatizadas de treino e inferência diária
-      ├── 📂 src/
-      │   └── 📂 sugestock_modulo/  # Core: Pacote modular do ecossistema de inteligência e predição
-      │       ├── 📄 predict_delivery.py  # Script principal de inferência diária (ONNX)
-      │       └── 📄 main.py              # Pipeline principal de processamento e treinamento
       ├── 📂 models/                # Repositório persistido de arquivos (.onnx) e scalers (.pkl)
-      ├── 📂 legado_files/          # Scripts antigos preservados e isolados do escopo ativo
       ├── 📂 relatorios/            # PDFs consolidados e artefatos de saída
-      ├── 📄 pyproject.toml         # Definição do pacote, dependências e entrypoints CLI
-      ├── 📄 uv.lock                # Trava de versões para reprodutibilidade matemática
-      └── 📄 historico_previsoes.csv # Base de dados histórica atualizada pelos bots das Actions
+      ├── 📂 src/                   # Diretório raiz do código de produção
+      │   ├── 📂 sugestock.egg-info/ # Meta-informações geradas para o empacotamento do ecossistema
+      │   │   ├── 📄 dependency_links.txt
+      │   │   ├── 📄 entry_points.txt
+      │   │   ├── 📄 PKG-INFO
+      │   │   ├── 📄 requires.txt
+      │   │   ├── 📄 SOURCES.txt
+      │   │   └── 📄 top_level.txt
+      │   └── 📂 sugestock_modulo/  # Core: Pacote modular do ecossistema de inteligência e predição
+      │       ├── 📄 __init__.py    # Inicializador que transforma o diretório em um pacote Python legítimo
+      │       ├── 📄 config.py      # Centralização de caminhos, parâmetros e variáveis globais
+      │       ├── 📄 main.py        # Pipeline principal de processamento e treinamento
+      │       └── 📄 predict_delivery.py # Script principal de inferência diária (ONNX)
+      |       └── 📄 dashborad, indicators, models, risk, scoring, telegram_bot,...
+      ├── 📄 historico_previsoes.csv # Base de dados histórica atualizada pelos bots das Actions
+      ├── 📄 pyproject.toml         # Definição moderna do pacote, dependências e entrypoints CLI
+      └── 📄 uv.lock                # Trava de versões para reprodutibilidade matemática via uv
+
+
 
 
 ## Instalação e Uso
@@ -108,21 +118,23 @@ Nos outros dias da semana, um script secundário ultra-leve (sem sequer importar
 
 ### Sugestock V3
 
-sugestock/
-├── config.yaml
-├── main.py
-├── requirements.txt
-├── models/                  
-└── src/
-    ├── __init.py
-    ├── config.py
-    ├── dashboard.py
-    ├── indicators.py
-    ├── models.py
-    ├── risk.py
-    ├── scoring.py
-    ├── telegram_bot.py
-    └── utils.py
+      sugestock/
+      ├── config.yaml
+      ├── main.py
+      ├── requirements.txt
+      ├── models/                  
+      └── src/
+            ├── sugestock.egg-info/
+            └── sugestock_modulo/
+                      ├── __init.py
+                      ├── config.py
+                      ├── dashboard.py
+                      ├── indicators.py
+                      ├── models.py
+                      ├── risk.py
+                      ├── scoring.py
+                      ├── telegram_bot.py
+                      └── utils.py
 
 
 ---
