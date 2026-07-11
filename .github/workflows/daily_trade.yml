@@ -40,6 +40,14 @@ jobs:
         TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       run: uv run python src/sugestock_modulo/predict_delivery.py
 
+    - name: Executar Agente B3
+      env:
+        TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+        TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+        TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
+        USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
+      run: python src/main.py
+
     - name: Atualizar Histórico de Previsões e Gráfico
       run: |
         git config --global user.name "github-actions[bot]"

@@ -8,6 +8,7 @@ models/
 historico_previsoes.csv
 dashboard_investimento.png
 .venv/
+.env
 __pycache__/
 
 # Ignora arquivos temporários e modelos pesados do Keras

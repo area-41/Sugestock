@@ -879,3 +879,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-10,B3SA3.SA,15.42,14.52,-5.86,VENDA
 2026-07-10,CPLE3.SA,15.53,14.97,-3.6,VENDA
 2026-07-10,EMBJ3.SA,84.6,80.73,-4.58,VENDA
+2026-07-11,ITUB4.SA,Itaú,44.3,43.79,-1.15,93,COMPRA FORTE,🟢,Alta (Acima da MM200),79.6,Compra,21.8,10.75,2.33,201.0,21.82,0.0,0.15,0.93,42.45,4.18,Financial Services,Banks - Regional
+2026-07-11,PETR4.SA,Petrobras,39.65,38.18,-3.71,78,MANTER,🟡,Alta (Acima da MM200),54.1,Compra,-20.6,4.88,1.15,983.0,25.6,4.11,-0.14,0.75,38.15,3.79,Energy,Oil & Gas Integrated
+2026-07-11,VALE3.SA,Vale,74.18,74.27,0.12,35,VENDA / EVITAR,🔴,Baixa (Abaixo das Médias),25.0,Venda,19.8,21.38,1.65,943.0,6.84,5.21,0.73,1.74,70.7,4.69,Basic Materials,Other Industrial Metals & Mining
+2026-07-11,ABEV3.SA,Ambev,15.82,15.57,-1.55,81,COMPRA,🟢,Alta (Acima da MM200),42.9,Venda,44.5,15.82,2.74,114.0,17.25,8.55,0.27,0.33,15.15,4.22,Consumer Defensive,Beverages - Brewers
+2026-07-11,WEGE3.SA,WEG,46.51,46.65,0.29,76,MANTER,🟡,Alta (Acima da MM200),62.0,Venda,9.1,31.01,11.2,90.0,32.53,22.62,-0.08,0.96,44.59,4.13,Industrials,Electrical Equipment & Parts
+2026-07-11,BBAS3.SA,B. Brasil,20.58,19.79,-3.83,81,COMPRA,🟢,Neutra/Alta (Acima da MM50),64.6,Compra,29.1,9.03,0.63,119.0,9.22,0.0,0.25,0.43,19.71,4.22,Financial Services,Banks - Regional
+2026-07-11,ITSA4.SA,Itaúsa,14.17,13.74,-3.01,78,MANTER,🟡,Alta (Acima da MM200),78.9,Compra,-34.9,9.32,1.76,71.0,18.4,99.24,0.26,0.29,13.59,4.1,Industrials,Conglomerates
+2026-07-11,B3SA3.SA,B3,15.42,14.84,-3.74,79,MANTER,🟡,Alta (Acima da MM200),63.7,Compra,1.5,16.76,4.23,574.0,26.74,10.87,0.16,0.46,14.5,5.95,Financial Services,Financial Data & Stock Exchanges
+2026-07-11,CPLE3.SA,Copel,15.53,14.6,-5.98,71,MANTER,🟡,Alta (Acima da MM200),69.6,Compra,-3.1,16.7,1.94,684.0,10.79,10.09,0.25,0.28,14.96,3.66,Utilities,Utilities - Regulated Electric
