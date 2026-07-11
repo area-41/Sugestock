@@ -3,7 +3,7 @@ import pandas as pd
 import yfinance as yf
 from sugestock_modulo.config import DATA_LOG
 
-def calcular_performance_passada(ticker: str) -> float or None:
+def calcular_performance_passada(ticker: str) -> float | None:
     if not os.path.exists(DATA_LOG): return None
     try:
         df_hist = pd.read_csv(DATA_LOG)
