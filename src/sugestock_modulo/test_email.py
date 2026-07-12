@@ -15,7 +15,7 @@ else:
     load_dotenv()
 
 def testar_disparo_email():
-    print("⏳ Inicializando teste de envio de e-mail...")
+    print("Inicializando teste de envio de e-mail...")
 
     # 1. Mock de dados simplificado para a tabela do e-mail
     dados_mock = [
@@ -39,13 +39,13 @@ def testar_disparo_email():
     df_teste = pd.DataFrame(dados_mock)
 
     # 2. Localiza o gráfico existente na sua raiz
-    caminho_grafico = base_dir / 'dashboard_investimento.png'
+    caminho_grafico = base_dir / '/workspaces/Sugestock/dashboard_investimento.png'
     
     if not caminho_grafico.exists():
         print(f"Aviso: '{caminho_grafico.name}' não encontrado na raiz. O e-mail irá sem anexo.")
         caminho_grafico = None
     else:
-        print(f"🖼️ Gráfico encontrado: {caminho_grafico}")
+        print(f"Gráfico encontrado: {caminho_grafico}")
 
     # 3. Executa o disparo
     print("Tentando enviar e-mail via SMTP...")
