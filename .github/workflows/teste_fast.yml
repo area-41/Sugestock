@@ -1,5 +1,5 @@
 name: Teste Rapido Telegram
-on: workflow_dispatch # Permite clicar no botão "Run workflow" no GitHub
+on: workflow_dispatch
 
 jobs:
   teste:
@@ -8,8 +8,13 @@ jobs:
       - name: Checkout Código
         uses: actions/checkout@v4
 
-      - name: Configurar Python e UV
-        uses: astral-sh/setup-env-action@v1 # Ou o setup padrão que usa para o UV
+      - name: Configurar UV
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Configurar Python
+        run: uv python install
 
       - name: Executar Teste
         env:
