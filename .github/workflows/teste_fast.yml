@@ -1,0 +1,19 @@
+name: Teste Rapido Telegram
+on: workflow_dispatch # Permite clicar no botão "Run workflow" no GitHub
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python e UV
+        uses: astral-sh/setup-env-action@v1 # Ou o setup padrão que usa para o UV
+
+      - name: Executar Teste
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run:
+          uv run --with requests python -m src.sugestock_modulo.test_telegram
