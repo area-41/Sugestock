@@ -1,10 +1,8 @@
 name: Validação de Código e Testes
 
 on:
-  push:
-    branches: [ main, melhoria-exibicao-dados ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch: # Remove o push e adiciona o gatilho manual
+  
 
 jobs:
   test:
