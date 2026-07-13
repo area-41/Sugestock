@@ -28,11 +28,15 @@ jobs:
 
     - name: Rodar Treinamento Semanal (Keras -> ONNX)
       env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PYTHONPATH: src
-      run: uv run python -m src.sugestock_modulo.main
+        PYTHONPATH: src
+        TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
+        EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }} # Certifique-se de que este secret está no seu GitHub Settings!
+        EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
+      run: uv run python -m sugestock_modulo.main
 
+    
     - name: Salvar ONNX
       run: |
         git config --global user.name "github-actions[bot]"
