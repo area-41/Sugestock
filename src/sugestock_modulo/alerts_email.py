@@ -11,7 +11,8 @@ def enviar_relatorio_email(df_results, image_path=None):
     smtp_port = 587
     sender_email = os.getenv("EMAIL_REMETENTE")
     receiver_email = os.getenv("EMAIL_DESTINATARIO")
-    email_password = os.getenv("EMAIL_PASSWORD") # App Password do Google
+    # Tenta ler EMAIL_PASSWORD (local) ou EMAIL_SENHA_APP (GitHub Actions)
+    email_password = os.getenv("EMAIL_PASSWORD") or os.getenv("EMAIL_SENHA_APP")
 
     if not all([sender_email, receiver_email, email_password]):
         print("Configurações de e-mail ausentes no .env. Ignorando envio.")
