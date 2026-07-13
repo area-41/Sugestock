@@ -1,0 +1,34 @@
+name: Teste Isolado de Envio de E-mail
+
+on:
+  workflow_dispatch: # Permite disparar manualmente pelo botão no GitHub
+
+jobs:
+  test_email:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+
+      - name: Instalar o UV (Gerenciador de Pacotes)
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Configurar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Dependências do Projeto
+        run: uv pip install -e . --system
+
+      - name: Executar Script de Teste de E-mail
+        env:
+          PYTHONPATH: src
+          # Passa as credenciais do GitHub Secrets para o ambiente do teste
+          EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
+          EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
+          EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
+        run: uv run python test_email.py
