@@ -43,6 +43,9 @@ jobs:
         TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
         TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
         USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
+        EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
+        EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
+        EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
       run: uv run python -m sugestock_modulo.main
 
     - name: Executar Agente B3
