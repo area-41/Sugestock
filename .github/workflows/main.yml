@@ -30,9 +30,7 @@ jobs:
       env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
-          EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
-          EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
+          PYTHONPATH: src
       run: uv run python -m src.sugestock_modulo.main
 
     - name: Salvar Novos Modelos ONNX no Repositório
