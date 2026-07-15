@@ -915,3 +915,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-14,ITSA4.SA,Itaúsa,13.9,13.55,-2.52,78,VENDA,🔴,Alta (Acima da MM200),67.5,Compra,-19.8,9.14,1.73,70.0,18.4,96.94,0.26,0.3,13.31,4.25,Industrials,Conglomerates
 2026-07-14,B3SA3.SA,B3,15.33,14.93,-2.58,69,VENDA,🔴,Alta (Acima da MM200),57.2,Compra,-11.6,16.66,4.21,574.0,26.74,10.66,0.16,0.45,14.44,5.82,Financial Services,Financial Data & Stock Exchanges
 2026-07-14,PETR4.SA,Petrobras,40.66,38.47,-5.4,71,VENDA,🔴,Alta (Acima da MM200),70.9,Compra,-3.2,5.0,1.18,959.0,25.6,4.17,-0.14,0.79,39.08,3.89,Energy,Oil & Gas Integrated
+2026-07-15,ITUB4.SA,Itaú,43.14,44.83,3.91,85,MANTER,🟡,Alta (Acima da MM200),61.8,Compra,-16.1,10.47,2.27,205.0,21.82,0.0,0.15,0.91,41.33,4.2,Financial Services,Banks - Regional
+2026-07-15,WEGE3.SA,WEG,44.26,45.3,2.35,63,MANTER,🟡,Neutra/Alta (Acima da MM50),31.8,Venda,17.5,29.51,10.66,95.0,32.53,21.49,-0.08,0.96,42.34,4.34,Industrials,Electrical Equipment & Parts
+2026-07-15,CPLE3.SA,Copel,15.02,15.12,0.64,78,MANTER,🟡,Alta (Acima da MM200),48.8,Compra,-12.5,16.51,1.87,699.0,10.79,9.95,0.25,0.29,14.44,3.89,Utilities,Utilities - Regulated Electric
+2026-07-15,ABEV3.SA,Ambev,15.57,15.59,0.11,63,MANTER,🟡,Alta (Acima da MM200),30.8,Venda,26.7,15.73,2.69,114.0,17.25,8.54,0.27,0.34,14.89,4.38,Consumer Defensive,Beverages - Brewers
+2026-07-15,BBAS3.SA,B. Brasil,20.55,20.56,0.03,66,MANTER,🟡,Neutra/Alta (Acima da MM50),57.3,Compra,-19.5,9.26,0.63,116.0,9.22,0.0,0.25,0.41,19.72,4.03,Financial Services,Banks - Regional
+2026-07-15,VALE3.SA,Vale,74.51,73.99,-0.7,25,VENDA,🔴,Baixa (Abaixo das Médias),33.2,Venda,-12.7,21.79,1.66,932.0,6.84,5.2,0.73,1.64,71.23,4.41,Basic Materials,Other Industrial Metals & Mining
+2026-07-15,ITSA4.SA,Itaúsa,13.93,13.6,-2.38,85,VENDA,🔴,Alta (Acima da MM200),64.3,Compra,-24.4,9.16,1.73,70.0,18.4,97.47,0.26,0.28,13.37,4.04,Industrials,Conglomerates
+2026-07-15,PETR4.SA,Petrobras,40.59,39.04,-3.82,71,VENDA,🔴,Alta (Acima da MM200),69.2,Compra,-19.0,4.99,1.18,959.0,25.6,4.17,-0.14,0.78,39.03,3.83,Energy,Oil & Gas Integrated
+2026-07-15,B3SA3.SA,B3,15.69,15.06,-4.02,69,VENDA,🔴,Alta (Acima da MM200),64.4,Compra,-8.3,17.05,4.31,577.0,26.74,10.8,0.16,0.45,14.79,5.75,Financial Services,Financial Data & Stock Exchanges
