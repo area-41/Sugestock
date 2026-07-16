@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Importa a função de envio que criamos no seu módulo
-from src.sugestock_modulo.alerts_email import enviar_relatorio_email
+from sugestock_modulo.alerts_email import enviar_relatorio_email
 
 # Carrega o .env local se ele existir
 base_dir = Path(__file__).resolve().parent

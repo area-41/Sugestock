@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv() # Isso precisa rodar antes de chamar executar_pipeline()
 import os
 import pandas as pd
 import joblib
