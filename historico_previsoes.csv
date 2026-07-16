@@ -924,3 +924,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-15,ITSA4.SA,Itaúsa,13.93,13.6,-2.38,85,VENDA,🔴,Alta (Acima da MM200),64.3,Compra,-24.4,9.16,1.73,70.0,18.4,97.47,0.26,0.28,13.37,4.04,Industrials,Conglomerates
 2026-07-15,PETR4.SA,Petrobras,40.59,39.04,-3.82,71,VENDA,🔴,Alta (Acima da MM200),69.2,Compra,-19.0,4.99,1.18,959.0,25.6,4.17,-0.14,0.78,39.03,3.83,Energy,Oil & Gas Integrated
 2026-07-15,B3SA3.SA,B3,15.69,15.06,-4.02,69,VENDA,🔴,Alta (Acima da MM200),64.4,Compra,-8.3,17.05,4.31,577.0,26.74,10.8,0.16,0.45,14.79,5.75,Financial Services,Financial Data & Stock Exchanges
+2026-07-16,VALE3.SA,Vale,72.98,76.81,5.25,25,COMPRA,🟢,Baixa (Abaixo das Médias),30.7,Venda,-25.4,21.34,1.63,925.0,6.84,5.22,0.73,1.71,69.55,4.7,Basic Materials,Other Industrial Metals & Mining
+2026-07-16,CPLE3.SA,Copel,14.6,15.16,3.84,80,MANTER,🟡,Alta (Acima da MM200),35.8,Venda,147.3,16.04,1.82,707.0,10.79,9.86,0.25,0.33,13.94,4.52,Utilities,Utilities - Regulated Electric
+2026-07-16,WEGE3.SA,WEG,43.49,44.08,1.36,38,MANTER,🟡,Baixa (Abaixo das Médias),23.9,Venda,-9.1,28.99,10.48,94.0,32.53,21.52,-0.08,0.97,41.55,4.45,Industrials,Electrical Equipment & Parts
+2026-07-16,PETR4.SA,Petrobras,39.89,40.36,1.19,71,MANTER,🟡,Alta (Acima da MM200),65.5,Compra,-31.7,4.91,1.15,960.0,25.6,4.17,-0.14,0.81,38.27,4.06,Energy,Oil & Gas Integrated
+2026-07-16,ITUB4.SA,Itaú,42.55,42.4,-0.35,85,VENDA,🔴,Alta (Acima da MM200),52.6,Compra,-19.4,10.33,2.24,207.0,21.82,0.0,0.15,0.89,40.77,4.17,Financial Services,Banks - Regional
+2026-07-16,ITSA4.SA,Itaúsa,13.79,13.66,-0.95,85,VENDA,🔴,Alta (Acima da MM200),57.5,Compra,-48.4,9.07,1.71,70.0,18.4,97.67,0.26,0.27,13.24,3.97,Industrials,Conglomerates
+2026-07-16,BBAS3.SA,B. Brasil,20.76,20.53,-1.1,66,VENDA,🔴,Neutra/Alta (Acima da MM50),56.3,Compra,-14.5,9.35,0.64,116.0,9.22,0.0,0.25,0.41,19.95,3.91,Financial Services,Banks - Regional
+2026-07-16,ABEV3.SA,Ambev,15.6,15.24,-2.31,48,VENDA,🔴,Alta (Acima da MM200),19.1,Venda,-12.6,15.76,2.7,115.0,17.25,8.4,0.27,0.33,14.94,4.25,Consumer Defensive,Beverages - Brewers
+2026-07-16,B3SA3.SA,B3,15.39,14.95,-2.86,69,VENDA,🔴,Alta (Acima da MM200),56.3,Compra,-21.6,16.73,4.22,564.0,26.74,11.05,0.16,0.44,14.51,5.7,Financial Services,Financial Data & Stock Exchanges
