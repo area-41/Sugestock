@@ -19,3 +19,6 @@ models/temp_saved_model_*/
 # MAS PERMITE salvar os artefatos do ONNX e os Scalers para produção
 !models/*.onnx
 !models/*.pkl
+
+src/*.egg-info/
+*.egg-info/
