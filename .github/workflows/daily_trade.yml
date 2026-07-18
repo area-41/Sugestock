@@ -34,15 +34,15 @@ jobs:
         . .venv/bin/activate
         uv pip install -e .
 
-    - name: Rodar Inferência ONNX Runtime
+    - name: Enviar mensagens
       env:
+        PYTHONPATH: src
         TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        PYTHONPATH: src
-        TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
-        TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
-        TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
-        USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
+        # TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+        # TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+        # TWILIO_PHONE_NUMBER: ${{ secrets.TWILIO_PHONE_NUMBER }}
+        # USER_PHONE_NUMBER: ${{ secrets.USER_PHONE_NUMBER }}
         EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
         EMAIL_SENHA_APP: ${{ secrets.EMAIL_SENHA_APP }}
         EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}

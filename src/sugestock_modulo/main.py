@@ -121,18 +121,27 @@ def executar_pipeline():
         gerar_grafico_performance(df_res)
 
         # CONSOLIDAÇÃO DO TELEGRAM: Monta uma única mensagem limpa com o ranking
-        msg_consolidada = f"🤖 *SugeStock Asset Intelligence - Relatório Semanal ({hoje_str})*\n\n"
+        msg_consolidada = f"🤖 *SugeStock* - {hoje_str}\n\n"
         
         for _, row in df_res.iterrows():
+            # Define o rótulo e o sinal correto com base no potencial_ganho
+            potencial = row['potencial_ganho']
+            if potencial >= 0:
+                linha_potencial = f"Potencial de Alta: +{potencial:.2f}%"
+            else:
+                # abs() transforma o valor negativo em positivo (absoluto)
+                linha_potencial = f"Potencial de Baixa: {abs(potencial):.2f}%"
+
             msg_consolidada += (
                 f"{row['emoji']} *{row['recomendacao']}*\n"
                 f"*{row['ticker'].split('.')[0]} - {row['nome']}*\n"
                 f"Preço Atual: R$ {row['preco_atual']:.2f}\n"
                 f"Preço Alvo (IA): R$ {row['previsao_ia']:.2f}\n"
-                f"Potencial de Retorno: {row['potencial_ganho']:+.2f}%\n"
+                f"{linha_potencial}\n" # Injeta a linha calculada dinamicamente
                 f"Prazo: 3 a 6 meses\n"
-                f"---------------------------\n"
+                f"🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹\n"
             )
+        
         
         msg_consolidada += "\n_SugeStock Asset Intelligence Model Engine v3_"
         

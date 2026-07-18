@@ -1,9 +1,20 @@
+from dotenv import load_dotenv
+load_dotenv()
 import os
 import smtplib
+from pathlib import Path
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
+
+# Carrega o .env local se ele existir
+base_dir = Path(__file__).resolve().parent
+env_path = base_dir / '.env'
+if env_path.exists():
+    load_dotenv(dotenv_path=env_path)
+else:
+    load_dotenv()
 
 def enviar_relatorio_email(df_results, image_path=None):
     """Envia o relatório consolidado do SugeStock por E-mail."""
