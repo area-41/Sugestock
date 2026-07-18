@@ -48,6 +48,11 @@ jobs:
         EMAIL_DESTINATARIO: ${{ secrets.EMAIL_DESTINATARIO }}
       run: uv run python -m sugestock_modulo.main
 
+    - name: Limpar metadados temporários do Python
+      run: |
+        git restore src/sugestock.egg-info/
+        # Ou se preferir garantir que sumam: rm -rf src/sugestock.egg-info/
+          
     - name: Atualizar Histórico de Previsões e Gráfico
       run: |
         git config --global user.name "github-actions[bot]"
