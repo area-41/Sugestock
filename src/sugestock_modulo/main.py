@@ -139,7 +139,7 @@ def executar_pipeline():
                 f"Preço Alvo (IA): R$ {row['previsao_ia']:.2f}\n"
                 f"{linha_potencial}\n" # Injeta a linha calculada dinamicamente
                 f"Prazo: 3 a 6 meses\n"
-                f"🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹\n"
+                f"\n"
             )
         
         
