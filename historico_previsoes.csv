@@ -960,3 +960,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-21,ITSA4.SA,Itaúsa,13.62,13.56,-0.46,75,VENDA,🔴,Alta (Acima da MM200),55.0,Venda,-9.6,8.96,1.69,71.0,18.4,95.69,0.26,0.25,13.12,3.69,Industrials,Conglomerates
 2026-07-21,PETR4.SA,Petrobras,41.66,40.03,-3.91,86,VENDA,🔴,Alta (Acima da MM200),76.6,Compra,30.9,5.12,1.21,947.0,25.6,4.21,-0.14,0.91,39.84,4.38,Energy,Oil & Gas Integrated
 2026-07-21,ABEV3.SA,Ambev,15.8,15.13,-4.26,48,VENDA,🔴,Alta (Acima da MM200),36.7,Venda,-14.4,15.96,2.73,114.0,17.25,8.53,0.27,0.31,15.18,3.9,Consumer Defensive,Beverages - Brewers
+2026-07-22,VALE3.SA,Vale,75.1,75.3,0.27,48,MANTER,🟡,Baixa (Abaixo das Médias),40.7,Compra,11.1,22.28,1.67,953.0,6.84,5.1,0.73,1.78,71.54,4.74,Basic Materials,Other Industrial Metals & Mining
+2026-07-22,ITUB4.SA,Itaú,42.9,42.76,-0.32,85,VENDA,🔴,Alta (Acima da MM200),53.1,Venda,10.6,10.41,2.25,210.0,21.82,0.0,0.15,0.8,41.3,3.74,Financial Services,Banks - Regional
+2026-07-22,ABEV3.SA,Ambev,16.13,15.98,-0.96,84,VENDA,🔴,Alta (Acima da MM200),45.1,Compra,23.8,16.29,2.79,114.0,17.25,8.54,0.27,0.32,15.5,3.92,Consumer Defensive,Beverages - Brewers
+2026-07-22,BBAS3.SA,B. Brasil,21.09,20.8,-1.36,73,VENDA,🔴,Neutra/Alta (Acima da MM50),63.7,Compra,-0.5,9.5,0.65,114.0,9.22,0.0,0.25,0.45,20.19,4.28,Financial Services,Banks - Regional
+2026-07-22,ITSA4.SA,Itaúsa,13.82,13.58,-1.73,85,VENDA,🔴,Alta (Acima da MM200),57.0,Venda,18.0,9.09,1.72,71.0,18.4,95.63,0.26,0.25,13.32,3.63,Industrials,Conglomerates
+2026-07-22,PETR4.SA,Petrobras,42.58,41.6,-2.31,86,VENDA,🔴,Alta (Acima da MM200),78.9,Compra,34.4,5.24,1.23,936.0,25.6,4.24,-0.14,0.93,40.72,4.37,Energy,Oil & Gas Integrated
+2026-07-22,CPLE3.SA,Copel,14.95,14.41,-3.63,68,VENDA,🔴,Alta (Acima da MM200),48.1,Venda,-11.6,16.43,1.86,732.0,10.79,9.62,0.25,0.36,14.23,4.83,Utilities,Utilities - Regulated Electric
+2026-07-22,B3SA3.SA,B3,15.9,15.32,-3.66,77,VENDA,🔴,Alta (Acima da MM200),65.8,Compra,41.2,17.28,4.36,583.0,26.74,10.69,0.16,0.45,15.0,5.67,Financial Services,Financial Data & Stock Exchanges
+2026-07-22,WEGE3.SA,WEG,46.74,43.95,-5.98,81,VENDA,🔴,Alta (Acima da MM200),52.1,Venda,366.1,31.16,11.26,98.0,32.53,20.64,-0.08,1.23,44.28,5.27,Industrials,Electrical Equipment & Parts
