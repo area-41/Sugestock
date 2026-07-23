@@ -1,4 +1,8 @@
 # SugeStock 
+
+- [ ] Consertar o envio diário de e-mail
+- [ ] Alterar o yfinance pelo Alpha Vantage
+
 ### Análise preditiva e reporte automatizado de ativos B3
 
 ![AI](https://img.shields.io/badge/ai-assistida-blue) ![Maturidade MLOps](https://img.shields.io/badge/mlops-produção-green)
