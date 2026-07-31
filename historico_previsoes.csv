@@ -1023,3 +1023,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-30,CPLE3.SA,Copel,14.89,14.44,-3.04,68,VENDA,🔴,Alta (Acima da MM200),41.4,Venda,-25.1,16.36,1.86,731.0,10.79,9.63,0.25,0.39,14.12,5.19,Utilities,Utilities - Regulated Electric
 2026-07-30,ITSA4.SA,Itaúsa,13.8,13.37,-3.09,75,VENDA,🔴,Alta (Acima da MM200),41.9,Venda,-7.8,9.08,1.72,72.0,18.4,94.77,0.26,0.25,13.31,3.55,Industrials,Conglomerates
 2026-07-30,ABEV3.SA,Ambev,15.96,15.18,-4.88,84,VENDA,🔴,Alta (Acima da MM200),53.4,Compra,153.0,16.12,2.76,113.0,17.25,8.6,0.27,0.35,15.26,4.4,Consumer Defensive,Beverages - Brewers
+2026-07-31,ITUB4.SA,Itaú,42.89,42.8,-0.21,75,VENDA,🔴,Alta (Acima da MM200),45.1,Venda,-41.5,10.41,2.25,209.0,21.82,0.0,0.15,0.73,41.42,3.42,Financial Services,Banks - Regional
+2026-07-31,VALE3.SA,Vale,76.28,76.09,-0.25,74,VENDA,🔴,Alta (Acima da MM200),66.0,Compra,11.8,22.5,1.7,906.0,6.84,5.31,0.73,1.66,72.96,4.35,Basic Materials,Other Industrial Metals & Mining
+2026-07-31,ABEV3.SA,Ambev,15.99,15.92,-0.45,84,VENDA,🔴,Alta (Acima da MM200),53.9,Compra,29.4,15.52,2.82,113.0,18.4,8.5,1.0,0.35,15.3,4.32,Consumer Defensive,Beverages - Brewers
+2026-07-31,WEGE3.SA,WEG,47.2,46.9,-0.63,76,VENDA,🔴,Alta (Acima da MM200),62.4,Compra,-40.3,31.68,11.37,92.0,30.79,22.94,-0.08,1.54,44.12,6.53,Industrials,Electrical Equipment & Parts
+2026-07-31,B3SA3.SA,B3,15.73,15.58,-0.96,76,VENDA,🔴,Alta (Acima da MM200),57.5,Compra,-23.5,17.1,4.32,577.0,26.74,11.01,0.16,0.42,14.88,5.4,Financial Services,Financial Data & Stock Exchanges
+2026-07-31,BBAS3.SA,B. Brasil,21.35,20.97,-1.78,88,VENDA,🔴,Neutra/Alta (Acima da MM50),64.1,Compra,50.5,9.62,0.66,113.0,9.22,0.0,0.25,0.45,20.45,4.22,Financial Services,Banks - Regional
+2026-07-31,CPLE3.SA,Copel,14.83,14.52,-2.07,68,VENDA,🔴,Alta (Acima da MM200),45.0,Venda,-47.4,16.3,1.85,714.0,10.79,9.8,0.25,0.37,14.09,4.96,Utilities,Utilities - Regulated Electric
+2026-07-31,PETR4.SA,Petrobras,43.42,42.35,-2.47,78,VENDA,🔴,Alta (Acima da MM200),66.9,Compra,-19.3,5.34,1.26,928.0,25.6,4.31,-0.14,0.96,41.49,4.44,Energy,Oil & Gas Integrated
+2026-07-31,ITSA4.SA,Itaúsa,13.82,13.12,-5.04,75,VENDA,🔴,Alta (Acima da MM200),50.0,Venda,-26.3,9.09,1.72,70.0,18.4,96.81,0.26,0.23,13.37,3.27,Industrials,Conglomerates
