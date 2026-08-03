@@ -1032,3 +1032,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-07-31,CPLE3.SA,Copel,14.83,14.52,-2.07,68,VENDA,🔴,Alta (Acima da MM200),45.0,Venda,-47.4,16.3,1.85,714.0,10.79,9.8,0.25,0.37,14.09,4.96,Utilities,Utilities - Regulated Electric
 2026-07-31,PETR4.SA,Petrobras,43.42,42.35,-2.47,78,VENDA,🔴,Alta (Acima da MM200),66.9,Compra,-19.3,5.34,1.26,928.0,25.6,4.31,-0.14,0.96,41.49,4.44,Energy,Oil & Gas Integrated
 2026-07-31,ITSA4.SA,Itaúsa,13.82,13.12,-5.04,75,VENDA,🔴,Alta (Acima da MM200),50.0,Venda,-26.3,9.09,1.72,70.0,18.4,96.81,0.26,0.23,13.37,3.27,Industrials,Conglomerates
+2026-08-03,ABEV3.SA,Ambev,15.77,16.0,1.44,71,MANTER,🟡,Alta (Acima da MM200),48.6,Compra,17.2,15.31,2.76,112.0,18.4,8.43,0.26,0.36,15.06,4.51,Consumer Defensive,Beverages - Brewers
+2026-08-03,VALE3.SA,Vale,74.64,75.5,1.15,61,MANTER,🟡,Baixa (Abaixo das Médias),57.5,Compra,48.8,22.21,1.66,904.0,4.11,5.31,1.0,1.72,71.2,4.6,Basic Materials,Other Industrial Metals & Mining
+2026-08-03,PETR4.SA,Petrobras,43.05,43.34,0.67,78,MANTER,🟡,Alta (Acima da MM200),65.3,Compra,-21.1,5.3,1.25,898.0,25.6,4.35,-0.22,0.97,41.12,4.48,Energy,Oil & Gas Integrated
+2026-08-03,B3SA3.SA,B3,15.62,15.62,-0.02,76,VENDA,🔴,Alta (Acima da MM200),56.3,Compra,-5.3,16.98,4.29,562.0,26.74,11.08,0.11,0.42,14.78,5.36,Financial Services,Financial Data & Stock Exchanges
+2026-08-03,BBAS3.SA,B. Brasil,21.27,20.64,-2.99,73,VENDA,🔴,Neutra/Alta (Acima da MM50),63.3,Compra,-53.5,9.58,0.65,112.0,9.22,0.0,0.23,0.46,20.35,4.31,Financial Services,Banks - Regional
+2026-08-03,CPLE3.SA,Copel,14.87,14.41,-3.06,78,VENDA,🔴,Alta (Acima da MM200),45.6,Venda,6.9,16.34,1.85,717.0,10.79,9.77,0.27,0.38,14.11,5.11,Utilities,Utilities - Regulated Electric
+2026-08-03,ITUB4.SA,Itaú,43.17,41.61,-3.62,75,VENDA,🔴,Alta (Acima da MM200),47.4,Venda,-4.9,10.48,2.27,208.0,21.82,0.0,0.16,0.75,41.68,3.45,Financial Services,Banks - Regional
+2026-08-03,WEGE3.SA,WEG,48.2,46.33,-3.89,69,VENDA,🔴,Alta (Acima da MM200),65.5,Compra,-20.6,32.35,10.72,88.0,30.79,23.13,-0.05,1.6,44.99,6.65,Industrials,Electrical Equipment & Parts
+2026-08-03,ITSA4.SA,Itaúsa,13.88,13.17,-5.14,85,VENDA,🔴,Alta (Acima da MM200),51.5,Venda,15.1,9.13,1.73,70.0,18.4,96.94,0.26,0.23,13.42,3.33,Industrials,Conglomerates
