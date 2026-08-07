@@ -1068,3 +1068,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-08-07,ITSA4.SA,Itaúsa,13.51,13.42,-0.64,75,VENDA,🔴,Alta (Acima da MM200),47.6,Venda,-100.0,8.89,1.68,71.0,18.4,96.35,0.26,1.23,11.05,18.21,Industrials,Conglomerates
 2026-08-07,WEGE3.SA,WEG,48.4,47.86,-1.12,69,VENDA,🔴,Alta (Acima da MM200),68.5,Compra,-100.0,32.48,11.66,86.0,30.79,23.92,-0.05,5.0,38.39,20.68,Industrials,Electrical Equipment & Parts
 2026-08-07,CPLE3.SA,Copel,14.9,14.49,-2.76,78,VENDA,🔴,Alta (Acima da MM200),51.8,Compra,-100.0,16.37,1.86,715.0,10.79,9.78,0.27,1.38,12.15,18.47,Utilities,Utilities - Regulated Electric
+2026-08-07,ABEV3.SA,Ambev,15.48,16.36,5.67,51,COMPRA,🟢,Alta (Acima da MM200),46.9,Venda,-19.1,15.03,2.71,467.0,18.4,8.48,0.26,0.35,14.78,4.55,Consumer Defensive,Beverages - Brewers
+2026-08-07,PETR4.SA,Petrobras,40.87,42.67,4.41,90,MANTER,🟡,Alta (Acima da MM200),49.8,Venda,184.5,5.03,1.18,925.0,25.6,4.27,-0.22,1.06,38.76,5.17,Energy,Oil & Gas Integrated
+2026-08-07,B3SA3.SA,B3,14.95,15.59,4.3,41,MANTER,🟡,Baixa (Abaixo das Médias),46.6,Venda,-21.7,16.25,4.1,576.0,26.74,10.82,0.11,0.46,14.03,6.18,Financial Services,Financial Data & Stock Exchanges
+2026-08-07,BBAS3.SA,B. Brasil,20.06,20.62,2.81,58,MANTER,🟡,Baixa (Abaixo das Médias),45.0,Venda,2.2,9.04,0.62,118.0,9.22,0.0,0.23,0.51,19.04,5.1,Financial Services,Banks - Regional
+2026-08-07,ITUB4.SA,Itaú,40.75,41.43,1.67,65,MANTER,🟡,Baixa (Abaixo das Médias),42.3,Venda,32.9,9.7,2.14,213.0,21.48,0.0,0.16,0.95,38.86,4.65,Financial Services,Banks - Regional
+2026-08-07,WEGE3.SA,WEG,48.12,48.73,1.27,69,MANTER,🟡,Alta (Acima da MM200),67.0,Compra,-25.3,32.3,10.71,86.0,30.79,23.72,-0.05,1.59,44.93,6.62,Industrials,Electrical Equipment & Parts
+2026-08-07,VALE3.SA,Vale,74.97,75.03,0.08,46,MANTER,🟡,Baixa (Abaixo das Médias),58.1,Compra,-15.7,29.17,1.67,831.0,4.11,5.25,0.75,1.77,71.42,4.73,Basic Materials,Other Industrial Metals & Mining
+2026-08-07,CPLE3.SA,Copel,14.67,14.63,-0.3,75,VENDA,🔴,Alta (Acima da MM200),47.8,Venda,-55.8,13.71,1.81,713.0,12.76,9.45,1.0,0.34,13.99,4.66,Utilities,Utilities - Regulated Electric
+2026-08-07,ITSA4.SA,Itaúsa,13.21,12.97,-1.78,75,VENDA,🔴,Alta (Acima da MM200),41.7,Venda,-0.1,8.69,1.64,72.0,18.4,94.91,0.26,0.29,12.63,4.36,Industrials,Conglomerates
