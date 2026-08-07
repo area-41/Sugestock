@@ -1059,3 +1059,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-08-05,CPLE3.SA,Copel,14.86,14.54,-2.16,78,VENDA,🔴,Alta (Acima da MM200),47.6,Compra,-45.3,16.33,1.85,717.0,10.79,9.79,0.27,0.38,14.09,5.16,Utilities,Utilities - Regulated Electric
 2026-08-05,ITUB4.SA,Itaú,42.38,41.26,-2.64,90,VENDA,🔴,Alta (Acima da MM200),44.9,Venda,60.6,10.29,2.23,207.0,21.82,0.0,0.16,0.87,40.64,4.11,Financial Services,Banks - Regional
 2026-08-05,WEGE3.SA,WEG,48.8,46.39,-4.94,69,VENDA,🔴,Alta (Acima da MM200),66.9,Compra,-34.0,32.75,10.86,88.0,30.79,23.62,-0.05,1.63,45.55,6.67,Industrials,Electrical Equipment & Parts
+2026-08-07,BBAS3.SA,B. Brasil,20.28,21.05,3.81,63,MANTER,🟡,Neutra/Alta (Acima da MM50),47.5,Venda,-100.0,9.14,0.62,113.0,9.22,0.0,0.23,1.94,16.39,19.17,Financial Services,Banks - Regional
+2026-08-07,B3SA3.SA,B3,15.36,15.89,3.47,56,MANTER,🟡,Neutra/Alta (Acima da MM50),52.3,Venda,-100.0,16.7,4.22,569.0,26.74,10.96,0.11,1.53,12.3,19.93,Financial Services,Financial Data & Stock Exchanges
+2026-08-07,PETR4.SA,Petrobras,42.13,43.32,2.83,85,MANTER,🟡,Alta (Acima da MM200),57.6,Compra,-100.0,5.18,1.22,929.0,25.6,4.25,-0.22,3.93,34.26,18.68,Energy,Oil & Gas Integrated
+2026-08-07,VALE3.SA,Vale,75.39,76.33,1.25,46,MANTER,🟡,Baixa (Abaixo das Médias),59.8,Compra,-100.0,29.22,1.63,817.0,4.11,5.32,0.75,7.16,61.06,19.0,Basic Materials,Other Industrial Metals & Mining
+2026-08-07,ABEV3.SA,Ambev,15.66,15.85,1.21,51,MANTER,🟡,Alta (Acima da MM200),50.7,Venda,-100.0,15.2,2.74,462.0,18.4,8.59,0.26,1.47,12.73,18.71,Consumer Defensive,Beverages - Brewers
+2026-08-07,ITUB4.SA,Itaú,41.83,41.9,0.17,75,MANTER,🟡,Alta (Acima da MM200),49.2,Venda,-100.0,9.96,2.2,211.0,21.48,0.0,1.0,3.81,34.2,18.24,Financial Services,Banks - Regional
+2026-08-07,ITSA4.SA,Itaúsa,13.51,13.42,-0.64,75,VENDA,🔴,Alta (Acima da MM200),47.6,Venda,-100.0,8.89,1.68,71.0,18.4,96.35,0.26,1.23,11.05,18.21,Industrials,Conglomerates
+2026-08-07,WEGE3.SA,WEG,48.4,47.86,-1.12,69,VENDA,🔴,Alta (Acima da MM200),68.5,Compra,-100.0,32.48,11.66,86.0,30.79,23.92,-0.05,5.0,38.39,20.68,Industrials,Electrical Equipment & Parts
+2026-08-07,CPLE3.SA,Copel,14.9,14.49,-2.76,78,VENDA,🔴,Alta (Acima da MM200),51.8,Compra,-100.0,16.37,1.86,715.0,10.79,9.78,0.27,1.38,12.15,18.47,Utilities,Utilities - Regulated Electric
