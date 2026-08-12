@@ -1095,3 +1095,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-08-11,VALE3.SA,Vale,74.4,76.17,2.38,53,MANTER,🟡,Baixa (Abaixo das Médias),60.2,Compra,123.9,29.29,1.61,825.0,4.11,5.28,0.75,1.88,70.65,5.05,Basic Materials,Other Industrial Metals & Mining
 2026-08-11,WEGE3.SA,WEG,47.36,47.56,0.42,69,MANTER,🟡,Alta (Acima da MM200),65.7,Compra,-38.8,31.79,11.41,88.0,30.79,23.34,-0.05,1.62,44.11,6.85,Industrials,Electrical Equipment & Parts
 2026-08-11,PETR4.SA,Petrobras,41.66,41.71,0.13,90,MANTER,🟡,Alta (Acima da MM200),45.2,Venda,46.1,4.14,1.21,925.0,25.6,4.27,-0.22,1.16,39.33,5.59,Energy,Oil & Gas Integrated
+2026-08-12,ITSA4.SA,Itaúsa,12.45,13.52,8.63,62,COMPRA,🟢,Baixa (Abaixo das Médias),26.6,Venda,66.9,7.69,1.55,77.0,18.92,71.37,1.0,0.33,11.79,5.29,Industrials,Conglomerates
+2026-08-12,ITUB4.SA,Itaú,38.43,40.91,6.46,62,COMPRA,🟢,Baixa (Abaixo das Médias),27.0,Venda,130.8,9.15,1.94,229.0,21.48,0.0,0.16,1.05,36.34,5.45,Financial Services,Banks - Regional
+2026-08-12,B3SA3.SA,B3,14.24,15.09,5.96,58,COMPRA,🟢,Baixa (Abaixo das Médias),26.7,Venda,46.2,14.24,3.91,619.0,26.74,10.07,0.11,0.45,13.34,6.3,Financial Services,Financial Data & Stock Exchanges
+2026-08-12,BBAS3.SA,B. Brasil,19.0,20.12,5.89,60,COMPRA,🟢,Baixa (Abaixo das Médias),26.7,Venda,56.7,8.56,0.58,124.0,9.22,0.0,0.23,0.5,17.99,5.3,Financial Services,Banks - Regional
+2026-08-12,CPLE3.SA,Copel,13.8,14.53,5.26,47,COMPRA,🟢,Baixa (Abaixo das Médias),31.1,Venda,118.3,12.9,1.82,762.0,12.76,9.45,0.27,0.34,13.12,4.92,Utilities,Utilities - Regulated Electric
+2026-08-12,ABEV3.SA,Ambev,14.85,15.45,4.06,53,MANTER,🟡,Alta (Acima da MM200),24.6,Venda,-6.4,14.42,2.6,487.0,18.4,8.11,0.26,0.36,14.14,4.79,Consumer Defensive,Beverages - Brewers
+2026-08-12,VALE3.SA,Vale,73.18,74.76,2.16,61,MANTER,🟡,Baixa (Abaixo das Médias),50.6,Compra,48.8,28.7,1.58,842.0,4.11,5.19,0.75,1.73,69.73,4.72,Basic Materials,Other Industrial Metals & Mining
+2026-08-12,PETR4.SA,Petrobras,41.45,42.09,1.55,90,MANTER,🟡,Alta (Acima da MM200),42.1,Venda,64.3,4.1,1.2,1041.0,25.6,4.24,-0.22,1.16,39.13,5.59,Energy,Oil & Gas Integrated
+2026-08-12,WEGE3.SA,WEG,47.64,47.91,0.56,76,MANTER,🟡,Alta (Acima da MM200),62.8,Compra,-7.8,31.97,11.48,88.0,30.79,23.21,-0.05,1.2,45.23,5.05,Industrials,Electrical Equipment & Parts
