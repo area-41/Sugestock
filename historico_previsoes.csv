@@ -1158,3 +1158,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-08-20,VALE3.SA,Vale,74.02,72.59,-1.94,61,VENDA,🔴,Baixa (Abaixo das Médias),54.2,Compra,39.5,28.36,1.6,868.0,4.11,5.07,0.75,1.84,70.34,4.97,Basic Materials,Other Industrial Metals & Mining
 2026-08-20,PETR4.SA,Petrobras,44.32,43.1,-2.76,88,VENDA,🔴,Alta (Acima da MM200),65.5,Compra,10.8,4.2,1.28,1006.0,30.27,3.58,-0.22,1.13,42.05,5.12,Energy,Oil & Gas Integrated
 2026-08-20,CPLE3.SA,Copel,14.03,13.61,-2.99,47,VENDA,🔴,Baixa (Abaixo das Médias),38.8,Venda,37.6,13.11,1.85,769.0,12.76,9.39,0.27,0.34,13.35,4.83,Utilities,Utilities - Regulated Electric
+2026-08-21,ABEV3.SA,Ambev,15.0,15.06,0.41,53,MANTER,🟡,Alta (Acima da MM200),28.2,Venda,-37.8,14.56,2.62,491.0,18.4,8.04,0.26,0.29,14.43,3.83,Consumer Defensive,Beverages - Brewers
+2026-08-21,BBAS3.SA,B. Brasil,18.43,18.42,-0.05,45,VENDA,🔴,Baixa (Abaixo das Médias),19.4,Venda,75.7,8.57,0.58,77.0,10.55,0.0,0.23,0.56,17.32,6.03,Financial Services,Banks - Regional
+2026-08-21,ITUB4.SA,Itaú,38.6,38.07,-1.37,42,VENDA,🔴,Baixa (Abaixo das Médias),24.8,Venda,16.7,9.19,1.95,238.0,21.48,0.0,0.16,1.11,36.37,5.77,Financial Services,Banks - Regional
+2026-08-21,PETR4.SA,Petrobras,44.3,43.55,-1.68,100,VENDA,🔴,Alta (Acima da MM200),58.2,Compra,21.2,4.32,1.28,978.0,30.27,3.64,-0.22,1.15,42.01,5.17,Energy,Oil & Gas Integrated
+2026-08-21,CPLE3.SA,Copel,14.15,13.88,-1.9,57,VENDA,🔴,Alta (Acima da MM200),31.8,Venda,-18.4,13.22,1.86,757.0,12.76,9.49,0.27,0.33,13.49,4.65,Utilities,Utilities - Regulated Electric
+2026-08-21,ITSA4.SA,Itaúsa,12.5,12.23,-2.19,47,VENDA,🔴,Baixa (Abaixo das Médias),20.5,Venda,38.8,7.72,1.49,80.0,18.92,76.02,0.26,0.32,11.85,5.19,Industrials,Conglomerates
+2026-08-21,WEGE3.SA,WEG,49.27,47.49,-3.61,86,VENDA,🔴,Alta (Acima da MM200),60.3,Compra,14.0,33.07,11.87,86.0,30.79,23.72,-0.05,0.95,47.36,3.87,Industrials,Electrical Equipment & Parts
+2026-08-21,VALE3.SA,Vale,75.03,72.32,-3.62,76,VENDA,🔴,Neutra/Alta (Acima da MM50),59.7,Compra,50.5,28.97,1.62,846.0,4.11,5.17,0.75,1.77,71.49,4.72,Basic Materials,Other Industrial Metals & Mining
+2026-08-21,B3SA3.SA,B3,15.09,14.4,-4.57,71,VENDA,🔴,Neutra/Alta (Acima da MM50),42.5,Venda,24.8,15.09,4.03,617.0,27.71,9.85,0.11,0.53,14.04,6.97,Financial Services,Financial Data & Stock Exchanges
