@@ -1185,3 +1185,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-08-25,WEGE3.SA,WEG,49.58,47.02,-5.16,91,VENDA,🔴,Alta (Acima da MM200),58.6,Compra,64.7,33.28,11.03,85.0,30.79,24.05,-0.05,1.0,47.59,4.01,Industrials,Electrical Equipment & Parts
 2026-08-25,CPLE3.SA,Copel,14.65,13.89,-5.22,78,VENDA,🔴,Alta (Acima da MM200),45.5,Compra,-1.1,13.69,1.93,740.0,12.76,9.64,0.27,0.36,13.94,4.86,Utilities,Utilities - Regulated Electric
 2026-08-25,B3SA3.SA,B3,15.75,14.56,-7.57,76,VENDA,🔴,Alta (Acima da MM200),52.5,Compra,-7.7,15.75,4.21,573.0,27.71,10.61,0.11,0.52,14.71,6.59,Financial Services,Financial Data & Stock Exchanges
+2026-08-27,PETR4.SA,Petrobras,41.45,42.26,1.95,100,MANTER,🟡,Alta (Acima da MM200),53.9,Compra,51.5,4.06,1.11,1049.0,30.27,3.48,-0.22,1.16,39.13,5.61,Energy,Oil & Gas Integrated
+2026-08-27,ABEV3.SA,Ambev,15.24,15.02,-1.48,63,VENDA,🔴,Alta (Acima da MM200),38.6,Compra,-56.8,14.8,2.67,478.0,18.4,8.28,0.26,0.29,14.65,3.86,Consumer Defensive,Beverages - Brewers
+2026-08-27,ITSA4.SA,Itaúsa,12.9,12.68,-1.7,67,VENDA,🔴,Alta (Acima da MM200),36.2,Compra,-2.4,7.96,1.54,75.0,18.92,79.85,0.26,0.3,12.29,4.71,Industrials,Conglomerates
+2026-08-27,BBAS3.SA,B. Brasil,19.52,19.15,-1.88,66,VENDA,🔴,Baixa (Abaixo das Médias),41.9,Compra,24.6,9.08,0.61,71.0,10.55,0.0,0.23,0.59,18.34,6.02,Financial Services,Banks - Regional
+2026-08-27,ITUB4.SA,Itaú,39.45,38.62,-2.1,42,VENDA,🔴,Baixa (Abaixo das Médias),35.1,Compra,-21.3,9.39,2.0,226.0,21.48,0.0,0.16,1.03,37.39,5.22,Financial Services,Banks - Regional
+2026-08-27,WEGE3.SA,WEG,50.42,48.54,-3.73,79,VENDA,🔴,Alta (Acima da MM200),70.2,Compra,2.6,33.84,11.22,84.0,30.79,24.31,-0.05,1.0,48.42,3.96,Industrials,Electrical Equipment & Parts
+2026-08-27,B3SA3.SA,B3,15.75,15.06,-4.41,76,VENDA,🔴,Alta (Acima da MM200),55.1,Compra,-22.9,15.75,4.21,562.0,27.71,10.82,0.11,0.53,14.7,6.68,Financial Services,Financial Data & Stock Exchanges
+2026-08-27,CPLE3.SA,Copel,14.65,13.92,-5.02,78,VENDA,🔴,Alta (Acima da MM200),44.6,Compra,-21.4,13.69,1.93,725.0,12.76,9.78,0.27,0.36,13.93,4.89,Utilities,Utilities - Regulated Electric
+2026-08-27,VALE3.SA,Vale,78.45,73.97,-5.72,64,VENDA,🔴,Alta (Acima da MM200),69.4,Compra,-31.9,30.41,1.7,796.0,4.11,5.43,0.75,1.9,74.65,4.85,Basic Materials,Other Industrial Metals & Mining
