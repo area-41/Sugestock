@@ -1194,3 +1194,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-08-27,B3SA3.SA,B3,15.75,15.06,-4.41,76,VENDA,🔴,Alta (Acima da MM200),55.1,Compra,-22.9,15.75,4.21,562.0,27.71,10.82,0.11,0.53,14.7,6.68,Financial Services,Financial Data & Stock Exchanges
 2026-08-27,CPLE3.SA,Copel,14.65,13.92,-5.02,78,VENDA,🔴,Alta (Acima da MM200),44.6,Compra,-21.4,13.69,1.93,725.0,12.76,9.78,0.27,0.36,13.93,4.89,Utilities,Utilities - Regulated Electric
 2026-08-27,VALE3.SA,Vale,78.45,73.97,-5.72,64,VENDA,🔴,Alta (Acima da MM200),69.4,Compra,-31.9,30.41,1.7,796.0,4.11,5.43,0.75,1.9,74.65,4.85,Basic Materials,Other Industrial Metals & Mining
+2026-08-28,PETR4.SA,Petrobras,41.45,42.15,1.68,100,MANTER,🟡,Alta (Acima da MM200),53.9,Compra,51.6,4.19,1.14,1046.0,30.27,3.56,-0.22,1.16,39.13,5.61,Energy,Oil & Gas Integrated
+2026-08-28,ITUB4.SA,Itaú,39.45,38.99,-1.17,42,VENDA,🔴,Baixa (Abaixo das Médias),35.1,Compra,-21.1,9.31,1.98,226.0,21.48,0.0,0.16,1.03,37.39,5.22,Financial Services,Banks - Regional
+2026-08-28,WEGE3.SA,WEG,50.42,49.27,-2.28,79,VENDA,🔴,Alta (Acima da MM200),70.2,Compra,2.8,33.72,12.11,83.0,30.79,24.64,-0.05,1.0,48.42,3.96,Industrials,Electrical Equipment & Parts
+2026-08-28,ITSA4.SA,Itaúsa,12.9,12.53,-2.85,67,VENDA,🔴,Alta (Acima da MM200),36.2,Compra,-2.2,7.93,1.53,75.0,18.92,79.79,0.26,0.3,12.29,4.71,Industrials,Conglomerates
+2026-08-28,BBAS3.SA,B. Brasil,19.52,18.94,-2.97,66,VENDA,🔴,Baixa (Abaixo das Médias),41.9,Compra,24.8,9.29,0.63,71.0,10.55,0.0,0.23,0.59,18.34,6.02,Financial Services,Banks - Regional
+2026-08-28,VALE3.SA,Vale,78.45,76.05,-3.06,64,VENDA,🔴,Alta (Acima da MM200),69.4,Compra,-31.8,30.78,1.71,798.0,4.11,5.45,0.75,1.9,74.65,4.85,Basic Materials,Other Industrial Metals & Mining
+2026-08-28,ABEV3.SA,Ambev,15.24,14.65,-3.85,63,VENDA,🔴,Alta (Acima da MM200),38.6,Compra,-56.7,14.68,2.65,480.0,18.4,8.17,0.26,0.29,14.65,3.86,Consumer Defensive,Beverages - Brewers
+2026-08-28,B3SA3.SA,B3,15.75,14.9,-5.42,76,VENDA,🔴,Alta (Acima da MM200),55.1,Compra,-22.8,15.73,4.2,562.0,27.71,10.8,0.11,0.53,14.69,6.7,Financial Services,Financial Data & Stock Exchanges
+2026-08-28,CPLE3.SA,Copel,14.65,13.85,-5.44,78,VENDA,🔴,Alta (Acima da MM200),44.6,Compra,-21.3,13.62,1.92,725.0,12.76,9.74,0.27,0.36,13.93,4.89,Utilities,Utilities - Regulated Electric
