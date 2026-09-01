@@ -1221,3 +1221,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-09-01,VALE3.SA,Vale,77.85,73.33,-5.81,86,VENDA,🔴,Alta (Acima da MM200),72.4,Compra,41.0,29.94,1.68,797.0,4.11,5.42,0.75,1.83,74.2,4.69,Basic Materials,Other Industrial Metals & Mining
 2026-09-01,B3SA3.SA,B3,16.22,15.2,-6.28,62,VENDA,🔴,Alta (Acima da MM200),79.9,Compra,-3.3,16.22,4.33,552.0,27.71,11.02,0.11,0.51,15.21,6.23,Financial Services,Financial Data & Stock Exchanges
 2026-09-01,PETR4.SA,Petrobras,45.02,41.78,-7.19,93,VENDA,🔴,Alta (Acima da MM200),78.0,Compra,28.0,4.49,1.21,996.0,30.27,3.6,-0.22,1.13,42.75,5.03,Energy,Oil & Gas Integrated
+2026-09-01,WEGE3.SA,WEG,49.7,50.46,1.53,79,MANTER,🟡,Alta (Acima da MM200),71.7,Compra,16.7,33.36,11.97,83.0,30.79,24.59,-0.05,1.04,47.62,4.19,Industrials,Electrical Equipment & Parts
+2026-09-01,B3SA3.SA,B3,16.62,16.5,-0.74,84,VENDA,🔴,Alta (Acima da MM200),83.2,Compra,56.5,16.62,4.44,545.0,27.71,11.14,0.11,0.53,15.56,6.39,Financial Services,Financial Data & Stock Exchanges
+2026-09-01,ITUB4.SA,Itaú,39.88,39.42,-1.16,63,VENDA,🔴,Baixa (Abaixo das Médias),62.8,Compra,0.1,9.5,2.02,226.0,21.48,0.0,0.16,0.89,38.1,4.47,Financial Services,Banks - Regional
+2026-09-01,ABEV3.SA,Ambev,15.17,14.98,-1.23,89,VENDA,🔴,Alta (Acima da MM200),60.5,Compra,73.6,14.73,2.65,486.0,18.4,8.12,0.26,0.3,14.58,3.9,Consumer Defensive,Beverages - Brewers
+2026-09-01,VALE3.SA,Vale,78.3,77.12,-1.51,71,VENDA,🔴,Alta (Acima da MM200),71.5,Compra,-19.7,30.12,1.69,805.0,4.11,5.38,0.75,1.86,74.59,4.74,Basic Materials,Other Industrial Metals & Mining
+2026-09-01,BBAS3.SA,B. Brasil,21.21,20.76,-2.12,59,VENDA,🔴,Neutra/Alta (Acima da MM50),71.5,Compra,-6.1,9.87,0.67,67.0,10.55,0.0,0.23,0.65,19.91,6.14,Financial Services,Banks - Regional
+2026-09-01,ITSA4.SA,Itaúsa,13.19,12.9,-2.24,81,VENDA,🔴,Alta (Acima da MM200),74.1,Compra,2.8,8.14,1.58,74.0,18.92,81.29,0.26,0.26,12.67,3.97,Industrials,Conglomerates
+2026-09-01,CPLE3.SA,Copel,15.2,14.58,-4.07,86,VENDA,🔴,Alta (Acima da MM200),86.5,Compra,66.3,14.21,2.0,711.0,12.76,9.92,0.27,0.33,14.54,4.34,Utilities,Utilities - Regulated Electric
+2026-09-01,PETR4.SA,Petrobras,46.87,43.04,-8.17,78,VENDA,🔴,Alta (Acima da MM200),83.7,Compra,-9.0,4.56,1.26,963.0,30.27,3.68,-0.22,1.21,44.44,5.18,Energy,Oil & Gas Integrated
