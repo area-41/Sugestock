@@ -1401,3 +1401,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-09-30,B3SA3.SA,B3,17.9,17.61,-1.61,81,VENDA,🔴,Alta (Acima da MM200),63.9,Venda,22.6,17.9,4.78,426.0,27.71,12.13,0.11,0.52,16.87,5.78,Financial Services,Financial Data & Stock Exchanges
 2026-09-30,CPLE3.SA,Copel,15.75,15.47,-1.75,75,VENDA,🔴,Alta (Acima da MM200),42.9,Venda,-25.5,14.72,2.07,678.0,12.76,10.26,0.26,0.31,15.13,3.93,Utilities,Utilities - Regulated Electric
 2026-09-30,PETR4.SA,Petrobras,49.1,46.95,-4.37,75,VENDA,🔴,Alta (Acima da MM200),53.8,Venda,-40.3,4.8,1.32,890.0,30.27,3.87,-0.21,1.23,46.64,5.0,Energy,Oil & Gas Integrated
+2026-10-01,VALE3.SA,Vale,69.91,72.75,4.07,50,MANTER,🟡,Baixa (Abaixo das Médias),19.2,Venda,10.6,26.79,1.51,900.0,4.11,4.93,0.75,1.71,66.48,4.91,Basic Materials,Other Industrial Metals & Mining
+2026-10-01,WEGE3.SA,WEG,49.46,50.0,1.09,73,MANTER,🟡,Alta (Acima da MM200),32.7,Venda,10.6,33.19,11.92,308.0,30.79,24.66,-0.04,1.22,47.02,4.93,Industrials,Electrical Equipment & Parts
+2026-10-01,ITUB4.SA,Itaú,44.28,44.36,0.18,100,MANTER,🟡,Alta (Acima da MM200),64.1,Compra,177.7,10.54,2.24,211.0,21.48,0.0,0.14,0.95,42.38,4.29,Financial Services,Banks - Regional
+2026-10-01,PETR4.SA,Petrobras,49.12,48.59,-1.08,75,VENDA,🔴,Alta (Acima da MM200),50.0,Venda,-19.6,4.78,1.32,883.0,30.27,3.9,-0.21,1.21,46.7,4.93,Energy,Oil & Gas Integrated
+2026-10-01,CPLE3.SA,Copel,16.0,15.72,-1.76,85,VENDA,🔴,Alta (Acima da MM200),45.9,Venda,10.4,14.95,2.1,675.0,12.76,10.29,0.26,0.3,15.4,3.77,Utilities,Utilities - Regulated Electric
+2026-10-01,ABEV3.SA,Ambev,15.36,14.9,-3.0,81,VENDA,🔴,Alta (Acima da MM200),41.4,Venda,1.3,14.91,2.69,479.0,18.4,8.26,0.25,0.28,14.8,3.64,Consumer Defensive,Beverages - Brewers
+2026-10-01,B3SA3.SA,B3,18.34,17.74,-3.3,66,VENDA,🔴,Alta (Acima da MM200),64.8,Venda,-12.7,18.34,4.9,420.0,27.71,12.3,0.11,0.51,17.32,5.54,Financial Services,Financial Data & Stock Exchanges
+2026-10-01,BBAS3.SA,B. Brasil,23.07,21.92,-4.98,83,VENDA,🔴,Alta (Acima da MM200),52.5,Venda,8.5,10.73,0.72,63.0,10.55,0.0,0.23,0.76,21.56,6.56,Financial Services,Banks - Regional
+2026-10-01,ITSA4.SA,Itaúsa,14.6,13.71,-6.11,90,VENDA,🔴,Alta (Acima da MM200),61.3,Venda,77.1,9.01,1.74,68.0,18.92,87.44,0.25,0.3,14.01,4.06,Industrials,Conglomerates
