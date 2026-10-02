@@ -1410,3 +1410,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-10-01,B3SA3.SA,B3,18.34,17.74,-3.3,66,VENDA,🔴,Alta (Acima da MM200),64.8,Venda,-12.7,18.34,4.9,420.0,27.71,12.3,0.11,0.51,17.32,5.54,Financial Services,Financial Data & Stock Exchanges
 2026-10-01,BBAS3.SA,B. Brasil,23.07,21.92,-4.98,83,VENDA,🔴,Alta (Acima da MM200),52.5,Venda,8.5,10.73,0.72,63.0,10.55,0.0,0.23,0.76,21.56,6.56,Financial Services,Banks - Regional
 2026-10-01,ITSA4.SA,Itaúsa,14.6,13.71,-6.11,90,VENDA,🔴,Alta (Acima da MM200),61.3,Venda,77.1,9.01,1.74,68.0,18.92,87.44,0.25,0.3,14.01,4.06,Industrials,Conglomerates
+2026-10-02,VALE3.SA,Vale,70.3,74.74,6.32,40,COMPRA,🟢,Baixa (Abaixo das Médias),21.5,Venda,25.0,27.04,1.52,896.0,4.11,4.95,0.75,1.75,66.8,4.98,Basic Materials,Other Industrial Metals & Mining
+2026-10-02,WEGE3.SA,WEG,49.56,48.94,-1.25,78,VENDA,🔴,Alta (Acima da MM200),36.9,Venda,24.4,33.26,11.03,313.0,30.79,24.25,-0.04,1.19,47.19,4.78,Industrials,Electrical Equipment & Parts
+2026-10-02,ABEV3.SA,Ambev,15.42,15.14,-1.8,81,VENDA,🔴,Alta (Acima da MM200),46.3,Venda,6.6,14.97,2.7,476.0,18.4,8.31,0.25,0.28,14.86,3.65,Consumer Defensive,Beverages - Brewers
+2026-10-02,PETR4.SA,Petrobras,49.77,48.85,-1.86,75,VENDA,🔴,Alta (Acima da MM200),54.4,Venda,-11.5,4.87,1.33,883.0,30.27,3.9,-0.21,1.2,47.37,4.83,Energy,Oil & Gas Integrated
+2026-10-02,CPLE3.SA,Copel,16.09,15.76,-2.03,70,VENDA,🔴,Alta (Acima da MM200),54.0,Venda,-8.8,15.04,2.12,664.0,12.76,10.41,0.26,0.29,15.5,3.65,Utilities,Utilities - Regulated Electric
+2026-10-02,B3SA3.SA,B3,18.51,18.07,-2.4,69,VENDA,🔴,Alta (Acima da MM200),75.5,Compra,-19.7,18.51,4.95,410.0,27.71,12.6,0.11,0.5,17.51,5.38,Financial Services,Financial Data & Stock Exchanges
+2026-10-02,ITUB4.SA,Itaú,44.15,41.92,-5.04,100,VENDA,🔴,Alta (Acima da MM200),61.0,Compra,115.3,10.51,2.23,202.0,21.48,0.0,0.14,1.0,42.15,4.52,Financial Services,Banks - Regional
+2026-10-02,ITSA4.SA,Itaúsa,14.38,13.6,-5.46,85,VENDA,🔴,Alta (Acima da MM200),54.5,Venda,19.1,8.88,1.72,66.0,18.92,89.99,0.25,0.31,13.76,4.34,Industrials,Conglomerates
+2026-10-02,BBAS3.SA,B. Brasil,23.02,21.41,-6.99,83,VENDA,🔴,Alta (Acima da MM200),55.2,Venda,18.1,10.71,0.72,60.0,10.55,0.0,0.23,0.75,21.53,6.49,Financial Services,Banks - Regional
