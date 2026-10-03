@@ -1419,3 +1419,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-10-02,ITUB4.SA,Itaú,44.15,41.92,-5.04,100,VENDA,🔴,Alta (Acima da MM200),61.0,Compra,115.3,10.51,2.23,202.0,21.48,0.0,0.14,1.0,42.15,4.52,Financial Services,Banks - Regional
 2026-10-02,ITSA4.SA,Itaúsa,14.38,13.6,-5.46,85,VENDA,🔴,Alta (Acima da MM200),54.5,Venda,19.1,8.88,1.72,66.0,18.92,89.99,0.25,0.31,13.76,4.34,Industrials,Conglomerates
 2026-10-02,BBAS3.SA,B. Brasil,23.02,21.41,-6.99,83,VENDA,🔴,Alta (Acima da MM200),55.2,Venda,18.1,10.71,0.72,60.0,10.55,0.0,0.23,0.75,21.53,6.49,Financial Services,Banks - Regional
+2026-10-03,VALE3.SA,Vale,72.1,70.32,-2.47,40,VENDA,🔴,Baixa (Abaixo das Médias),36.9,Venda,52.8,27.84,1.56,890.0,4.11,4.97,0.75,1.69,68.72,4.69,Basic Materials,Other Industrial Metals & Mining
+2026-10-03,WEGE3.SA,WEG,51.45,49.66,-3.47,81,VENDA,🔴,Alta (Acima da MM200),55.0,Venda,43.9,34.53,12.39,312.0,30.79,24.3,-0.04,1.21,49.04,4.69,Industrials,Electrical Equipment & Parts
+2026-10-03,ITUB4.SA,Itaú,44.83,42.67,-4.83,93,VENDA,🔴,Alta (Acima da MM200),68.2,Compra,63.0,10.67,2.27,202.0,21.48,0.0,0.14,1.08,42.68,4.8,Financial Services,Banks - Regional
+2026-10-03,BBAS3.SA,B. Brasil,23.72,22.57,-4.83,91,VENDA,🔴,Alta (Acima da MM200),65.2,Compra,34.5,11.03,0.74,60.0,10.55,0.0,0.23,0.76,22.2,6.4,Financial Services,Banks - Regional
+2026-10-03,ABEV3.SA,Ambev,15.84,14.91,-5.89,91,VENDA,🔴,Alta (Acima da MM200),51.1,Compra,55.6,15.38,2.77,476.0,18.4,8.34,0.25,0.28,15.29,3.48,Consumer Defensive,Beverages - Brewers
+2026-10-03,B3SA3.SA,B3,19.0,17.83,-6.15,69,VENDA,🔴,Alta (Acima da MM200),78.5,Compra,-10.7,19.0,5.08,408.0,27.71,12.72,0.11,0.5,17.99,5.31,Financial Services,Financial Data & Stock Exchanges
+2026-10-03,CPLE3.SA,Copel,16.61,15.54,-6.46,78,VENDA,🔴,Alta (Acima da MM200),66.4,Venda,28.6,15.52,2.18,661.0,12.76,10.45,0.26,0.3,16.0,3.66,Utilities,Utilities - Regulated Electric
+2026-10-03,ITSA4.SA,Itaúsa,14.67,13.61,-7.21,100,VENDA,🔴,Alta (Acima da MM200),64.5,Compra,41.2,9.06,1.75,67.0,18.92,88.71,0.25,0.33,14.01,4.49,Industrials,Conglomerates
+2026-10-03,PETR4.SA,Petrobras,51.17,47.18,-7.79,90,VENDA,🔴,Alta (Acima da MM200),61.1,Venda,47.4,4.99,1.37,869.0,30.27,3.93,-0.21,1.26,48.65,4.93,Energy,Oil & Gas Integrated
