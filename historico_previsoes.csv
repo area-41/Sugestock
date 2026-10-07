@@ -1437,3 +1437,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-10-06,PETR4.SA,Petrobras,55.36,47.02,-15.06,78,VENDA,🔴,Alta (Acima da MM200),69.2,Compra,-100.0,5.28,1.48,847.0,30.27,4.23,-0.23,4.79,45.78,17.3,Energy,Oil & Gas Integrated
 2026-10-06,ITSA4.SA,Itaúsa,16.36,13.66,-16.53,78,VENDA,🔴,Alta (Acima da MM200),79.6,Compra,-100.0,10.1,1.95,66.0,18.92,100.19,0.23,1.36,13.64,16.64,Industrials,Conglomerates
 2026-10-06,B3SA3.SA,B3,23.3,18.68,-19.83,69,VENDA,🔴,Alta (Acima da MM200),90.7,Compra,-100.0,23.3,6.23,396.0,27.71,16.02,0.07,1.83,19.63,15.73,Financial Services,Financial Data & Stock Exchanges
+2026-10-07,VALE3.SA,Vale,70.37,70.04,-0.47,40,VENDA,🔴,Baixa (Abaixo das Médias),39.2,Venda,22.2,26.55,1.52,606.0,4.11,5.03,0.7,1.89,66.58,5.38,Basic Materials,Other Industrial Metals & Mining
+2026-10-07,WEGE3.SA,WEG,50.75,49.99,-1.49,81,VENDA,🔴,Alta (Acima da MM200),47.4,Venda,41.8,34.06,11.29,301.0,30.79,25.13,-0.01,1.29,48.16,5.1,Industrials,Electrical Equipment & Parts
+2026-10-07,ABEV3.SA,Ambev,16.25,15.33,-5.68,91,VENDA,🔴,Alta (Acima da MM200),63.5,Compra,49.7,15.78,2.84,462.0,18.4,8.97,0.22,0.35,15.55,4.33,Consumer Defensive,Beverages - Brewers
+2026-10-07,BBAS3.SA,B. Brasil,24.64,23.14,-6.08,98,VENDA,🔴,Alta (Acima da MM200),60.9,Compra,115.1,11.46,0.77,58.0,10.55,0.0,0.2,1.03,22.58,8.35,Financial Services,Banks - Regional
+2026-10-07,CPLE3.SA,Copel,17.33,16.13,-6.93,88,VENDA,🔴,Alta (Acima da MM200),73.4,Compra,90.5,16.2,2.28,640.0,12.76,10.99,0.29,0.4,16.54,4.57,Utilities,Utilities - Regulated Electric
+2026-10-07,PETR4.SA,Petrobras,53.82,49.42,-8.17,93,VENDA,🔴,Alta (Acima da MM200),70.5,Compra,28.8,5.13,1.44,847.0,30.27,4.23,-0.23,1.52,50.79,5.63,Energy,Oil & Gas Integrated
+2026-10-07,ITSA4.SA,Itaúsa,16.54,14.46,-12.55,93,VENDA,🔴,Alta (Acima da MM200),80.3,Compra,74.3,10.21,1.98,66.0,18.92,100.19,0.23,0.45,15.64,5.43,Industrials,Conglomerates
+2026-10-07,ITUB4.SA,Itaú,50.45,43.47,-13.83,89,VENDA,🔴,Alta (Acima da MM200),82.3,Compra,74.4,12.19,2.55,199.0,21.48,0.0,0.11,1.49,47.47,5.91,Financial Services,Banks - Regional
+2026-10-07,B3SA3.SA,B3,22.68,19.53,-13.88,84,VENDA,🔴,Alta (Acima da MM200),83.5,Compra,45.2,22.68,6.06,396.0,27.71,16.02,0.07,0.93,20.82,8.18,Financial Services,Financial Data & Stock Exchanges
