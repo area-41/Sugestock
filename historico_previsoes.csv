@@ -1527,3 +1527,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-10-20,ABEV3.SA,Ambev,16.85,16.5,-2.06,69,VENDA,🔴,Alta (Acima da MM200),72.4,Compra,-21.3,16.36,2.95,441.0,18.4,9.17,0.22,0.45,15.96,5.29,Consumer Defensive,Beverages - Brewers
 2026-10-20,PETR4.SA,Petrobras,58.21,56.91,-2.24,78,VENDA,🔴,Alta (Acima da MM200),76.7,Compra,-9.9,5.55,1.56,632.0,30.27,4.38,-0.23,1.82,54.57,6.25,Energy,Oil & Gas Integrated
 2026-10-20,CPLE3.SA,Copel,17.65,16.92,-4.12,73,VENDA,🔴,Alta (Acima da MM200),86.8,Compra,-3.2,16.5,2.32,602.0,12.76,11.18,0.29,0.46,16.72,5.26,Utilities,Utilities - Regulated Electric
+2026-10-21,WEGE3.SA,WEG,45.21,50.47,11.62,53,COMPRA,🟢,Baixa (Abaixo das Médias),33.0,Venda,136.1,30.34,10.06,318.0,30.79,22.15,-0.01,1.58,42.05,7.0,Industrials,Electrical Equipment & Parts
+2026-10-21,VALE3.SA,Vale,64.03,70.42,9.98,35,COMPRA,🟢,Baixa (Abaixo das Médias),23.5,Venda,6.0,24.16,1.39,668.0,4.11,4.62,0.7,1.8,60.43,5.62,Basic Materials,Other Industrial Metals & Mining
+2026-10-21,ITSA4.SA,Itaúsa,15.71,15.85,0.9,75,MANTER,🟡,Alta (Acima da MM200),62.5,Venda,-8.9,9.7,1.88,61.0,18.92,96.42,0.23,0.52,14.67,6.63,Industrials,Conglomerates
+2026-10-21,BBAS3.SA,B. Brasil,24.1,24.19,0.36,73,MANTER,🟡,Alta (Acima da MM200),56.8,Venda,-50.0,11.21,0.76,57.0,10.55,0.0,0.2,0.97,22.16,8.05,Financial Services,Banks - Regional
+2026-10-21,B3SA3.SA,B3,23.51,23.52,0.04,69,MANTER,🟡,Alta (Acima da MM200),75.9,Compra,-26.1,24.75,6.28,317.0,27.71,16.16,0.07,1.16,21.19,9.87,Financial Services,Financial Data & Stock Exchanges
+2026-10-21,PETR4.SA,Petrobras,57.75,56.85,-1.56,78,VENDA,🔴,Alta (Acima da MM200),74.7,Compra,-20.3,5.51,1.55,630.0,30.27,4.35,-0.23,1.82,54.11,6.3,Energy,Oil & Gas Integrated
+2026-10-21,CPLE3.SA,Copel,17.36,16.94,-2.44,63,VENDA,🔴,Alta (Acima da MM200),76.0,Venda,-41.0,16.22,2.28,602.0,12.76,11.04,0.29,0.49,16.39,5.6,Utilities,Utilities - Regulated Electric
+2026-10-21,ITUB4.SA,Itaú,48.9,47.54,-2.79,68,VENDA,🔴,Alta (Acima da MM200),68.3,Venda,-21.0,11.81,2.47,183.0,21.48,0.0,0.11,1.71,45.49,6.98,Financial Services,Banks - Regional
+2026-10-21,ABEV3.SA,Ambev,16.69,15.89,-4.8,69,VENDA,🔴,Alta (Acima da MM200),68.5,Compra,-32.2,16.2,2.92,434.0,18.4,9.07,0.22,0.45,15.8,5.35,Consumer Defensive,Beverages - Brewers
