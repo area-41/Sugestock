@@ -1581,3 +1581,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-10-29,ABEV3.SA,Ambev,15.22,16.23,6.62,61,COMPRA,🟢,Baixa (Abaixo das Médias),41.1,Venda,85.4,14.78,2.66,470.0,18.4,8.23,0.22,0.48,14.26,6.29,Consumer Defensive,Beverages - Brewers
 2026-10-29,PETR4.SA,Petrobras,52.51,55.1,4.92,75,MANTER,🟡,Alta (Acima da MM200),44.4,Venda,-2.2,5.01,1.41,694.0,30.27,4.08,-0.23,1.96,48.59,7.47,Energy,Oil & Gas Integrated
 2026-10-29,WEGE3.SA,WEG,47.2,45.76,-3.04,38,VENDA,🔴,Baixa (Abaixo das Médias),37.5,Venda,39.1,31.68,10.5,336.0,29.88,23.06,-0.01,1.92,43.37,8.12,Industrials,Electrical Equipment & Parts
+2026-10-30,BBAS3.SA,B. Brasil,16.46,21.09,28.13,55,COMPRA,🟢,Baixa (Abaixo das Médias),15.5,Venda,1.2,7.66,0.52,82.0,10.55,0.0,0.2,1.28,13.91,15.51,Financial Services,Banks - Regional
+2026-10-30,B3SA3.SA,B3,14.2,16.99,19.67,53,COMPRA,🟢,Baixa (Abaixo das Médias),20.2,Venda,1.1,14.2,3.79,512.0,27.71,9.75,0.07,1.64,10.92,23.12,Financial Services,Financial Data & Stock Exchanges
+2026-10-30,ITUB4.SA,Itaú,39.54,43.82,10.84,47,COMPRA,🟢,Baixa (Abaixo das Médias),16.5,Venda,-14.6,9.55,2.0,224.0,21.48,0.0,0.11,1.76,36.02,8.89,Financial Services,Banks - Regional
+2026-10-30,ITSA4.SA,Itaúsa,12.85,14.19,10.46,47,COMPRA,🟢,Baixa (Abaixo das Médias),14.3,Venda,-27.9,7.93,1.54,75.0,18.92,79.85,0.23,0.57,11.72,8.83,Industrials,Conglomerates
+2026-10-30,CPLE3.SA,Copel,14.5,15.86,9.4,47,COMPRA,🟢,Baixa (Abaixo das Médias),11.9,Venda,-18.7,13.55,1.91,723.0,12.76,9.71,0.29,0.68,13.14,9.39,Utilities,Utilities - Regulated Electric
+2026-10-30,PETR4.SA,Petrobras,52.2,56.87,8.95,72,COMPRA,🟢,Alta (Acima da MM200),39.4,Venda,-9.2,4.98,1.4,698.0,30.27,4.06,-0.23,1.94,48.33,7.42,Energy,Oil & Gas Integrated
+2026-10-30,ABEV3.SA,Ambev,14.55,15.74,8.16,58,COMPRA,🟢,Baixa (Abaixo das Médias),33.0,Venda,78.3,14.13,2.55,480.0,18.4,7.84,0.22,0.51,13.53,7.04,Consumer Defensive,Beverages - Brewers
+2026-10-30,VALE3.SA,Vale,60.05,62.96,4.84,25,MANTER,🟡,Baixa (Abaixo das Médias),23.3,Venda,-32.7,22.66,1.3,712.0,4.11,4.4,0.7,1.79,56.46,5.98,Basic Materials,Other Industrial Metals & Mining
+2026-10-30,WEGE3.SA,WEG,49.28,45.6,-7.48,69,VENDA,🔴,Alta (Acima da MM200),43.0,Venda,17.6,33.07,10.36,328.0,29.88,24.08,-0.01,1.98,45.32,8.04,Industrials,Electrical Equipment & Parts
