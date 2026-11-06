@@ -1617,3 +1617,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-11-05,ITUB4.SA,Itaú,39.71,39.03,-1.71,57,VENDA,🔴,Baixa (Abaixo das Médias),17.6,Venda,8.3,9.59,2.14,232.0,21.48,0.0,0.17,1.67,36.37,8.42,Financial Services,Banks - Regional
 2026-11-05,WEGE3.SA,WEG,50.05,46.16,-7.77,79,VENDA,🔴,Alta (Acima da MM200),49.0,Compra,16.2,33.59,10.52,315.0,29.88,24.46,-0.03,2.17,45.71,8.68,Industrials,Electrical Equipment & Parts
 2026-11-05,B3SA3.SA,B3,14.3,12.65,-11.57,43,VENDA,🔴,Baixa (Abaixo das Médias),22.2,Venda,-26.2,14.3,3.82,552.0,27.71,9.82,0.19,1.61,11.08,22.52,Financial Services,Financial Data & Stock Exchanges
+2026-11-06,PETR4.SA,Petrobras,45.95,47.5,3.37,72,MANTER,🟡,Alta (Acima da MM200),20.5,Venda,-9.5,4.38,1.23,778.0,30.27,3.73,-0.23,2.35,41.25,10.23,Energy,Oil & Gas Integrated
+2026-11-06,BBAS3.SA,B. Brasil,16.49,17.0,3.09,30,MANTER,🟡,Baixa (Abaixo das Médias),15.8,Venda,-44.2,7.67,0.52,84.0,10.55,0.0,0.38,1.21,14.07,14.66,Financial Services,Banks - Regional
+2026-11-06,VALE3.SA,Vale,62.67,63.43,1.22,35,MANTER,🟡,Baixa (Abaixo das Médias),39.9,Compra,-26.9,75.51,1.37,701.0,0.26,5.08,0.73,2.16,58.34,6.91,Basic Materials,Other Industrial Metals & Mining
+2026-11-06,ABEV3.SA,Ambev,15.48,15.38,-0.63,48,VENDA,🔴,Baixa (Abaixo das Médias),37.3,Venda,15.7,15.33,2.63,479.0,17.65,8.25,0.22,0.51,14.46,6.62,Consumer Defensive,Beverages - Brewers
+2026-11-06,WEGE3.SA,WEG,48.3,47.96,-0.7,69,VENDA,🔴,Alta (Acima da MM200),48.0,Compra,-9.1,32.42,10.16,310.0,29.88,23.6,-0.03,2.25,43.81,9.3,Industrials,Electrical Equipment & Parts
+2026-11-06,CPLE3.SA,Copel,14.45,14.24,-1.42,47,VENDA,🔴,Baixa (Abaixo das Médias),20.0,Venda,-11.6,13.5,1.9,728.0,12.76,9.69,0.35,0.71,13.03,9.85,Utilities,Utilities - Regulated Electric
+2026-11-06,ITSA4.SA,Itaúsa,12.82,12.48,-2.63,47,VENDA,🔴,Baixa (Abaixo das Médias),18.1,Venda,-40.6,7.91,1.53,76.0,18.92,79.67,0.28,0.54,11.75,8.35,Industrials,Conglomerates
+2026-11-06,ITUB4.SA,Itaú,39.97,38.27,-4.26,47,VENDA,🔴,Baixa (Abaixo das Médias),20.0,Venda,-22.5,9.45,1.92,225.0,20.95,0.0,0.17,1.64,36.7,8.19,Financial Services,Banks - Regional
+2026-11-06,B3SA3.SA,B3,14.36,13.27,-7.62,43,VENDA,🔴,Baixa (Abaixo das Médias),22.7,Venda,-59.1,14.36,3.84,526.0,27.71,9.86,0.19,1.59,11.19,22.11,Financial Services,Financial Data & Stock Exchanges
