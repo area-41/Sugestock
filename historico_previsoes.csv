@@ -1689,3 +1689,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-11-17,CPLE3.SA,Copel,15.38,14.53,-5.5,67,VENDA,🔴,Alta (Acima da MM200),31.7,Compra,-22.2,14.18,1.95,691.0,13.77,8.93,1.0,0.67,14.04,8.72,Utilities,Utilities - Regulated Electric
 2026-11-17,PETR4.SA,Petrobras,45.3,41.67,-8.02,72,VENDA,🔴,Alta (Acima da MM200),12.6,Venda,-60.0,4.0,1.12,809.0,30.24,3.22,-0.23,2.13,41.04,9.41,Energy,Oil & Gas Integrated
 2026-11-17,B3SA3.SA,B3,14.89,13.52,-9.19,28,VENDA,🔴,Baixa (Abaixo das Médias),16.7,Venda,-50.7,13.71,3.9,505.0,29.52,9.84,0.19,1.45,12.0,19.44,Financial Services,Financial Data & Stock Exchanges
+2026-11-18,VALE3.SA,Vale,60.34,64.08,6.2,38,COMPRA,🟢,Baixa (Abaixo das Médias),42.7,Compra,-100.0,72.7,1.32,720.0,0.26,4.93,0.73,6.23,47.88,20.65,Basic Materials,Other Industrial Metals & Mining
+2026-11-18,BBAS3.SA,B. Brasil,14.62,15.42,5.44,26,COMPRA,🟢,Baixa (Abaixo das Médias),21.4,Venda,-100.0,7.58,0.46,92.0,0.0,0.0,0.38,1.69,11.23,23.18,Financial Services,Banks - Regional
+2026-11-18,ITUB4.SA,Itaú,40.89,41.43,1.33,45,MANTER,🟡,Baixa (Abaixo das Médias),48.4,Compra,-100.0,9.67,1.97,216.0,20.95,0.0,0.17,3.95,32.99,19.33,Financial Services,Banks - Regional
+2026-11-18,ITSA4.SA,Itaúsa,13.3,13.41,0.79,45,MANTER,🟡,Baixa (Abaixo das Médias),49.4,Compra,-100.0,7.87,1.52,72.0,18.93,88.39,0.28,1.25,10.79,18.85,Industrials,Conglomerates
+2026-11-18,CPLE3.SA,Copel,15.35,15.19,-1.03,70,VENDA,🔴,Alta (Acima da MM200),53.2,Compra,-100.0,13.01,1.97,700.0,13.77,9.0,1.0,1.46,12.43,19.03,Utilities,Utilities - Regulated Electric
+2026-11-18,ABEV3.SA,Ambev,15.93,15.68,-1.56,69,VENDA,🔴,Alta (Acima da MM200),56.9,Compra,-100.0,15.77,2.7,461.0,17.65,8.51,0.22,1.47,12.99,18.47,Consumer Defensive,Beverages - Brewers
+2026-11-18,WEGE3.SA,WEG,51.15,50.13,-2.0,62,VENDA,🔴,Alta (Acima da MM200),69.1,Compra,-100.0,33.65,10.75,308.0,29.88,25.0,-0.03,5.21,40.72,20.39,Industrials,Electrical Equipment & Parts
+2026-11-18,B3SA3.SA,B3,14.65,13.75,-6.15,31,VENDA,🔴,Baixa (Abaixo das Médias),41.6,Venda,-100.0,13.56,3.86,508.0,29.52,9.73,0.19,1.64,11.38,22.33,Financial Services,Financial Data & Stock Exchanges
+2026-11-18,PETR4.SA,Petrobras,43.98,40.8,-7.22,57,VENDA,🔴,Alta (Acima da MM200),17.0,Venda,-100.0,3.88,1.12,832.0,30.24,3.22,-0.23,4.78,34.43,21.72,Energy,Oil & Gas Integrated
