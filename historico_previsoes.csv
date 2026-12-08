@@ -1797,3 +1797,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-12-05,WEGE3.SA,WEG,49.59,49.25,-0.68,76,VENDA,🔴,Alta (Acima da MM200),42.0,Venda,16.3,33.28,10.43,317.0,29.88,24.23,-0.04,1.55,46.49,6.25,Industrials,Electrical Equipment & Parts
 2026-12-05,ITSA4.SA,Itaúsa,13.39,13.28,-0.86,45,VENDA,🔴,Baixa (Abaixo das Médias),46.5,Compra,-53.6,7.92,1.53,72.0,18.93,87.83,0.25,0.39,12.61,5.82,Industrials,Conglomerates
 2026-12-05,ABEV3.SA,Ambev,16.24,15.88,-2.19,76,VENDA,🔴,Alta (Acima da MM200),58.7,Compra,-20.8,16.08,2.75,458.0,17.65,8.69,0.2,0.33,15.57,4.11,Consumer Defensive,Beverages - Brewers
+2026-12-08,BBAS3.SA,B. Brasil,15.33,16.88,10.13,39,COMPRA,🟢,Baixa (Abaixo das Médias),51.8,Compra,-37.8,7.79,0.47,92.0,0.0,0.0,0.37,0.81,13.71,10.59,Financial Services,Banks - Regional
+2026-12-08,B3SA3.SA,B3,15.56,16.49,5.96,49,COMPRA,🟢,Baixa (Abaixo das Médias),56.1,Compra,-21.2,14.42,4.1,483.0,29.52,10.35,0.14,0.77,14.02,9.88,Financial Services,Financial Data & Stock Exchanges
+2026-12-08,ITUB4.SA,Itaú,40.81,41.45,1.57,45,MANTER,🟡,Baixa (Abaixo das Médias),42.7,Compra,-25.5,9.17,1.91,55.0,20.95,0.0,0.15,1.27,38.27,6.22,Financial Services,Banks - Regional
+2026-12-08,ITSA4.SA,Itaúsa,13.39,13.37,-0.15,45,VENDA,🔴,Baixa (Abaixo das Médias),46.5,Compra,-53.6,7.76,1.5,74.0,18.93,86.1,0.25,0.39,12.61,5.82,Industrials,Conglomerates
+2026-12-08,CPLE3.SA,Copel,15.25,15.18,-0.46,78,VENDA,🔴,Alta (Acima da MM200),52.1,Compra,-64.1,12.81,1.81,351.0,13.77,9.01,0.33,0.4,14.45,5.25,Utilities,Utilities - Regulated Electric
+2026-12-08,VALE3.SA,Vale,58.4,57.72,-1.16,35,VENDA,🔴,Baixa (Abaixo das Médias),33.7,Compra,-45.6,70.25,1.27,749.0,0.26,4.81,0.74,1.75,54.9,5.99,Basic Materials,Other Industrial Metals & Mining
+2026-12-08,WEGE3.SA,WEG,49.59,48.54,-2.12,76,VENDA,🔴,Alta (Acima da MM200),42.0,Venda,16.3,32.95,10.32,316.0,29.88,23.99,-0.04,1.55,46.49,6.24,Industrials,Electrical Equipment & Parts
+2026-12-08,ABEV3.SA,Ambev,16.24,15.8,-2.73,76,VENDA,🔴,Alta (Acima da MM200),58.7,Compra,-20.8,16.08,2.75,450.0,17.65,8.69,0.2,0.33,15.57,4.11,Consumer Defensive,Beverages - Brewers
+2026-12-08,PETR4.SA,Petrobras,41.78,39.76,-4.83,52,VENDA,🔴,Baixa (Abaixo das Médias),31.7,Compra,18.8,3.76,1.08,869.0,30.24,3.13,-0.19,1.44,38.89,6.92,Energy,Oil & Gas Integrated
