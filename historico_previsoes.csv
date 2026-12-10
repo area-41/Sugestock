@@ -1815,3 +1815,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-12-09,PETR4.SA,Petrobras,40.97,40.44,-1.29,42,VENDA,🔴,Baixa (Abaixo das Médias),39.5,Compra,-32.5,3.62,1.04,869.0,30.24,3.06,-0.19,1.35,38.28,6.57,Energy,Oil & Gas Integrated
 2026-12-09,WEGE3.SA,WEG,49.1,48.42,-1.39,66,VENDA,🔴,Alta (Acima da MM200),43.7,Venda,-37.2,33.04,10.35,316.0,29.88,24.06,-0.04,1.57,45.96,6.39,Industrials,Electrical Equipment & Parts
 2026-12-09,ABEV3.SA,Ambev,16.24,15.61,-3.85,76,VENDA,🔴,Alta (Acima da MM200),57.4,Compra,-3.4,16.06,2.75,450.0,17.65,8.67,0.2,0.33,15.58,4.06,Consumer Defensive,Beverages - Brewers
+2026-12-10,ITUB4.SA,Itaú,38.87,41.18,5.94,50,COMPRA,🟢,Baixa (Abaixo das Médias),43.4,Venda,22.4,9.25,1.87,56.0,20.95,0.0,0.15,1.25,36.37,6.42,Financial Services,Banks - Regional
+2026-12-10,ITSA4.SA,Itaúsa,12.9,13.49,4.6,45,MANTER,🟡,Baixa (Abaixo das Médias),46.6,Venda,17.1,7.63,1.48,75.0,18.93,84.81,0.25,0.39,12.12,6.03,Industrials,Conglomerates
+2026-12-10,BBAS3.SA,B. Brasil,15.84,16.53,4.35,47,MANTER,🟡,Baixa (Abaixo das Médias),61.8,Compra,-23.7,8.21,0.5,85.0,0.0,0.0,0.37,0.88,14.07,11.17,Financial Services,Banks - Regional
+2026-12-10,CPLE3.SA,Copel,14.98,15.51,3.52,35,MANTER,🟡,Baixa (Abaixo das Médias),49.6,Venda,-35.7,13.74,1.92,357.0,13.77,8.95,0.33,0.43,14.13,5.68,Utilities,Utilities - Regulated Electric
+2026-12-10,B3SA3.SA,B3,15.44,15.49,0.35,49,MANTER,🟡,Baixa (Abaixo das Médias),60.5,Compra,-0.8,14.57,4.07,493.0,29.52,10.26,0.14,0.77,13.9,9.95,Financial Services,Financial Data & Stock Exchanges
+2026-12-10,WEGE3.SA,WEG,48.62,48.68,0.13,63,MANTER,🟡,Alta (Acima da MM200),36.3,Venda,-10.8,32.63,10.22,315.0,29.88,23.76,-0.04,1.52,45.57,6.26,Industrials,Electrical Equipment & Parts
+2026-12-10,VALE3.SA,Vale,58.23,57.58,-1.12,38,VENDA,🔴,Baixa (Abaixo das Médias),46.8,Compra,-13.0,70.16,1.27,745.0,0.26,4.81,0.74,1.62,54.99,5.56,Basic Materials,Other Industrial Metals & Mining
+2026-12-10,PETR4.SA,Petrobras,41.18,40.47,-1.72,45,VENDA,🔴,Baixa (Abaixo das Médias),45.6,Compra,-30.5,3.74,1.05,903.0,30.24,3.08,-0.19,1.33,38.52,6.46,Energy,Oil & Gas Integrated
+2026-12-10,ABEV3.SA,Ambev,15.91,15.3,-3.84,86,VENDA,🔴,Alta (Acima da MM200),47.0,Compra,6.6,15.75,2.7,451.0,17.65,8.49,0.2,0.34,15.22,4.34,Consumer Defensive,Beverages - Brewers
