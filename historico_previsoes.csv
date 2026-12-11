@@ -1824,3 +1824,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-12-10,VALE3.SA,Vale,58.23,57.58,-1.12,38,VENDA,🔴,Baixa (Abaixo das Médias),46.8,Compra,-13.0,70.16,1.27,745.0,0.26,4.81,0.74,1.62,54.99,5.56,Basic Materials,Other Industrial Metals & Mining
 2026-12-10,PETR4.SA,Petrobras,41.18,40.47,-1.72,45,VENDA,🔴,Baixa (Abaixo das Médias),45.6,Compra,-30.5,3.74,1.05,903.0,30.24,3.08,-0.19,1.33,38.52,6.46,Energy,Oil & Gas Integrated
 2026-12-10,ABEV3.SA,Ambev,15.91,15.3,-3.84,86,VENDA,🔴,Alta (Acima da MM200),47.0,Compra,6.6,15.75,2.7,451.0,17.65,8.49,0.2,0.34,15.22,4.34,Consumer Defensive,Beverages - Brewers
+2026-12-11,B3SA3.SA,B3,14.95,17.48,16.93,41,COMPRA,🟢,Baixa (Abaixo das Médias),55.7,Compra,-22.1,13.84,3.94,503.0,29.52,9.93,0.14,0.79,13.37,10.54,Financial Services,Financial Data & Stock Exchanges
+2026-12-11,BBAS3.SA,B. Brasil,15.62,16.51,5.68,47,COMPRA,🟢,Baixa (Abaixo das Médias),59.0,Compra,-7.2,8.26,0.49,88.0,0.0,0.0,0.37,0.9,13.83,11.49,Financial Services,Banks - Regional
+2026-12-11,ITUB4.SA,Itaú,38.58,40.53,5.06,45,COMPRA,🟢,Baixa (Abaixo das Médias),42.6,Venda,9.9,9.12,1.85,57.0,20.95,0.0,0.15,1.24,36.1,6.42,Financial Services,Banks - Regional
+2026-12-11,ITSA4.SA,Itaúsa,12.73,13.08,2.78,35,MANTER,🟡,Baixa (Abaixo das Médias),44.0,Venda,-19.3,7.58,1.46,76.0,18.93,83.76,0.25,0.39,11.94,6.19,Industrials,Conglomerates
+2026-12-11,WEGE3.SA,WEG,47.53,48.55,2.15,38,MANTER,🟡,Baixa (Abaixo das Médias),33.5,Venda,-8.3,31.69,9.99,326.0,29.88,23.22,-0.04,1.46,44.62,6.13,Industrials,Electrical Equipment & Parts
+2026-12-11,ABEV3.SA,Ambev,15.59,15.92,2.11,56,MANTER,🟡,Baixa (Abaixo das Médias),41.7,Venda,29.9,15.44,2.64,469.0,17.65,8.31,0.2,0.36,14.87,4.62,Consumer Defensive,Beverages - Brewers
+2026-12-11,VALE3.SA,Vale,57.33,57.94,1.07,38,MANTER,🟡,Baixa (Abaixo das Médias),45.3,Compra,-21.5,69.07,1.25,762.0,0.26,4.75,0.74,1.62,54.08,5.66,Basic Materials,Other Industrial Metals & Mining
+2026-12-11,CPLE3.SA,Copel,14.83,14.6,-1.55,35,VENDA,🔴,Baixa (Abaixo das Médias),48.7,Venda,-40.5,12.57,1.77,358.0,13.77,8.89,0.33,0.43,13.98,5.76,Utilities,Utilities - Regulated Electric
+2026-12-11,PETR4.SA,Petrobras,41.42,39.52,-4.59,53,VENDA,🔴,Baixa (Abaixo das Médias),49.8,Compra,-13.3,3.69,1.06,885.0,30.24,3.1,-0.19,1.31,38.8,6.34,Energy,Oil & Gas Integrated
