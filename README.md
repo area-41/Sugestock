@@ -1,14 +1,18 @@
 # SugeStock 
 
-- [ ] Consertar o envio diário de e-mail
-- [ ] Alterar o yfinance pelo Alpha Vantage
-
 ### Análise preditiva e reporte automatizado de ativos B3
 
 ![AI](https://img.shields.io/badge/ai-assistida-blue) ![Maturidade MLOps](https://img.shields.io/badge/mlops-produção-green)
 [![SugeStock Unified Pipeline](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/daily_trade.yml) [![SugeStock Unified Pipeline DEV](https://github.com/area-41/Sugestock/actions/workflows/main.yml/badge.svg)](https://github.com/area-41/Sugestock/actions/workflows/main.yml)
 
 O **SugeStock** é um ecossistema de alta performance desenvolvido para o monitoramento, análise preditiva e reporte automatizado de ativos listados na B3. O sistema integra modelos de **Deep Learning** com fluxos modernos de **MLOps** para fornecer insights técnicos precisos via Telegram e relatórios estruturados.
+
+Imagem do Telegram com análise diária:
+
+<img width="216" height="444" alt="Screenshot_20261214_Telegram" src="https://github.com/user-attachments/assets/b1eec2cc-bbbc-4d2f-9de3-b49be5dc01b9" />
+
+- [ ] Consertar o envio diário de e-mail
+- [ ] Alterar o yfinance pelo Alpha Vantage
 
 ## Funcionalidades Principais
 
