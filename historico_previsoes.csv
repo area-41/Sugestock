@@ -1860,3 +1860,12 @@ data,ticker,preco_atual,previsao_ia,potencial_ganho,take_profit,stop_loss,recome
 2026-12-17,ITSA4.SA,Itaúsa,12.62,12.89,2.14,47,MANTER,🟡,Baixa (Abaixo das Médias),26.0,Venda,91.2,7.47,1.44,78.0,18.93,83.08,0.25,0.33,11.96,5.26,Industrials,Conglomerates
 2026-12-17,CPLE3.SA,Copel,14.81,14.97,1.07,42,MANTER,🟡,Baixa (Abaixo das Médias),28.2,Venda,4.1,12.55,1.77,358.0,13.77,8.88,0.33,0.35,14.1,4.77,Utilities,Utilities - Regulated Electric
 2026-12-17,ABEV3.SA,Ambev,15.51,15.51,-0.01,53,VENDA,🔴,Baixa (Abaixo das Médias),26.3,Venda,35.3,15.36,2.63,470.0,17.65,8.26,0.2,0.32,14.86,4.19,Consumer Defensive,Beverages - Brewers
+2026-12-18,BBAS3.SA,B. Brasil,15.17,16.1,6.14,36,COMPRA,🟢,Baixa (Abaixo das Médias),34.7,Compra,-25.7,7.86,0.48,90.0,0.0,0.0,0.37,0.68,13.81,8.95,Financial Services,Banks - Regional
+2026-12-18,VALE3.SA,Vale,55.1,58.38,5.96,35,COMPRA,🟢,Baixa (Abaixo das Médias),37.6,Venda,5.3,66.39,1.2,372.0,0.26,4.58,0.74,1.32,52.46,4.79,Basic Materials,Other Industrial Metals & Mining
+2026-12-18,B3SA3.SA,B3,15.08,15.65,3.75,38,MANTER,🟡,Baixa (Abaixo das Médias),20.1,Compra,-37.2,13.96,3.97,496.0,29.52,10.07,0.14,0.55,13.98,7.28,Financial Services,Financial Data & Stock Exchanges
+2026-12-18,ITSA4.SA,Itaúsa,12.67,12.86,1.5,32,MANTER,🟡,Baixa (Abaixo das Médias),24.7,Venda,-9.0,7.5,1.45,77.0,18.93,83.08,0.25,0.29,12.08,4.62,Industrials,Conglomerates
+2026-12-18,ABEV3.SA,Ambev,15.33,15.51,1.15,38,MANTER,🟡,Baixa (Abaixo das Médias),26.2,Venda,36.5,15.18,2.6,471.0,17.65,8.26,0.2,0.31,14.72,4.01,Consumer Defensive,Beverages - Brewers
+2026-12-18,ITUB4.SA,Itaú,38.31,38.45,0.36,42,MANTER,🟡,Baixa (Abaixo das Médias),24.8,Venda,5.8,9.06,1.84,57.0,20.95,0.0,0.15,0.92,36.48,4.78,Financial Services,Banks - Regional
+2026-12-18,PETR4.SA,Petrobras,40.09,39.95,-0.34,45,VENDA,🔴,Baixa (Abaixo das Médias),43.5,Compra,-1.9,3.57,1.02,942.0,30.24,2.98,-0.19,0.99,38.1,4.96,Energy,Oil & Gas Integrated
+2026-12-18,WEGE3.SA,WEG,47.0,46.48,-1.11,33,VENDA,🔴,Baixa (Abaixo das Médias),29.8,Venda,3.0,31.33,9.88,332.0,29.88,22.8,-0.04,1.07,44.86,4.56,Industrials,Electrical Equipment & Parts
+2026-12-18,CPLE3.SA,Copel,14.95,14.36,-3.94,32,VENDA,🔴,Baixa (Abaixo das Médias),28.6,Venda,-15.2,12.67,1.79,359.0,13.77,8.88,0.33,0.33,14.3,4.37,Utilities,Utilities - Regulated Electric
